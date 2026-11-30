@@ -1,7 +1,8 @@
 """Check R7 requirement -> candidate -> flow -> criterion traceability.
 
 Validates structural IDs, references, component declarations, and assessment
-links and reports linked behaviour/interface/state declarations. It does NOT verify
+links and reports linked behaviour/interface/state declarations. Diagnostic findings
+are checked structurally but excluded from mandatory coverage. It does NOT verify
 original document truth, assessment verdicts,
 interface semantics, or implementation / requirement coverage.
 """
@@ -112,6 +113,15 @@ def run():
     assessment = read(MODELS / "r7_reference_assessment.json")
     assessment_checks = index(assessment["checks"], "assessment check")
     assessment_capabilities = index(assessment["capabilities"], "assessed capability")
+    # A diagnostic finding remains traceable but does not determine R7 coverage.
+    diagnostic_ids = assessment.get("diagnostic_checks", [])
+    check(
+        isinstance(diagnostic_ids, list)
+        and len(diagnostic_ids) == len(set(diagnostic_ids))
+        and all(isinstance(cid, str) and cid for cid in diagnostic_ids),
+        "diagnostic_checks must be a list of unique nonempty check IDs",
+    )
+    diagnostic = set(diagnostic_ids)
 
     check(
         assessment["requirement_id"] == flow["requirement_ids"][0] == "R7",
@@ -227,6 +237,10 @@ def run():
     for item in assessment_checks.values():
         for qid in item.get("addresses_question_ids", []):
             check(qid in questions, f"Unknown original question: {qid}")
+            # Diagnostics may cite a question for context, but only a mandatory
+            # check can satisfy its required confirmation-question link.
+            if item["id"] in diagnostic:
+                continue
             owning_capability = assessment_capabilities[question_capability[qid]]
             check(
                 item["id"] in owning_capability["mandatory_checks"],
@@ -261,7 +275,14 @@ def run():
         "Audit checks overlap with direct mandatory criteria",
     )
     check(
-        direct | supplementary == set(assessment_checks),
+        diagnostic <= set(assessment_checks), "Undefined diagnostic check"
+    )
+    check(
+        not (diagnostic & direct or diagnostic & supplementary),
+        "Diagnostic findings must be separate from mandatory and supplementary checks",
+    )
+    check(
+        direct | supplementary | diagnostic == set(assessment_checks),
         "Unassigned assessment check",
     )
 
@@ -366,7 +387,8 @@ def run():
         ]
         rows.append({
             "criterion": check_id,
-            "scope": "direct" if check_id in direct else "supplementary",
+            "scope": ("direct" if check_id in direct else
+                      "supplementary" if check_id in supplementary else "diagnostic"),
             "capabilities": "|".join(caps),
             "components": "|".join(item["components"]),
             "flow_steps": "|".join(step_ids),
@@ -402,6 +424,7 @@ def run():
     print(
         f"Assessment: {len(direct)} direct criteria, "
         f"{len(supplementary)} supplementary criteria, "
+        f"{len(diagnostic)} diagnostic criteria, "
         f"{len(questions)} original questions linked."
     )
     print(

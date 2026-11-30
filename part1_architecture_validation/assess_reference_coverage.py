@@ -274,7 +274,7 @@ def experiment_section(rows, source_path):
     return lines
 
 
-def write_report(path, model, variations, configurations, criterion_rows, component_rows, capability_rows, summary_rows, audit_rows, atam_rows, experiment_rows, experiment_path):
+def write_report(path, model, variations, configurations, criterion_rows, component_rows, capability_rows, summary_rows, audit_rows, diagnostic_rows, atam_rows, experiment_rows, experiment_path):
     lines = [
         '# R7 reference-architecture assessment', '',
         'This report assesses the conceptual reference architecture using explicit criterion reviews. '
@@ -315,6 +315,12 @@ def write_report(path, model, variations, configurations, criterion_rows, compon
                   table(['Configuration', 'Evidence type', 'Coverage', 'Unresolved checks'],
                         [[r['configuration'], r['configuration_evidence_type'], r['coverage'], r['unresolved_checks']]
                          for r in audit_rows]), '']
+    if diagnostic_rows:
+        lines += ['## Diagnostic architectural findings (not counted in R7 coverage)', '',
+                  'These observations concern specific allocations, not the sufficiency of the entire capability.', '',
+                  table(['Configuration', 'Diagnostic check', 'Verdict', 'Rationale'],
+                        [[r['configuration'], r['check'], r['verdict'], r['rationale']]
+                         for r in diagnostic_rows]), '']
     if atam_rows:
         lines += ['## Separate ATAM comparison', '',
                   'This supplied interpretation is not independently reproduced gap evidence.', '',
@@ -380,15 +386,23 @@ def run(models, results, experiment_summary=None):
     if strings(model.get('supporting_flow_checks', []), 'Supporting flow checks'):
         raise ValueError('Move supplementary audit checks to supplementary_flow_checks; direct R7 coverage uses capability checks only.')
     supplementary = strings(model.get('supplementary_flow_checks', []), 'Supplementary flow checks')
+    diagnostic = strings(model.get('diagnostic_checks', []), 'Diagnostic checks')
     if set(supplementary) - set(checks):
         raise ValueError('Unknown supplementary check.')
+    if set(diagnostic) - set(checks):
+        raise ValueError('Unknown diagnostic check.')
     required = set()
     for capability in capabilities.values():
         required.update(strings(capability['mandatory_checks'],
                                 f"Mandatory checks for {capability['id']}", allow_empty=False))
     if required - set(checks):
         raise ValueError(f'Unknown checks: {sorted(required - set(checks))}')
-    criterion_rows, component_rows, capability_rows, summary_rows, audit_rows = [], [], [], [], []
+    diagnostic_set, supplementary_set = set(diagnostic), set(supplementary)
+    if (required & diagnostic_set or required & supplementary_set or diagnostic_set & supplementary_set):
+        raise ValueError('Mandatory, supplementary, and diagnostic check sets must be disjoint.')
+    if required | diagnostic_set | supplementary_set != set(checks):
+        raise ValueError('Every check must be assigned as mandatory, supplementary, or diagnostic.')
+    criterion_rows, component_rows, capability_rows, summary_rows, audit_rows, diagnostic_rows = [], [], [], [], [], []
     atam_rows = []
     for entry in model.get('atam_comparison', []):
         atam_rows.append({'gap': entry.get('gap') or '',
@@ -401,6 +415,7 @@ def run(models, results, experiment_summary=None):
             assessed = assessments[key]
             criterion_rows.append({
                 'configuration': configuration, 'configuration_evidence_type': evidence_type, 'check': key, 'kind': check['kind'],
+                'scope': ('direct' if key in required else 'supplementary' if key in supplementary_set else 'diagnostic'),
                 'components': '|'.join(check['components']), 'criterion': check['criterion'],
                 'verdict': assessed['verdict'], 'assessed_by': assessed.get('assessed_by', ''),
                 'assessment_origin': ('configuration_override' if configuration in check.get('configuration_overrides', {}) else 'shared_assessment'),
@@ -409,8 +424,10 @@ def run(models, results, experiment_summary=None):
                 'review_evidence_refs': ' | '.join(assessed.get('supporting_evidence_refs', [])),
                 'open_questions': ' | '.join(assessed.get('open_questions', check['open_questions']))
             })
-        for component in sorted({c for check in checks.values() for c in check['components']}):
-            ids = [key for key, check in checks.items() if component in check['components']]
+        # Only required checks contribute to direct-R7 component coverage.
+        # Audit and diagnostic observations have their own separate outputs.
+        for component in sorted({c for key in required for c in checks[key]['components']}):
+            ids = [key for key in sorted(required) if component in checks[key]['components']]
             component_rows.append({
                 'configuration': configuration, 'configuration_evidence_type': evidence_type, 'component': component,
                 'contribution_coverage': (
@@ -445,6 +462,14 @@ def run(models, results, experiment_summary=None):
             'implementation_assurance': 'not_assessed',
         }
         summary_rows.append(row)
+        for key in diagnostic:
+            diagnostic_rows.append({
+                'configuration': configuration,
+                'check': key,
+                'verdict': assessments[key]['verdict'],
+                'rationale': assessments[key].get('rationale', ''),
+                'review_evidence_refs': ' | '.join(assessments[key].get('supporting_evidence_refs', [])),
+            })
         if supplementary:
             audit_verdicts = [assessments[key]['verdict'] for key in supplementary]
             audit_rows.append({
@@ -472,10 +497,17 @@ def run(models, results, experiment_summary=None):
         write(results / name, rows)
     if audit_rows:
         write(results / 'reference_supporting_flow_coverage.csv', audit_rows)
+    diagnostic_path = results / 'reference_diagnostic_findings.csv'
+    if diagnostic_rows:
+        write(diagnostic_path, diagnostic_rows)
+    elif diagnostic_path.exists():
+        # Avoid presenting a stale diagnostic CSV from an earlier model run.
+        diagnostic_path.unlink()
     if atam_rows:
         write(results / 'atam_comparison.csv', atam_rows)
     write_report(results / 'r7_reference_architecture_report.md', model, variations, configurations,
-                 criterion_rows, component_rows, capability_rows, summary_rows, audit_rows, atam_rows, experiment_rows, experiment_path)
+                 criterion_rows, component_rows, capability_rows, summary_rows, audit_rows,
+                 diagnostic_rows, atam_rows, experiment_rows, experiment_path)
     print('Coverage is computed from explicit criterion reviews; source truth is not automatically verified.')
     print(f'Results written to: {results}')
 

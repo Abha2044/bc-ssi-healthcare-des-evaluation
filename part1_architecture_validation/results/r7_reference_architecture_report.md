@@ -16,8 +16,8 @@ Descriptions come from refined_variations.json; interface criteria and uncertain
 | Architectural difference | Appendix A lists C4.1-C4.3, but not a named C4.4 Obligation Handler. Reported origin: ATAM-derived, not independently verified | add_subcomponent / C4.4 / Obligation Handler. Preparing restrictions is not the same as applying them. | Appendix A reports C6.6 specified but not active at every gateway. Reported origin: ATAM-derived, not independently verified | operationalise_specified_capability / C6.6 / Data Minimizer. The baseline already describes masking and filtering as C6 duties. |
 | Interfaces | Required interaction criteria (compatibility assessed separately): C6 sends request details to C4. / Does the architecture sufficiently specify the decision and obligation information exchanged between C4 and C6? | C6 must understand the restrictions C4 sends; exact API is not specified. | Required interaction criteria (compatibility assessed separately): C6 sends request details to C4. / Does the architecture sufficiently specify the decision and obligation information exchanged between C4 and C6? / Does the architecture specify how authorized record scope is communicated and preserved between C6 and C15? / Does the architecture specify how restrictions are preserved through retrieval and final data release? / C6 sends C5 the information needed for audit. | C6 must understand restrictions and scope from C4/C15. |
 | State | Policy definitions: C4.2 is the named policy registry. Actual storage and consistency are not tested. / Current consent state: C4.2 holds current consent. Consent synchronization is not tested. | No new persistent state owner is established. | Decision and obligations for the current request: No persistent owner is claimed. A temporary request does not require a stored session. | This request does not imply persistent session state. |
-| Remaining uncertainty | I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? | I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? | I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? / I3-SCOPE: Which restrictions belong to C6 or C15? \| How is the authorized record scope preserved? / I4-DATA: Can any restricted data reappear before release? / I5-AUDIT: What audit event does C6 send to C5? | I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? / I3-SCOPE: Which restrictions belong to C6 or C15? \| How is the authorized record scope preserved? / I4-DATA: Can any restricted data reappear before release? / I5-AUDIT: What audit event does C6 send to C5? |
-| Configuration coverage | baseline: undetermined (8 supported, 3 unresolved). Whole configuration, not component-alone coverage. | C4_star_only: undetermined (8 supported, 3 unresolved). Whole configuration, not component-alone coverage. | baseline: undetermined (8 supported, 3 unresolved). Whole configuration, not component-alone coverage. | C6_star_only: undetermined (9 supported, 3 unresolved). Whole configuration, not component-alone coverage. |
+| Remaining uncertainty | C4-OBLIGATIONS-PREPARATION: Do C4.1 Policy Evaluator and C4.3 Decision API collectively provide the obligation-preparation responsibility attributed to C4 in Table C? / I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? | I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? | C6-OBLIGATIONS-COLLECTIVE-ALLOCATION: Does C15.4 plus the existing C6 enforcement role cover obligations for which C6.6 is not allocated? \| Can the collective allocation support field masking as well as authorized-record filtering when both apply? / I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? / I3-SCOPE: Which restrictions belong to C6 or C15? \| How is the authorized record scope preserved? / I4-DATA: Can any restricted data reappear before release? / I5-AUDIT: What audit event does C6 send to C5? | I2-RESPONSE: Do C4 and C6 agree on restrictions? \| What happens if a restriction cannot be applied? / I3-SCOPE: Which restrictions belong to C6 or C15? \| How is the authorized record scope preserved? / I4-DATA: Can any restricted data reappear before release? / I5-AUDIT: What audit event does C6 send to C5? |
+| Configuration coverage | baseline: undetermined (8 supported, 5 unresolved). Whole configuration, not component-alone coverage. | C4_star_only: undetermined (9 supported, 4 unresolved). Whole configuration, not component-alone coverage. | baseline: undetermined (8 supported, 5 unresolved). Whole configuration, not component-alone coverage. | C6_star_only: undetermined (9 supported, 4 unresolved). Whole configuration, not component-alone coverage. |
 | Source basis | Requirements Appendix B, Section A R7 and Table C R7 / Appendix_A_corrected(1).docx, Table A-0 / Appendix_A_corrected(1).docx, Section A.0 consent-role clarification | Appendix_A_corrected(1).docx, Table A-11 / Appendix_A_corrected(1).docx, Table A-11.2 / Appendix_A_corrected(1).docx, Table A-13 | Requirements Appendix B, Section A R7 and Table C R7 / Appendix_A_corrected(1).docx, Table A-0 | Appendix_A_corrected(1).docx, Table A-11 / Appendix_A_corrected(1).docx, Table A-11.2 / Appendix_A_corrected(1).docx, Table A-12 |
 
 C4* and C6* columns describe each individual replacement. The combined configuration is assessed in the results below. The separately labelled proposed logical design contains additional rules and must not be treated as evidence of a refinement-only improvement.
@@ -26,11 +26,11 @@ C4* and C6* columns describe each individual replacement. The combined configura
 
 | Configuration | Evidence type | Coverage | Supported | Unsupported | Unresolved | Not applicable |
 | --- | --- | --- | --- | --- | --- | --- |
-| baseline | documented_baseline_design | undetermined | 8 | 1 | 3 | 2 |
-| C4_star_only | atam_derived_refinement | undetermined | 8 | 1 | 3 | 2 |
-| C6_star_only | atam_derived_refinement | undetermined | 9 | 0 | 3 | 2 |
-| C4_C6_star | atam_derived_refinement | undetermined | 9 | 0 | 3 | 2 |
-| R7_proposed_logical_design | proposed_design | full | 12 | 0 | 0 | 2 |
+| baseline | documented_baseline_design | undetermined | 8 | 0 | 5 | 2 |
+| C4_star_only | atam_derived_refinement | undetermined | 9 | 0 | 4 | 2 |
+| C6_star_only | atam_derived_refinement | undetermined | 9 | 0 | 4 | 2 |
+| C4_C6_star | atam_derived_refinement | undetermined | 10 | 0 | 3 | 2 |
+| R7_proposed_logical_design | proposed_design | full | 13 | 0 | 0 | 2 |
 
 Reviews are inherited from the shared assessment unless an explicit configuration override is supplied. Identical results therefore do not establish that baseline and refined implementations behave identically.
 
@@ -39,11 +39,11 @@ Reviews are inherited from the shared assessment unless an explicit configuratio
 | Configuration | Capability | Coverage | Unresolved checks |
 | --- | --- | --- | --- |
 | baseline | enforce_need_to_know_decision | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
-| baseline | enforce_disclosure_obligations | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
+| baseline | enforce_disclosure_obligations | undetermined | C4-OBLIGATIONS-PREPARATION\|C6-OBLIGATIONS-COLLECTIVE-ALLOCATION\|I2-RESPONSE\|I3-SCOPE\|I4-DATA |
 | C4_star_only | enforce_need_to_know_decision | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
-| C4_star_only | enforce_disclosure_obligations | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
+| C4_star_only | enforce_disclosure_obligations | undetermined | C6-OBLIGATIONS-COLLECTIVE-ALLOCATION\|I2-RESPONSE\|I3-SCOPE\|I4-DATA |
 | C6_star_only | enforce_need_to_know_decision | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
-| C6_star_only | enforce_disclosure_obligations | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
+| C6_star_only | enforce_disclosure_obligations | undetermined | C4-OBLIGATIONS-PREPARATION\|I2-RESPONSE\|I3-SCOPE\|I4-DATA |
 | C4_C6_star | enforce_need_to_know_decision | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
 | C4_C6_star | enforce_disclosure_obligations | undetermined | I2-RESPONSE\|I3-SCOPE\|I4-DATA |
 | R7_proposed_logical_design | enforce_need_to_know_decision | full | None |
@@ -56,30 +56,25 @@ Each result concerns that component’s assigned checks, not its ability to sati
 | Configuration | Component | Contribution coverage | Unresolved checks |
 | --- | --- | --- | --- |
 | baseline | C14 | not_applicable | 0 |
-| baseline | C15 | undetermined | 2 |
-| baseline | C4 | undetermined | 1 |
-| baseline | C5 | undetermined | 2 |
+| baseline | C15 | undetermined | 3 |
+| baseline | C4 | undetermined | 2 |
 | baseline | C6 | undetermined | 4 |
 | C4_star_only | C14 | not_applicable | 0 |
-| C4_star_only | C15 | undetermined | 2 |
+| C4_star_only | C15 | undetermined | 3 |
 | C4_star_only | C4 | undetermined | 1 |
-| C4_star_only | C5 | undetermined | 2 |
 | C4_star_only | C6 | undetermined | 4 |
 | C6_star_only | C14 | not_applicable | 0 |
 | C6_star_only | C15 | undetermined | 2 |
-| C6_star_only | C4 | undetermined | 1 |
-| C6_star_only | C5 | undetermined | 2 |
-| C6_star_only | C6 | undetermined | 4 |
+| C6_star_only | C4 | undetermined | 2 |
+| C6_star_only | C6 | undetermined | 3 |
 | C4_C6_star | C14 | not_applicable | 0 |
 | C4_C6_star | C15 | undetermined | 2 |
 | C4_C6_star | C4 | undetermined | 1 |
-| C4_C6_star | C5 | undetermined | 2 |
-| C4_C6_star | C6 | undetermined | 4 |
+| C4_C6_star | C6 | undetermined | 3 |
 | R7_proposed_logical_design | C14 | not_applicable | 0 |
 | R7_proposed_logical_design | C15 | full | 0 |
 | R7_proposed_logical_design | C4 | full | 0 |
-| R7_proposed_logical_design | C5 | undetermined | 2 |
-| R7_proposed_logical_design | C6 | undetermined | 1 |
+| R7_proposed_logical_design | C6 | full | 0 |
 
 ## Supporting audit completeness
 
@@ -93,6 +88,18 @@ These checks do not determine direct R7 coverage.
 | C4_C6_star | atam_derived_refinement | undetermined | C5-ENFORCEMENT-OUTCOME\|I5-AUDIT |
 | R7_proposed_logical_design | proposed_design | undetermined | C5-ENFORCEMENT-OUTCOME\|I5-AUDIT |
 
+## Diagnostic architectural findings (not counted in R7 coverage)
+
+These observations concern specific allocations, not the sufficiency of the entire capability.
+
+| Configuration | Diagnostic check | Verdict | Rationale |
+| --- | --- | --- | --- |
+| baseline | C6-OBLIGATIONS-MECHANISM | unsupported | Appendix A, Table A-0, identifies C6.6 Data Minimizer as a Privacy &amp; Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. The enforcement responsibility exists, but the required gateway-instance allocation is absent. |
+| C4_star_only | C6-OBLIGATIONS-MECHANISM | unsupported | Appendix A, Table A-0, identifies C6.6 Data Minimizer as a Privacy &amp; Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. The enforcement responsibility exists, but the required gateway-instance allocation is absent. |
+| C6_star_only | C6-OBLIGATIONS-MECHANISM | supported | Appendix A, Tables A-11.2 and A-12, explicitly specify C6.6 Data Minimizer at the gateway instances across the refined architecture. This supports architectural allocation, not verified runtime enforcement. |
+| C4_C6_star | C6-OBLIGATIONS-MECHANISM | supported | Appendix A, Tables A-11.2 and A-12, explicitly specify C6.6 Data Minimizer at the gateway instances across the refined architecture. This supports architectural allocation, not verified runtime enforcement. |
+| R7_proposed_logical_design | C6-OBLIGATIONS-MECHANISM | supported | The proposed design specifies the masking and filtering rules and the blocking behaviour when an obligation cannot be applied. |
+
 ## Separate ATAM comparison
 
 This supplied interpretation is not independently reproduced gap evidence.
@@ -100,7 +107,7 @@ This supplied interpretation is not independently reproduced gap evidence.
 | ATAM gap | Interpretation |
 | --- | --- |
 | G2 | C4* adds a named handler, but baseline already documents obligations. |
-| G3 | Appendix B assigns masking and filtering to C6, and Table A-0 states the C6.6 minimiser is not enforced at any gateway instance. The two statements are now assessed separately by C6-OBLIGATIONS-ASSIGNED and C6-OBLIGATIONS-MECHANISM. C6* changes the second. |
+| G3 | Appendix B assigns masking and filtering to C6, while Table A-0 records absent C6.6 gateway allocation. The specific diagnostic check is unsupported; alternative collective baseline allocation remains undetermined. C6* makes named allocation explicit, without resolving I2-I4. |
 |  | I2, I3 and I4 are still unclear in baseline evidence; this is not a newly proven gap. |
 
 ## R7 executable variation comparison
@@ -146,9 +153,11 @@ This is a bounded functional experiment, not DES or a performance measurement. T
 | --- | --- | --- | --- | --- | --- | --- |
 | C4-DECISION | behaviour | supported | shared_assessment | Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C4-OBLIGATIONS | behaviour | supported | shared_assessment | Appendix B says C4 returns obligations with its decision. It does not prove every rule is selected correctly. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
+| C4-OBLIGATIONS-PREPARATION | behaviour | undetermined | shared_assessment | Table C states that C4 returns permit/deny and obligations. Table A-0 lists C4.1-C4.3 but no C4.4. The supplied baseline documentation does not establish whether the existing C4 elements collectively prepare or select all applicable R7 obligations. The absence of a named C4.4 alone is not proof that this capability is missing. | Requirements Appendix B, Table C R7 \| Appendix_A_corrected(1).docx, Table A-0, C4 \| r7_baseline_sufficiency_review.md, Section 2 | Do C4.1 Policy Evaluator and C4.3 Decision API collectively provide the obligation-preparation responsibility attributed to C4 in Table C? |
 | C6-DECISION | behaviour | supported | shared_assessment | Appendix B describes permitted access and denial through C6. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C6-OBLIGATIONS-ASSIGNED | behaviour | supported | shared_assessment | Appendix B assigns masking and filtering to C6. Full execution is assessed separately. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C6-OBLIGATIONS-MECHANISM | behaviour | unsupported | shared_assessment | Appendix A, Table A-0, identifies C6.6 Data Minimizer as a Privacy &amp; Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. The enforcement responsibility exists, but the required gateway-instance allocation is absent. | Appendix_A_corrected.docx, Table A-0, C6 deployment column |  |
+| C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | behaviour | undetermined | shared_assessment | Table C describes C6 masking/filtering and C15 labels/filters, and Table A-0 lists C15.4 Authorization Filter. Table A-0 explicitly reports missing C6.6 allocation, but the supplied evidence does not establish whether the remaining C6+C15.4 arrangement provides equivalent allocation for all applicable R7 restrictions. The C6.6-specific omission remains a separate diagnostic observation. | Requirements Appendix B, Table C R7 \| Appendix_A_corrected(1).docx, Table A-0, C6 and C15 \| r7_baseline_sufficiency_review.md, Section 3 | Does C15.4 plus the existing C6 enforcement role cover obligations for which C6.6 is not allocated? \| Can the collective allocation support field masking as well as authorized-record filtering when both apply? |
 | C15-SCOPE | behaviour | supported | shared_assessment | Appendix B assigns scoped FHIR retrieval and filters to C15. Coordination with C6 still needs review. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C5-AUDIT | behaviour | supported | shared_assessment | Appendix B assigns access logging to C5; detailed enforcement logs are not proven. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | I1-REQUEST | interface | supported | shared_assessment | Appendix B specifies subject, resource, action, purpose and relevant consent in the policy flow. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
@@ -168,9 +177,11 @@ This is a bounded functional experiment, not DES or a performance measurement. T
 | --- | --- | --- | --- | --- | --- | --- |
 | C4-DECISION | behaviour | supported | shared_assessment | Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C4-OBLIGATIONS | behaviour | supported | configuration_override | C4* adds the named C4.4 Obligation handler. That clarifies who prepares restrictions, not whether C6 understands them. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-13 |  |
+| C4-OBLIGATIONS-PREPARATION | behaviour | supported | configuration_override | The C4* refinement explicitly allocates responsibility for preparing restrictions to C4.4. This addresses allocation, not shared semantics or runtime correctness. | refined_variations.json, C4_star.change \| Appendix_A_corrected(1).docx, Table A-11.2 |  |
 | C6-DECISION | behaviour | supported | shared_assessment | Appendix B describes permitted access and denial through C6. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C6-OBLIGATIONS-ASSIGNED | behaviour | supported | shared_assessment | Appendix B assigns masking and filtering to C6. Full execution is assessed separately. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C6-OBLIGATIONS-MECHANISM | behaviour | unsupported | shared_assessment | Appendix A, Table A-0, identifies C6.6 Data Minimizer as a Privacy &amp; Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. The enforcement responsibility exists, but the required gateway-instance allocation is absent. | Appendix_A_corrected.docx, Table A-0, C6 deployment column |  |
+| C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | behaviour | undetermined | shared_assessment | Table C describes C6 masking/filtering and C15 labels/filters, and Table A-0 lists C15.4 Authorization Filter. Table A-0 explicitly reports missing C6.6 allocation, but the supplied evidence does not establish whether the remaining C6+C15.4 arrangement provides equivalent allocation for all applicable R7 restrictions. The C6.6-specific omission remains a separate diagnostic observation. | Requirements Appendix B, Table C R7 \| Appendix_A_corrected(1).docx, Table A-0, C6 and C15 \| r7_baseline_sufficiency_review.md, Section 3 | Does C15.4 plus the existing C6 enforcement role cover obligations for which C6.6 is not allocated? \| Can the collective allocation support field masking as well as authorized-record filtering when both apply? |
 | C15-SCOPE | behaviour | supported | shared_assessment | Appendix B assigns scoped FHIR retrieval and filters to C15. Coordination with C6 still needs review. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C5-AUDIT | behaviour | supported | shared_assessment | Appendix B assigns access logging to C5; detailed enforcement logs are not proven. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | I1-REQUEST | interface | supported | shared_assessment | Appendix B specifies subject, resource, action, purpose and relevant consent in the policy flow. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
@@ -190,9 +201,11 @@ This is a bounded functional experiment, not DES or a performance measurement. T
 | --- | --- | --- | --- | --- | --- | --- |
 | C4-DECISION | behaviour | supported | shared_assessment | Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C4-OBLIGATIONS | behaviour | supported | shared_assessment | Appendix B says C4 returns obligations with its decision. It does not prove every rule is selected correctly. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
+| C4-OBLIGATIONS-PREPARATION | behaviour | undetermined | shared_assessment | Table C states that C4 returns permit/deny and obligations. Table A-0 lists C4.1-C4.3 but no C4.4. The supplied baseline documentation does not establish whether the existing C4 elements collectively prepare or select all applicable R7 obligations. The absence of a named C4.4 alone is not proof that this capability is missing. | Requirements Appendix B, Table C R7 \| Appendix_A_corrected(1).docx, Table A-0, C4 \| r7_baseline_sufficiency_review.md, Section 2 | Do C4.1 Policy Evaluator and C4.3 Decision API collectively provide the obligation-preparation responsibility attributed to C4 in Table C? |
 | C6-DECISION | behaviour | supported | shared_assessment | Appendix B describes permitted access and denial through C6. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C6-OBLIGATIONS-ASSIGNED | behaviour | supported | configuration_override | C6* makes C6.6 operationally explicit; the baseline already documents filtering. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-13 |  |
 | C6-OBLIGATIONS-MECHANISM | behaviour | supported | configuration_override | Appendix A, Tables A-11.2 and A-12, explicitly specify C6.6 Data Minimizer at the gateway instances across the refined architecture. This supports architectural allocation, not verified runtime enforcement. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-12 |  |
+| C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | behaviour | supported | configuration_override | C6* explicitly allocates C6.6 Data Minimizer to gateway instances, while C15 provides authorization filtering. This supports capability allocation, but shared meanings, scope transmission and final release remain separately undetermined in I2-I4. | refined_variations.json, C6_star.change \| Appendix_A_corrected(1).docx, Table A-11.2 and A-12 |  |
 | C15-SCOPE | behaviour | supported | shared_assessment | Appendix B assigns scoped FHIR retrieval and filters to C15. Coordination with C6 still needs review. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C5-AUDIT | behaviour | supported | shared_assessment | Appendix B assigns access logging to C5; detailed enforcement logs are not proven. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | I1-REQUEST | interface | supported | shared_assessment | Appendix B specifies subject, resource, action, purpose and relevant consent in the policy flow. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
@@ -212,9 +225,11 @@ This is a bounded functional experiment, not DES or a performance measurement. T
 | --- | --- | --- | --- | --- | --- | --- |
 | C4-DECISION | behaviour | supported | shared_assessment | Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C4-OBLIGATIONS | behaviour | supported | configuration_override | C4* adds the named C4.4 Obligation handler. Shared meaning with C6 is still open. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-13 |  |
+| C4-OBLIGATIONS-PREPARATION | behaviour | supported | configuration_override | C4* explicitly allocates obligation preparation to C4.4; communication and enforcement semantics are evaluated separately. | refined_variations.json, C4_star.change \| Appendix_A_corrected(1).docx, Table A-11.2 |  |
 | C6-DECISION | behaviour | supported | shared_assessment | Appendix B describes permitted access and denial through C6. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C6-OBLIGATIONS-ASSIGNED | behaviour | supported | configuration_override | C6* makes C6.6 operationally explicit; contract meaning is still unproven. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-13 |  |
 | C6-OBLIGATIONS-MECHANISM | behaviour | supported | configuration_override | Appendix A, Tables A-11.2 and A-12, explicitly specify C6.6 Data Minimizer at the gateway instances across the refined architecture. This supports architectural allocation, not verified runtime enforcement. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-12 |  |
+| C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | behaviour | supported | configuration_override | C6* provides named gateway-side minimization allocation and C15 filtering is documented. The I2-I4 interface sufficiency checks remain separate. | refined_variations.json, C6_star.change \| Appendix_A_corrected(1).docx, Table A-11.2 and A-12 |  |
 | C15-SCOPE | behaviour | supported | shared_assessment | Appendix B assigns scoped FHIR retrieval and filters to C15. Coordination with C6 still needs review. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C5-AUDIT | behaviour | supported | shared_assessment | Appendix B assigns access logging to C5; detailed enforcement logs are not proven. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | I1-REQUEST | interface | supported | shared_assessment | Appendix B specifies subject, resource, action, purpose and relevant consent in the policy flow. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
@@ -234,9 +249,11 @@ This is a bounded functional experiment, not DES or a performance measurement. T
 | --- | --- | --- | --- | --- | --- | --- |
 | C4-DECISION | behaviour | supported | shared_assessment | Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C4-OBLIGATIONS | behaviour | supported | configuration_override | A fixed proposed policy and consent example produces the expected restrictions (T6). This is not a complete policy engine. | Requirements Appendix B, Section A R7 and Table C R7 \| refined_variations.json, proposed_selection_example \| test_proposed_contracts.py, derive_policy_response \| results/proposed_selection_test_results.csv, R7-T6 |  |
+| C4-OBLIGATIONS-PREPARATION | behaviour | supported | configuration_override | The proposed design includes C4.4 and an illustrative fixed policy/consent example for preparing obligations. This supports the selected modeled allocation, not general implementation correctness. | refined_variations.json, C4_star.change \| refined_variations.json, proposed_selection_example |  |
 | C6-DECISION | behaviour | supported | shared_assessment | Appendix B describes permitted access and denial through C6. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
 | C6-OBLIGATIONS-ASSIGNED | behaviour | supported | configuration_override | C6* makes the enforcement role explicit; the proposed tests assess selected actions separately. | Appendix_A_corrected(1).docx, Table A-11.2 \| Appendix_A_corrected(1).docx, Table A-13 |  |
 | C6-OBLIGATIONS-MECHANISM | behaviour | supported | configuration_override | The proposed design specifies the masking and filtering rules and the blocking behaviour when an obligation cannot be applied. | proposed_contracts.json, CONTRACT-R7-I2 \| refined_variations.json, proposed_logical_rules.I2-RESPONSE \| test_proposed_contracts.py, enforce_reference |  |
+| C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | behaviour | supported | configuration_override | The proposed design explicitly allocates C15 authorized filtering and C6 masking prior to release in a selected model. It does not prove historical implementation or general FHIR correctness. | refined_variations.json, proposed_logical_rules \| refined_variations.json, proposed_retrieval_example \| proposed_contracts.json, CONTRACT-R7-I2 |  |
 | C15-SCOPE | behaviour | supported | shared_assessment | Appendix B assigns scoped FHIR retrieval and filters to C15. Coordination with C6 still needs review. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | C5-AUDIT | behaviour | supported | shared_assessment | Appendix B assigns access logging to C5; detailed enforcement logs are not proven. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |  |
 | I1-REQUEST | interface | supported | shared_assessment | Appendix B specifies subject, resource, action, purpose and relevant consent in the policy flow. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |  |
