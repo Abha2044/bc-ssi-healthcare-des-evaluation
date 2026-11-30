@@ -216,11 +216,12 @@
           "necessity": "mandatory",
           "source_fragment": "with obligations (mask/filter)",
           "supported_actions": {
-            "satisfaction_rule": "at_least_one",
+            "satisfaction_rule": "all_applicable",
             "alternatives": [
               "mask_response",
               "filter_response"
-            ]
+            ],
+            "interpretation": "Every masking or filtering obligation applicable to the selected request must be covered by the architecture."
           }
         }
       ]
