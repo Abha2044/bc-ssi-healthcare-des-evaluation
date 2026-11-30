@@ -66,6 +66,40 @@ The missing C6.6 allocation remains a separate unsupported diagnostic. Its absen
 
 If both masking and filtering are required for a request, **both must be covered**.
 
+
+## Comparison with ATAM Findings
+
+### G2 — Obligation Handling (C4.4)
+
+**ATAM finding:** The baseline lacks a dedicated C4.4 Obligation Handler.
+
+**Completeness findings:**
+- C4 obligation-return responsibility: Supported.
+- C4 obligation-preparation allocation: Undetermined.
+- C4–C6 interaction (I2): Undetermined.
+- C4* explicitly allocates obligation preparation, but I2 remains undetermined.
+
+**Interpretation:** The completeness assessment qualifies G2. It identifies uncertainty about adequate obligation preparation without demonstrating that C4.4 is the only valid solution.
+
+### G3 — Data Minimization (C6.6)
+
+**ATAM finding:** C6.6 is not allocated to the gateway instances in the baseline.
+
+**Completeness findings:**
+- C6 enforcement responsibility: Supported.
+- Collective C6+C15 enforcement allocation: Undetermined.
+- C6.6-specific allocation: Unsupported (diagnostic).
+- C6* explicitly adds C6.6 allocation, but I3 and I4 remain undetermined.
+
+**Interpretation:** The completeness assessment preserves the specific G3 allocation finding while showing that complete R7 enforcement and the sufficiency of alternative arrangements remain unresolved.
+
+### Overall Comparison
+
+The requirement-based assessment distinguishes documented responsibilities, specific missing allocations, and unresolved collective sufficiency or interactions.
+
+The findings qualify the earlier ATAM results but do not independently rediscover G2 or G3, because this pilot uses ATAM-informed architectural evidence.
+
+
 ## 4. What do the PoC results tell us?
 
 The appendix reports that Walt.id had no full R7 PDP/ABAC/FHIR-layer filtering, and Credo mainly relied on SMART scopes. Its convergence matrix relates these limits to G2/G3.
