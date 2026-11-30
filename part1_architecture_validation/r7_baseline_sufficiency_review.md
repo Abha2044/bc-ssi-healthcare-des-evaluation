@@ -1,0 +1,65 @@
+# R7 Baseline Sufficiency Review
+
+**Question:** Can the existing reference-architecture components **collectively support R7** without necessarily adding C4.4 or C6.6?
+
+**Scope:** One authenticated request with fixed policy and consent. This evaluates **architecture documentation**, not running software.
+
+**Sources used:** The supplied *Artifact 3 traceability appendix* (R7 description, Table A R7/R8, Table C R7, and Table B) and the baseline component inventory **Table A-0** supplied earlier. **These are the available baseline sources; this review does not assume there are others.**
+
+## 1. What is already documented?
+
+| Responsibility | Documented evidence | Assessment |
+|---|---|---|
+| Make need-to-know decision | C4 is the Policy Engine (R7 narrative; Table C) | **Supported responsibility** |
+| Return restrictions with decision | C4 returns permit/deny plus obligations (R7 narrative; Table A R7; Table C) | **Supported responsibility** |
+| Enforce decision | C6 is assigned enforcement (Table C) | **Supported responsibility** |
+| Apply masking/filtering | C6 handles masking/filtering; C15 supports authorized filtering (Table A R7/R8; Table C) | **Supported responsibilities** |
+| Coordinate restrictions through release | I2 (C4→C6), I3 and I4 (C6↔C15) lack sufficient architectural detail about shared meaning, scope preservation and final release | **Undetermined** |
+
+## 2. Can C4.1 + C4.3 cover obligations without C4.4?
+
+**Evidence:** Table C says C4 returns decisions and obligations. Table A-0 lists C4.1 Policy Evaluator, C4.2 Policy Registry and C4.3 Decision API; **C4.4 is absent**.
+
+**Finding:** The **responsibility to return obligations is documented**. But the available descriptions do not establish whether C4.1 and C4.3 adequately *prepare/select* every applicable obligation without C4.4.
+
+**Collective sufficiency: Undetermined.** A missing named subcomponent alone does not prove that the whole capability is missing.
+
+### C4 preparation (Level 2) versus I2 response (Level 3)
+
+| Check | What it asks | What the sources establish | Baseline verdict |
+|---|---|---|---|
+| **C4-OBLIGATIONS-PREPARATION** (Level 2) | Who is responsible for selecting/preparing the applicable restrictions? | Table C assigns C4 the obligation-return role; Table A-0 identifies C4.1/C4.3, but does not establish their collective preparation allocation. | **Undetermined** |
+| **I2-RESPONSE** (Level 3) | How are the restrictions communicated and understood across C4→C6? | The R7 narrative and Table C identify the decision-plus-obligations exchange, but do not adequately establish shared restriction meanings or handling when an obligation cannot be applied. | **Undetermined** |
+
+**Why both checks matter:** Level 2 concerns *preparing* the restrictions within the architecture; Level 3 concerns *communicating and interpreting* them between components. These are different architectural questions. Neither verdict requires implementation-level API fields or proves the baseline software fails.
+
+## 3. Can C6 + C15.4 cover restrictions without C6.6?
+
+**Evidence:** Table A R7/R8 and Table C assign masking/filtering to C6 and filtering to C15. Table A-0 lists C15.4 Authorization Filter but reports that **C6.6 is not allocated to gateway instances**.
+
+**Findings:**
+
+- **Specific C6.6 allocation: Unsupported** (documented missing allocation).
+- **Alternative C6 + C15.4 sufficiency: Undetermined.** The available descriptions do not establish that C15.4 or another existing element can cover every applicable obligation, including field masking, and ensure it remains applied before release.
+
+If both masking and filtering are required for a request, **both must be covered**.
+
+## 4. What do the PoC results tell us?
+
+The appendix reports that Walt.id had no full R7 PDP/ABAC/FHIR-layer filtering, and Credo mainly relied on SMART scopes. Its convergence matrix relates these limits to G2/G3.
+
+**These are observations about the PoCs, not proof that the conceptual reference architecture lacks every corresponding responsibility.** They explain the earlier concerns but do not settle collective baseline sufficiency.
+
+## 5. Conclusion — what can we do with only these sources?
+
+**We can complete the documentary review now. We do not need to search for documents that do not exist.**
+
+- **Supported:** High-level C4, C6 and C15 responsibilities are described.
+- **Unsupported:** The specific C6.6 gateway allocation is documented as missing.
+- **Undetermined:** Whether existing combinations fully replace C4.4/C6.6, and whether I2–I4 adequately preserve all restrictions.
+
+The **latest validated direct R7 baseline assessment** reports **8 supported, 0 unsupported, 5 undetermined, 2 N/A → overall undetermined**. The missing C6.6 allocation is retained as a **separate unsupported diagnostic**, not counted among the direct capability checks. These results come from the existing assessment JSON and Python outputs; this Markdown review does not recalculate them.
+
+**Next action:** Apply the same Level 2/Level 3 distinction to **C6+C15.4** (collective allocation) and **I3/I4** (scope and release interactions). Then compare the documented findings with ATAM G2/G3, distinguishing confirmed allocation omissions from unresolved collective sufficiency. No JSON or Python changes are needed unless this evidence review justifies a different criterion or verdict.
+
+**Research limitation:** This is an ATAM-informed documentary assessment, not independent rediscovery of G2/G3 or proof of runtime correctness.
