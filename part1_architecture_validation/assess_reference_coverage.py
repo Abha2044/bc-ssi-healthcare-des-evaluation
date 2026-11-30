@@ -92,6 +92,39 @@ def table(headers, rows):
     return '\n'.join(lines)
 
 
+
+def three_level_baseline_summary(criterion_rows, capability_rows):
+    """Organize already-reviewed baseline evidence; never compute new verdicts."""
+    baseline = [r for r in criterion_rows
+                if r['configuration'] == 'baseline' and r['scope'] == 'direct']
+    capabilities = [r for r in capability_rows if r['configuration'] == 'baseline']
+    if not baseline or not capabilities:
+        return []
+
+    def checks_of_kind(kind):
+        selected = [r for r in baseline if r['kind'] == kind]
+        return table(['Check', 'Recorded verdict'],
+                     [[r['check'], r['verdict']] for r in selected])
+
+    return [
+        '## Three-level R7 assessment — baseline', '',
+        'This is a presentation of existing documented judgments, not a new '
+        'scoring method or independent validation.', '',
+        '### Level 1 — Required capabilities', '',
+        'Capability coverage is derived from applicable required checks, not '
+        'independently scored at this level.', '',
+        table(['Capability', 'Recorded coverage'],
+              [[r['capability'], r['coverage']] for r in capabilities]), '',
+        '### Level 2 — Architectural responsibilities and allocation', '',
+        checks_of_kind('behaviour'), '',
+        '### Level 3 — Necessary interactions', '',
+        checks_of_kind('interface'), '',
+        '### Supporting state (cross-cutting)', '',
+        checks_of_kind('state'), '',
+        'The C6.6-specific allocation finding remains a separate diagnostic '
+        'and does not determine direct capability coverage by itself.', '',
+    ]
+
 def component_comparison(variations, criterion_rows, summary_rows):
     """Render sourced descriptions and actual review outcomes; never assign verdicts."""
     baselines = {entry["component_id"]: entry
@@ -309,6 +342,7 @@ def write_report(path, model, variations, configurations, criterion_rows, compon
               [[r['configuration'], r['component'], r['contribution_coverage'], r['unresolved_checks']]
                for r in component_rows]), '',
     ]
+    lines += three_level_baseline_summary(criterion_rows, capability_rows)
     if audit_rows:
         lines += ['## Supporting audit completeness', '',
                   'These checks do not determine direct R7 coverage.', '',

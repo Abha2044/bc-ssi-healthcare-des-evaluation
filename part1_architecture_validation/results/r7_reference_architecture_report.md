@@ -76,6 +76,51 @@ Each result concerns that component’s assigned checks, not its ability to sati
 | R7_proposed_logical_design | C4 | full | 0 |
 | R7_proposed_logical_design | C6 | full | 0 |
 
+## Three-level R7 assessment — baseline
+
+This is a presentation of existing documented judgments, not a new scoring method or independent validation.
+
+### Level 1 — Required capabilities
+
+Capability coverage is derived from applicable required checks, not independently scored at this level.
+
+| Capability | Recorded coverage |
+| --- | --- |
+| enforce_need_to_know_decision | undetermined |
+| enforce_disclosure_obligations | undetermined |
+
+### Level 2 — Architectural responsibilities and allocation
+
+| Check | Recorded verdict |
+| --- | --- |
+| C4-DECISION | supported |
+| C4-OBLIGATIONS | supported |
+| C4-OBLIGATIONS-PREPARATION | undetermined |
+| C6-DECISION | supported |
+| C6-OBLIGATIONS-ASSIGNED | supported |
+| C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | undetermined |
+| C15-SCOPE | supported |
+
+### Level 3 — Necessary interactions
+
+| Check | Recorded verdict |
+| --- | --- |
+| I1-REQUEST | supported |
+| I2-RESPONSE | undetermined |
+| I3-SCOPE | undetermined |
+| I4-DATA | undetermined |
+
+### Supporting state (cross-cutting)
+
+| Check | Recorded verdict |
+| --- | --- |
+| STATE-POLICY | supported |
+| STATE-CONSENT | supported |
+| STATE-REQUEST | not_applicable |
+| STATE-CONSENT-COORDINATION | not_applicable |
+
+The C6.6-specific allocation finding remains a separate diagnostic and does not determine direct capability coverage by itself.
+
 ## Supporting audit completeness
 
 These checks do not determine direct R7 coverage.
