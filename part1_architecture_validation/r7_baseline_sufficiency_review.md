@@ -31,7 +31,29 @@
 | **C4-OBLIGATIONS-PREPARATION** (Level 2) | Who is responsible for selecting/preparing the applicable restrictions? | Table C assigns C4 the obligation-return role; Table A-0 identifies C4.1/C4.3, but does not establish their collective preparation allocation. | **Undetermined** |
 | **I2-RESPONSE** (Level 3) | How are the restrictions communicated and understood across C4→C6? | The R7 narrative and Table C identify the decision-plus-obligations exchange, but do not adequately establish shared restriction meanings or handling when an obligation cannot be applied. | **Undetermined** |
 
+
+## C6 collective enforcement and I3/I4 interactions
+
+| Level | Check | Evidence | Finding |
+|---|---|---|---|
+| Level 2 | C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | Table C assigns masking/filtering to C6 and filtering support to C15. Table A-0 identifies C15.4 but reports C6.6 is not allocated to gateway instances. | Undetermined: sufficient collective enforcement allocation is not established. |
+| Level 3 | I3-SCOPE | The R7 narrative describes scoped FHIR retrieval and C6/C15 responsibilities. | Undetermined: sufficient coordination of authorized scope is not established. |
+| Level 3 | I4-DATA | The R7 narrative describes returning a filtered FHIR bundle. | Undetermined: preservation of every applicable restriction through final release is not sufficiently established. |
+
+### Interpretation
+
+These checks examine different architectural concerns:
+
+- **Level 2:** Whether existing components collectively provide disclosure-enforcement responsibility.
+- **Level 3 (I3):** Whether authorized scope is communicated and preserved.
+- **Level 3 (I4):** Whether all applicable restrictions are preserved through final disclosure.
+
+The missing C6.6 allocation remains a separate unsupported diagnostic. Its absence alone does not establish that the whole R7 capability is missing.
+
+
 **Why both checks matter:** Level 2 concerns *preparing* the restrictions within the architecture; Level 3 concerns *communicating and interpreting* them between components. These are different architectural questions. Neither verdict requires implementation-level API fields or proves the baseline software fails.
+
+
 
 ## 3. Can C6 + C15.4 cover restrictions without C6.6?
 
