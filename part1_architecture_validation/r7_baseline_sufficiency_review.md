@@ -93,6 +93,28 @@ If both masking and filtering are required for a request, **both must be covered
 
 **Interpretation:** The completeness assessment preserves the specific G3 allocation finding while showing that complete R7 enforcement and the sufficiency of alternative arrangements remain unresolved.
 
+
+### R7 Completeness–ATAM Comparison Matrix
+
+| Architectural concern | ATAM finding | Completeness assessment | Interpretation |
+|---|---|---|---|
+| C4 obligation preparation | G2: C4.4 Obligation Handler absent | C4 responsibility supported; collective preparation sufficiency undetermined | G2 is qualified, not independently confirmed as a missing capability |
+| C6 disclosure enforcement | G3: C6.6 gateway allocation absent | Specific allocation unsupported; C6+C15.4 sufficiency undetermined | G3 allocation finding retained, but capability absence not established |
+| C4–C6 communication (I2) | Related to obligation handling | Undetermined shared semantics and failure handling | Additional documentary uncertainty |
+| C6–C15 scope (I3) | Related to data minimization | Undetermined scope coordination | Additional documentary uncertainty |
+| Final disclosure (I4) | Related to enforcement | Undetermined preservation of restrictions through release | Additional documentary uncertainty |
+
+### Research Interpretation
+
+The completeness assessment confirms that the baseline documents the main R7 component responsibilities. However, the adequacy of collective obligation preparation, disclosure enforcement, and necessary interactions remains undetermined.
+
+Unlike checking for specific ATAM-recommended subcomponents, the requirement-driven assessment examines whether existing architectural arrangements can collectively satisfy R7.
+
+The findings qualify G2 and preserve the specific G3 allocation issue. I2, I3, and I4 identify further documentation uncertainties; these are not confirmed new architectural gaps.
+
+Because the assessment uses ATAM-informed baseline evidence, this pilot demonstrates structured completeness assessment and comparison, not independent gap discovery.
+
+
 ### Overall Comparison
 
 The requirement-based assessment distinguishes documented responsibilities, specific missing allocations, and unresolved collective sufficiency or interactions.
