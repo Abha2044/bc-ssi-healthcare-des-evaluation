@@ -197,7 +197,9 @@
         "Required behaviours do not prove baseline support.",
         "State requirements must be explicit and supported by evidence.",
         "I3, I4 and I5 message-level contracts are derived choices requiring source review.",
-        "The deny branch and audit timing are not separately modeled; interface compatibility remains unverified."
+        "The deny branch and audit timing are not separately modeled; interface compatibility remains unverified.",
+        "Equivalent architectural arrangements may satisfy the required capabilities without following the exact candidate component allocation.",
+        "Missing implementation-level details or exact interface fields do not automatically constitute architectural completeness gaps."
       ]
     }
   ]

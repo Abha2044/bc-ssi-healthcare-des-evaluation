@@ -42,6 +42,9 @@
   "state": {
     "policy_definitions": [
       "C4.2"
+    ],
+    "current_consent_state": [
+      "C4.2"
     ]
   }
 }

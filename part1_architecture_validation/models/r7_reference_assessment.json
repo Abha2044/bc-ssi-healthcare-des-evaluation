@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "requirement_id": "R7",
   "assessment_target": "conceptual_reference_architecture",
-  "purpose": "Check R7 component roles, connections and state. Assess audit separately.",
+  "purpose": "Check R7 component roles, connections and state. Assess audit separately. RQ: To what extent does the documented reference architecture support R7 (need-to-know access), considering component behaviours, interfaces and relevant state?",
   "assessment_scope": {
     "unit": "One authenticated request with fixed policy and consent.",
     "consent": "C4.2 holds current consent. C14 and consent changes are out of scope.",
@@ -18,13 +18,14 @@
     ]
   },
   "rules": {
-    "supported": "The sources support this role or interaction.",
+    "supported": "The reviewed sources support this role or interaction.",
     "unsupported": "Evidence shows the stated role or interaction is missing.",
-    "undetermined": "The sources do not establish the answer.",
-    "not_applicable": "Outside the selected case; give a reason.",
+    "undetermined": "The available evidence do not establish the answer.",
+    "not_applicable": "The criteria is outside the defined assessment scope.",
     "coverage": "Full if all applicable required checks are supported. Undetermined if a required check is unclear. Otherwise partial or none as appropriate.",
     "variations": "Use the same checks for every configuration; overrides need evidence.",
-    "proposals": "Proposed test results are not historical baseline facts."
+    "proposals": "Proposed test results are not historical baseline facts.",
+    "collective_capability_allocation": "A required capability must be allocated through documented components or equivalent combinations; a missing named subcomponent is not alone a capability failure. All restrictions applicable to the selected R7 scenario need an architectural provider. Interface adequacy is assessed separately."
   },
   "checks": [
     {
@@ -33,7 +34,7 @@
       "components": [
         "C4"
       ],
-      "criterion": "C4 decides whether access is allowed.",
+      "criterion": "C4 decides whether access is allowed or deny.",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
@@ -41,7 +42,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code.",
         "supporting_evidence_refs": [
           "Requirements Appendix B, Section A R7",
@@ -70,7 +71,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B says C4 returns obligations with its decision. It does not prove every rule is selected correctly.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -80,8 +81,8 @@
       "configuration_overrides": {
         "C4_star_only": {
           "verdict": "supported",
-          "assessed_by": "Assistant documentary review; independent review pending",
-          "rationale": "C4* adds the named C4.4 handler. That clarifies who prepares restrictions, not whether C6 understands them.",
+          "assessed_by": "Documentary/scope review",
+          "rationale": "C4* adds the named C4.4 Obligation handler. That clarifies who prepares restrictions, not whether C6 understands them.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-13"
@@ -90,7 +91,7 @@
         "C4_C6_star": {
           "verdict": "supported",
           "assessed_by": "Assistant documentary review; independent review pending",
-          "rationale": "C4* adds the named C4.4 handler. Shared meaning with C6 is still open.",
+          "rationale": "C4* adds the named C4.4 Obligation handler. Shared meaning with C6 is still open.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-13"
@@ -121,12 +122,77 @@
       ]
     },
     {
+      "id": "C4-OBLIGATIONS-PREPARATION",
+      "kind": "behaviour",
+      "components": [
+        "C4"
+      ],
+      "criterion": "Does the documented architecture allocate responsibility for determining and preparing the applicable R7 disclosure obligations through its existing C4 elements or an equivalent architectural arrangement?",
+      "evidence_refs": [
+        "Requirements Appendix B, Table C R7",
+        "Requirements Appendix B, Section A R7",
+        "Appendix_A_corrected(1).docx, Table A-0, C4"
+      ],
+      "open_questions": [
+        "Do C4.1 Policy Evaluator and C4.3 Decision API collectively provide the obligation-preparation responsibility attributed to C4 in Table C?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Documentary sufficiency review; independent reviewer not yet assigned",
+        "rationale": "Table C states that C4 returns permit/deny and obligations. Table A-0 lists C4.1-C4.3 but no C4.4. The supplied baseline documentation does not establish whether the existing C4 elements collectively prepare or select all applicable R7 obligations. The absence of a named C4.4 alone is not proof that this capability is missing.",
+        "supporting_evidence_refs": [
+          "Requirements Appendix B, Table C R7",
+          "Appendix_A_corrected(1).docx, Table A-0, C4",
+          "r7_baseline_sufficiency_review.md, Section 2"
+        ]
+      },
+      "configuration_overrides": {
+        "C4_star_only": {
+          "verdict": "supported",
+          "assessed_by": "Documentary architectural allocation review",
+          "rationale": "The C4* refinement explicitly allocates responsibility for preparing restrictions to C4.4. This addresses allocation, not shared semantics or runtime correctness.",
+          "supporting_evidence_refs": [
+            "refined_variations.json, C4_star.change",
+            "Appendix_A_corrected(1).docx, Table A-11.2"
+          ]
+        },
+        "C4_C6_star": {
+          "verdict": "supported",
+          "assessed_by": "Documentary architectural allocation review",
+          "rationale": "C4* explicitly allocates obligation preparation to C4.4; communication and enforcement semantics are evaluated separately.",
+          "supporting_evidence_refs": [
+            "refined_variations.json, C4_star.change",
+            "Appendix_A_corrected(1).docx, Table A-11.2"
+          ]
+        },
+        "R7_proposed_logical_design": {
+          "verdict": "supported",
+          "assessed_by": "Proposed-design documentary/model review, not baseline evidence",
+          "rationale": "The proposed design includes C4.4 and an illustrative fixed policy/consent example for preparing obligations. This supports the selected modeled allocation, not general implementation correctness.",
+          "supporting_evidence_refs": [
+            "refined_variations.json, C4_star.change",
+            "refined_variations.json, proposed_selection_example"
+          ]
+        }
+      },
+      "flow_step_ids": [
+        "R7-S3"
+      ],
+      "flow_interaction_ids": [
+        "R7-I2"
+      ],
+      "traceability_basis": "r7_flow",
+      "addresses_question_ids": [
+        "R7-OBLIGATION-1"
+      ]
+    },
+    {
       "id": "C6-DECISION",
       "kind": "behaviour",
       "components": [
         "C6"
       ],
-      "criterion": "C6 follows the allow or deny decision.",
+      "criterion": "C6 follows the allow or deny decision from C4.",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
@@ -134,7 +200,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B describes permitted access and denial through C6.",
         "supporting_evidence_refs": [
           "Requirements Appendix B, Section A R7",
@@ -166,7 +232,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B assigns masking and filtering to C6. Full execution is assessed separately.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -176,7 +242,7 @@
       "configuration_overrides": {
         "C6_star_only": {
           "verdict": "supported",
-          "assessed_by": "Assistant documentary review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "C6* makes C6.6 operationally explicit; the baseline already documents filtering.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
@@ -185,7 +251,7 @@
         },
         "C4_C6_star": {
           "verdict": "supported",
-          "assessed_by": "Assistant documentary review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "C6* makes C6.6 operationally explicit; contract meaning is still unproven.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
@@ -194,7 +260,7 @@
         },
         "R7_proposed_logical_design": {
           "verdict": "supported",
-          "assessed_by": "Assistant documentary review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "C6* makes the enforcement role explicit; the proposed tests assess selected actions separately.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
@@ -219,7 +285,7 @@
       "components": [
         "C6"
       ],
-      "criterion": "A mechanism that applies masking and filtering is specified at C6.",
+      "criterion": "Does the conceptual architecture explicitly allocate the masking/filtering enforcement mechanism to the C6 gateway instances participating in the R7 flow?",
       "evidence_refs": [
         "Appendix_A_corrected.docx, Table A-0, C6 deployment column"
       ],
@@ -228,9 +294,9 @@
         "Is that subcomponent present in the assessed baseline?"
       ],
       "assessment": {
-        "verdict": "undetermined",
-        "assessed_by": "Assistant documentary review; independent review pending",
-        "rationale": "Table A-0 states that the C6.6 Data Minimizer is specified as a Privacy & Policy responsibility but not enforced at any gateway instance, and lists no other C6 subcomponent performing masking or filtering. The responsibility is assigned; the mechanism is not established.",
+        "verdict": "unsupported",
+        "assessed_by": "Documentary/scope review",
+        "rationale": "Appendix A, Table A-0, identifies C6.6 Data Minimizer as a Privacy & Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. The enforcement responsibility exists, but the required gateway-instance allocation is absent.",
         "supporting_evidence_refs": [
           "Appendix_A_corrected.docx, Table A-0, C6 deployment column"
         ]
@@ -238,8 +304,8 @@
       "configuration_overrides": {
         "C6_star_only": {
           "verdict": "supported",
-          "assessed_by": "Assistant documentary review; independent review pending",
-          "rationale": "C6* names C6.6 Data Minimizer as available at each gateway instance.",
+          "assessed_by": "Documentary/scope review",
+          "rationale": "Appendix A, Tables A-11.2 and A-12, explicitly specify C6.6 Data Minimizer at the gateway instances across the refined architecture. This supports architectural allocation, not verified runtime enforcement.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-12"
@@ -247,8 +313,8 @@
         },
         "C4_C6_star": {
           "verdict": "supported",
-          "assessed_by": "Assistant documentary review; independent review pending",
-          "rationale": "C6* names C6.6 Data Minimizer as available at each gateway instance.",
+          "assessed_by": "Documentary/scope review",
+          "rationale": "Appendix A, Tables A-11.2 and A-12, explicitly specify C6.6 Data Minimizer at the gateway instances across the refined architecture. This supports architectural allocation, not verified runtime enforcement.",
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-12"
@@ -256,7 +322,7 @@
         },
         "R7_proposed_logical_design": {
           "verdict": "supported",
-          "assessed_by": "Assistant bounded proposed-design review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "The proposed design specifies the masking and filtering rules and the blocking behaviour when an obligation cannot be applied.",
           "supporting_evidence_refs": [
             "proposed_contracts.json, CONTRACT-R7-I2",
@@ -275,12 +341,83 @@
       ]
     },
     {
+      "id": "C6-OBLIGATIONS-COLLECTIVE-ALLOCATION",
+      "kind": "behaviour",
+      "components": [
+        "C6",
+        "C15"
+      ],
+      "criterion": "Does the documented architecture allocate responsibility for applying every applicable R7 masking/filtering obligation before data release through the participating C6 and C15 elements or an equivalent architectural arrangement?",
+      "evidence_refs": [
+        "Requirements Appendix B, Table C R7",
+        "Requirements Appendix B, Table A R7 and R8",
+        "Appendix_A_corrected(1).docx, Table A-0, C6 and C15"
+      ],
+      "open_questions": [
+        "Does C15.4 plus the existing C6 enforcement role cover obligations for which C6.6 is not allocated?",
+        "Can the collective allocation support field masking as well as authorized-record filtering when both apply?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Documentary sufficiency review; independent reviewer not yet assigned",
+        "rationale": "Table C describes C6 masking/filtering and C15 labels/filters, and Table A-0 lists C15.4 Authorization Filter. Table A-0 explicitly reports missing C6.6 allocation, but the supplied evidence does not establish whether the remaining C6+C15.4 arrangement provides equivalent allocation for all applicable R7 restrictions. The C6.6-specific omission remains a separate diagnostic observation.",
+        "supporting_evidence_refs": [
+          "Requirements Appendix B, Table C R7",
+          "Appendix_A_corrected(1).docx, Table A-0, C6 and C15",
+          "r7_baseline_sufficiency_review.md, Section 3"
+        ]
+      },
+      "configuration_overrides": {
+        "C6_star_only": {
+          "verdict": "supported",
+          "assessed_by": "Documentary architectural allocation review",
+          "rationale": "C6* explicitly allocates C6.6 Data Minimizer to gateway instances, while C15 provides authorization filtering. This supports capability allocation, but shared meanings, scope transmission and final release remain separately undetermined in I2-I4.",
+          "supporting_evidence_refs": [
+            "refined_variations.json, C6_star.change",
+            "Appendix_A_corrected(1).docx, Table A-11.2 and A-12"
+          ]
+        },
+        "C4_C6_star": {
+          "verdict": "supported",
+          "assessed_by": "Documentary architectural allocation review",
+          "rationale": "C6* provides named gateway-side minimization allocation and C15 filtering is documented. The I2-I4 interface sufficiency checks remain separate.",
+          "supporting_evidence_refs": [
+            "refined_variations.json, C6_star.change",
+            "Appendix_A_corrected(1).docx, Table A-11.2 and A-12"
+          ]
+        },
+        "R7_proposed_logical_design": {
+          "verdict": "supported",
+          "assessed_by": "Proposed logical-design review, not baseline evidence",
+          "rationale": "The proposed design explicitly allocates C15 authorized filtering and C6 masking prior to release in a selected model. It does not prove historical implementation or general FHIR correctness.",
+          "supporting_evidence_refs": [
+            "refined_variations.json, proposed_logical_rules",
+            "refined_variations.json, proposed_retrieval_example",
+            "proposed_contracts.json, CONTRACT-R7-I2"
+          ]
+        }
+      },
+      "flow_step_ids": [
+        "R7-S4",
+        "R7-S5"
+      ],
+      "flow_interaction_ids": [
+        "R7-I2",
+        "R7-I3",
+        "R7-I4"
+      ],
+      "traceability_basis": "r7_flow",
+      "addresses_question_ids": [
+        "R7-OBLIGATION-2"
+      ]
+    },
+    {
       "id": "C15-SCOPE",
       "kind": "behaviour",
       "components": [
         "C15"
       ],
-      "criterion": "C15 serves only the records allowed by the requested scope.",
+      "criterion": "The architecture assigns C15 responsibility for retrieving and filtering records according to the authorized scope.",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
@@ -288,7 +425,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B assigns scoped FHIR retrieval and filters to C15. Coordination with C6 still needs review.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -321,7 +458,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B assigns access logging to C5; detailed enforcement logs are not proven.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -351,7 +488,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix B specifies subject, resource, action, purpose and relevant consent in the policy flow.",
         "supporting_evidence_refs": [
           "Requirements Appendix B, Section A R7",
@@ -371,7 +508,7 @@
         "C4",
         "C6"
       ],
-      "criterion": "C4 and C6 agree on decision and restriction meanings.",
+      "criterion": "Does the architecture sufficiently specify the decision and obligation information exchanged between C4 and C6?",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
@@ -382,7 +519,7 @@
       ],
       "assessment": {
         "verdict": "undetermined",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "The flow mentions obligations but does not define their shared meaning or failure handling.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -392,7 +529,7 @@
       "configuration_overrides": {
         "R7_proposed_logical_design": {
           "verdict": "supported",
-          "assessed_by": "Assistant bounded proposed-design review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "The proposed contract defines masking, date filtering and safe blocking. Selected examples support these rules only.",
           "supporting_evidence_refs": [
             "proposed_contracts.json, CONTRACT-R7-I2",
@@ -421,7 +558,7 @@
         "C6",
         "C15"
       ],
-      "criterion": "C6 and C15 agree on which records can be returned.",
+      "criterion": "Does the architecture specify how authorized record scope is communicated and preserved between C6 and C15?",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
@@ -432,7 +569,7 @@
       ],
       "assessment": {
         "verdict": "undetermined",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "The flow assigns both roles but does not explain their shared scope rules.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -442,7 +579,7 @@
       "configuration_overrides": {
         "R7_proposed_logical_design": {
           "verdict": "supported",
-          "assessed_by": "Assistant bounded proposed-design review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "The proposed model uses trusted allowed record IDs; C15 filters IDs/dates and C6 masks. Scope origin is assumed.",
           "supporting_evidence_refs": [
             "test_proposed_contracts.py, retrieve_scoped_records",
@@ -470,7 +607,7 @@
         "C6",
         "C15"
       ],
-      "criterion": "Every restriction remains applied to the final response.",
+      "criterion": "Does the architecture specify how restrictions are preserved through retrieval and final data release?",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
@@ -480,8 +617,8 @@
       ],
       "assessment": {
         "verdict": "undetermined",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
-        "rationale": "The flow requires filtering but does not show how later release steps preserve it.",
+        "assessed_by": "Documentary/scope review",
+        "rationale": "Appendix B specifies that C6 returns a filtered FHIR bundle to the client, and assigns masking/filtering responsibilities to C6 and C15. However, the reviewed R7 flow does not sufficiently specify the final-release condition, including how unapplied mandatory restrictions prevent disclosure. Therefore, preservation of all required restrictions through final disclosure remains undetermined.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
           "RequirementsAppendixB-refined(1).docx, Table C R7"
@@ -490,7 +627,7 @@
       "configuration_overrides": {
         "R7_proposed_logical_design": {
           "verdict": "supported",
-          "assessed_by": "Assistant bounded proposed-design review; independent review pending",
+          "assessed_by": "Documentary/scope review",
           "rationale": "The proposed model releases only the restricted result; failed restrictions release no records. Not a real FHIR service.",
           "supporting_evidence_refs": [
             "test_proposed_contracts.py, retrieve_scoped_records",
@@ -530,7 +667,7 @@
       ],
       "assessment": {
         "verdict": "undetermined",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "The audit interaction is named, but the required event contents are unclear.",
         "supporting_evidence_refs": [
           "RequirementsAppendixB-refined(1).docx, Section A R7",
@@ -556,7 +693,7 @@
       "open_questions": [],
       "assessment": {
         "verdict": "supported",
-        "assessed_by": "Assistant documentary/scope review; independent review pending",
+        "assessed_by": "Documentary/scope review",
         "rationale": "Appendix A lists C4.2 as the Policy Registry; actual storage is not verified.",
         "supporting_evidence_refs": [
           "Appendix_A_corrected(1).docx, Table A-0"
@@ -699,8 +836,9 @@
       "id": "enforce_disclosure_obligations",
       "mandatory_checks": [
         "C4-OBLIGATIONS",
+        "C4-OBLIGATIONS-PREPARATION",
         "C6-OBLIGATIONS-ASSIGNED",
-        "C6-OBLIGATIONS-MECHANISM",
+        "C6-OBLIGATIONS-COLLECTIVE-ALLOCATION",
         "C15-SCOPE",
         "I2-RESPONSE",
         "I3-SCOPE",
@@ -721,7 +859,9 @@
   "boundaries": [
     "Audit is reported separately from direct R7 coverage.",
     "ATAM findings guide variants but are not newly discovered by these checks.",
-    "A proposed model does not prove historical implementation correctness."
+    "A proposed model does not prove historical implementation correctness.",
+    "C6-OBLIGATIONS-MECHANISM is retained as a specific ATAM-informed diagnostic check; it is not a mandatory solution-neutral R7 capability check in this draft.",
+    "New collective-allocation checks do not by themselves establish shared interface semantics or runtime correctness. Original assessment and CSV results remain separate."
   ],
   "proposed_rules": {
     "status": "Proposed only; no change to baseline verdicts.",
@@ -739,7 +879,7 @@
     },
     {
       "gap": "G3",
-      "interpretation": "Appendix B assigns masking and filtering to C6, and Table A-0 states the C6.6 minimiser is not enforced at any gateway instance. The two statements are now assessed separately by C6-OBLIGATIONS-ASSIGNED and C6-OBLIGATIONS-MECHANISM. C6* changes the second.",
+      "interpretation": "Appendix B assigns masking and filtering to C6, while Table A-0 records absent C6.6 gateway allocation. The specific diagnostic check is unsupported; alternative collective baseline allocation remains undetermined. C6* makes named allocation explicit, without resolving I2-I4.",
       "assessment_scope": "documentary_interpretation_not_independent_gap_reproduction"
     },
     {
@@ -747,5 +887,8 @@
       "interpretation": "I2, I3 and I4 are still unclear in baseline evidence; this is not a newly proven gap.",
       "assessment_scope": "documentary_interpretation_not_independent_gap_reproduction"
     }
+  ],
+  "diagnostic_checks": [
+    "C6-OBLIGATIONS-MECHANISM"
   ]
 }

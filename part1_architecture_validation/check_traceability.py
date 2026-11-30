@@ -1,7 +1,8 @@
 """Check R7 requirement -> candidate -> flow -> criterion traceability.
 
 Validates structural IDs, references, component declarations, and assessment
-links only. It does NOT verify original document truth, assessment verdicts,
+links and reports linked behaviour/interface/state declarations. It does NOT verify
+original document truth, assessment verdicts,
 interface semantics, or implementation / requirement coverage.
 """
 
@@ -48,7 +49,7 @@ def check(ok, reason):
 
 
 def run():
-    # 1. Load the R7 requirement and select exactly one R7 flow.
+    # 1. Load the R7 requirement and select exactly one R7 flow, has two capabilities, and has a corresponding R7 flow.
     requirements = index(
         read(MODELS / "requirements.json")["requirements"], "requirement"
     )
@@ -105,7 +106,7 @@ def run():
         "Unknown component in flow participants",
     )
 
-    # 3. Load candidate mappings and detailed assessment.
+    # 3. Load candidate mappings and detailed assessment, capabilities IDs match accross models.
     mapping = read(MODELS / "capability_mappings.json")
     candidate_maps = index(mapping["capability_mappings"], "mapping")
     assessment = read(MODELS / "r7_reference_assessment.json")
@@ -131,7 +132,7 @@ def run():
         "Every R7 capability must have an assessment entry",
     )
 
-    # 4. Check required behaviours, dependencies, and flow interactions.
+    # 4. Check required behaviours, dependencies, and flow interactions- validate flow for structural consistency .
     for step in steps.values():
         cid = step["component"]
         check(
@@ -237,7 +238,7 @@ def run():
         "An original confirmation question has no criterion link",
     )
 
-    # 6. Verify criterion coverage assignments and their traceability links.
+    # 6. Verify criterion coverage assignments and their traceability links- validate criteria.
     direct = set()
     for capability in assessment_capabilities.values():
         ids = capability["mandatory_checks"]
@@ -314,6 +315,51 @@ def run():
                 f"Scope exclusion must be N/A: {check_id}",
             )
 
+        # Collect only declarations linked to this criterion's flow references.
+        # These are evidence pointers, not proof that the criterion is satisfied.
+        linked_behaviours = []
+        linked_interfaces = []
+        linked_message_directions = []
+        linked_components = set()
+        for sid in step_ids:
+            step = steps[sid]
+            cid = step["component"]
+            linked_components.add(cid)
+            behaviours = step.get(
+                "required_behaviours", [step.get("required_behaviour")]
+            )
+            linked_behaviours.extend(
+                f"{cid}:{b}" for b in behaviours if b is not None
+            )
+        for iid in interaction_ids:
+            interaction = interactions[iid]
+            linked_components.update(
+                (interaction["sender"], interaction["receiver"])
+            )
+            # Message direction and API ownership are different concepts.
+            linked_message_directions.append(
+                f"{iid}:{interaction['sender']}->{interaction['receiver']}"
+            )
+            linked_interfaces.append(
+                f"{iid}:{interaction['interface']}"
+                f" (provider={interaction['provider']},"
+                f" consumer={interaction['consumer']})"
+            )
+
+        # Show where a criterion lists a component not represented by its
+        # linked steps/interactions. Do not automatically reject: a supporting
+        # component may be relevant without being an endpoint of the selected link.
+        unmatched_components = sorted(set(item["components"]) - linked_components)
+        state_declarations = [
+            f"{cid}:{state_name}"
+            for cid in item["components"]
+            for state_name in components[cid]["state"]
+        ]
+        state_models = [
+            f"{cid}:{components[cid]['state_model']}"
+            for cid in item["components"]
+        ]
+
         caps = [
             cid for cid, c in assessment_capabilities.items()
             if check_id in c["mandatory_checks"]
@@ -330,9 +376,16 @@ def run():
                 item.get("addresses_question_ids", [])
             ),
             "recorded_verdict": review["verdict"],
+            # Additional structural evidence inventory (not adequacy scores).
+            "linked_declared_behaviours": "|".join(dict.fromkeys(linked_behaviours)),
+            "linked_declared_interfaces": "|".join(dict.fromkeys(linked_interfaces)),
+            "linked_message_directions": "|".join(dict.fromkeys(linked_message_directions)),
+            "component_state_models": "|".join(state_models),
+            "component_declared_state": "|".join(state_declarations),
+            "components_not_in_linked_flow": "|".join(unmatched_components),
         })
 
-    # 7. Write one structural traceability report, not a coverage verdict.
+    # 7. Write a structural traceability + declared evidence report, not coverage.
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "traceability_links.csv").open(
         "w", newline="", encoding="utf-8"

@@ -56,10 +56,11 @@ def classification(verdicts):
 
 
 def review(check, configuration):
-    assessment = check.get('configuration_overrides', {}).get(configuration, check['assessment'])
+    overrides = check.get('configuration_overrides', {})
+    assessment = overrides.get(configuration, check.get('assessment'))
     if not isinstance(assessment, dict):
         raise ValueError(f"Assessment must be an object: {check['id']}")
-    verdict = assessment['verdict']
+    verdict = assessment.get('verdict')
     if verdict not in {'supported', 'unsupported', 'undetermined', 'not_applicable'}:
         raise ValueError(f"Invalid verdict for {check['id']}")
     refs = assessment.get('supporting_evidence_refs', [])

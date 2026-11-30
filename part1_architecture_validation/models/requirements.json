@@ -205,7 +205,7 @@
       },
       "required_capabilities": [
         {
-          "id": "enforce_need_to_know_decision",
+          "id": "enforce_need_to_know_decision", 
           "capability_type": "behaviour",
           "necessity": "mandatory",
           "source_fragment": "Enforce need-to-know decisions"
