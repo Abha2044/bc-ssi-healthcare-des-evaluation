@@ -10,7 +10,7 @@ column states, in advance, what would count as settling it. Thresholds were
 fixed before the verdicts were recorded, so a verdict cannot be justified by
 whatever evidence happened to be available.
 
-**14 direct criteria** determine R7 coverage. **3 supplementary criteria are** reported separately.
+**15 direct criteria** determine R7 coverage. **4 supplementary criteria are** reported separately.
 
 ## Summary
 
@@ -20,7 +20,7 @@ whatever evidence happened to be available.
 | `C4-OBLIGATIONS` | Direct | Return mandatory restrictions with the decision | C4 | supported | supported | supported |
 | `C6-DECISION` | Direct | Enforce permit or deny | C6 | supported | supported | supported |
 | `C6-OBLIGATIONS-ASSIGNED` | Direct | Apply masking/filtering before disclosure | C6 | supported | supported | supported |
-| `C6-OBLIGATIONS-MECHANISM` | Direct | A mechanism that applies the restrictions | C6 | **unresolved** | supported | supported |
+| `C6-OBLIGATIONS-MECHANISM` | Diagnostic | A mechanism that applies the restrictions | C6 | **unresolved** | supported | supported |
 | `C15-SCOPE` | Direct | Retrieve only authorized FHIR scope | C15 | supported | supported | supported |
 | `I1-REQUEST` | Direct | Supply inputs for access decisions | C6 ↔ C4 | supported | supported | supported |
 | `I2-RESPONSE` | Direct | Use a consistent decision/obligation contract | C4 ↔ C6 | **unresolved** | **unresolved** | supported |
@@ -30,9 +30,11 @@ whatever evidence happened to be available.
 | `STATE-CONSENT` | Direct | Identify current consent-state owner | C4 / C4.2; C14 issues consent credentials | supported | supported | supported |
 | `STATE-REQUEST` | Direct | Decide whether persistent request/session state is required | C6 | n/a | n/a | n/a |
 | `STATE-CONSENT-COORDINATION` | Direct | Decide whether mid-request consent updates must be coordinated | C4 ↔ C14 | n/a | n/a | n/a |
-| `C5-AUDIT` | Supplementary audit | Record allowed and denied access | C5 | supported | supported | supported |
-| `I5-AUDIT` | Supplementary audit | Transmit audit event information | C6 ↔ C5 | **unresolved** | **unresolved** | **unresolved** |
-| `C5-ENFORCEMENT-OUTCOME` | Supplementary audit | Record applied or blocked restrictions | C5 | **unresolved** | **unresolved** | **unresolved** |
+| `C5-AUDIT` | Supplementary | Record allowed and denied access | C5 | supported | supported | supported |
+| `I5-AUDIT` | Supplementary | Transmit audit event information | C6 ↔ C5 | **unresolved** | **unresolved** | **unresolved** |
+| `C5-ENFORCEMENT-OUTCOME` | Supplementary | Record applied or blocked restrictions | C5 | **unresolved** | **unresolved** | **unresolved** |
+| `C4-OBLIGATIONS-PREPARATION` | Direct | Determine and prepare the applicable disclosure restrictions | C4 | **unresolved** | supported | supported |
+| `C6-OBLIGATIONS-COLLECTIVE-ALLOCATION` | Direct | Apply every applicable restriction before release | C6;C15 | **unresolved** | supported | supported |
 
 ## Criterion by criterion
 
@@ -75,16 +77,6 @@ whatever evidence happened to be available.
 - **Why this is a criterion:** Permitted requests can still require restricted disclosure.
 - **Evidence threshold:** Documented enforcement responsibility; actual execution is tested separately.
 - **Baseline verdict:** supported
-- **C4\*+C6\* verdict:** supported
-- **Proposed design verdict:** supported
-
-#### `C6-OBLIGATIONS-MECHANISM` — A mechanism that applies the restrictions
-
-- **Components:** C6
-- **Source interaction:** Appendix A Table A-0, C6 deployment column
-- **Why this is a criterion:** Assigning the responsibility does not establish that a mechanism exists.
-- **Evidence threshold:** A named C6 subcomponent performing masking or filtering, present in the assessed baseline.
-- **Baseline verdict:** **unresolved**
 - **C4\*+C6\* verdict:** supported
 - **Proposed design verdict:** supported
 
@@ -178,7 +170,37 @@ whatever evidence happened to be available.
 - **C4\*+C6\* verdict:** n/a
 - **Proposed design verdict:** n/a
 
+#### `C4-OBLIGATIONS-PREPARATION` — Determine and prepare the applicable disclosure restrictions
+
+- **Components:** C4
+- **Source interaction:** C4 -> C6: decision + obligations (B Table C R7; B Section A R7); Appendix A Table A-0, C4
+- **Why this is a criterion:** Returning obligations presupposes determining which obligations apply. Table C attributes both to C4, so preparation is a distinct architectural responsibility from the return of the decision.
+- **Evidence threshold:** Evidence that the documented C4 elements, alone or in combination, select the obligations applicable to a request. A named subcomponent is sufficient; its absence alone is not disqualifying.
+- **Baseline verdict:** **unresolved**
+- **C4\*+C6\* verdict:** supported
+- **Proposed design verdict:** supported
+
+#### `C6-OBLIGATIONS-COLLECTIVE-ALLOCATION` — Apply every applicable restriction before release
+
+- **Components:** C6;C15
+- **Source interaction:** Enforce: C6 (mask/filter) + C15 (labels/filters) (B Table C R7); Appendix A Table A-0, C6 and C15
+- **Why this is a criterion:** R7 requires all applicable obligations to be enforced, and Table C distributes enforcement across C6 and C15. Whether the documented elements jointly cover every applicable restriction is a separate question from whether any single element is allocated.
+- **Evidence threshold:** Evidence that the C6 and C15 elements together cover both field masking and record filtering for a request to which both apply.
+- **Baseline verdict:** **unresolved**
+- **C4\*+C6\* verdict:** supported
+- **Proposed design verdict:** supported
+
 ### Supplementary criteria
+
+#### `C6-OBLIGATIONS-MECHANISM` — A mechanism that applies the restrictions
+
+- **Components:** C6
+- **Source interaction:** Appendix A Table A-0, C6 deployment column
+- **Why this is a criterion:** Assigning the responsibility does not establish that a mechanism exists.
+- **Evidence threshold:** A named C6 subcomponent performing masking or filtering, present in the assessed baseline.
+- **Baseline verdict:** **unresolved**
+- **C4\*+C6\* verdict:** supported
+- **Proposed design verdict:** supported
 
 #### `C5-AUDIT` — Record allowed and denied access
 
