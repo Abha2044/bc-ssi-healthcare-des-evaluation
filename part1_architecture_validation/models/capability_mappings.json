@@ -29,7 +29,7 @@
       "confirmation_questions": [
         {
           "id": "R7-DECISION-1",
-          "question": "Does the architecture actually specify enforcement of C4's decision, or does C6 merely receive it?"
+          "question": "Does the architecture actually specify enforcement of C4's decision, or does C6 prevent disclosure or merely receive/forward it?"
         },
         {
           "id": "R7-DECISION-2",

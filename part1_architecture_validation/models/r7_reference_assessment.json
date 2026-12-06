@@ -96,18 +96,6 @@
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-13"
           ]
-        },
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Assistant proposed logical-design review; independent review pending",
-          "rationale": "A fixed proposed policy and consent example produces the expected restrictions (T6). This is not a complete policy engine.",
-          "supporting_evidence_refs": [
-            "Requirements Appendix B, Section A R7 and Table C R7",
-            "refined_variations.json, proposed_selection_example",
-            "test_proposed_contracts.py, derive_policy_response",
-            "results/proposed_selection_test_results.csv, R7-T6"
-          ],
-          "open_questions": []
         }
       },
       "flow_step_ids": [
@@ -163,15 +151,6 @@
           "supporting_evidence_refs": [
             "refined_variations.json, C4_star.change",
             "Appendix_A_corrected(1).docx, Table A-11.2"
-          ]
-        },
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Proposed-design documentary/model review, not baseline evidence",
-          "rationale": "The proposed design includes C4.4 and an illustrative fixed policy/consent example for preparing obligations. This supports the selected modeled allocation, not general implementation correctness.",
-          "supporting_evidence_refs": [
-            "refined_variations.json, C4_star.change",
-            "refined_variations.json, proposed_selection_example"
           ]
         }
       },
@@ -257,15 +236,6 @@
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-13"
           ]
-        },
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Documentary/scope review",
-          "rationale": "C6* makes the enforcement role explicit; the proposed tests assess selected actions separately.",
-          "supporting_evidence_refs": [
-            "Appendix_A_corrected(1).docx, Table A-11.2",
-            "Appendix_A_corrected(1).docx, Table A-13"
-          ]
         }
       },
       "flow_step_ids": [
@@ -318,16 +288,6 @@
           "supporting_evidence_refs": [
             "Appendix_A_corrected(1).docx, Table A-11.2",
             "Appendix_A_corrected(1).docx, Table A-12"
-          ]
-        },
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Documentary/scope review",
-          "rationale": "The proposed design specifies the masking and filtering rules and the blocking behaviour when an obligation cannot be applied.",
-          "supporting_evidence_refs": [
-            "proposed_contracts.json, CONTRACT-R7-I2",
-            "refined_variations.json, proposed_logical_rules.I2-RESPONSE",
-            "test_proposed_contracts.py, enforce_reference"
           ]
         }
       },
@@ -384,16 +344,6 @@
           "supporting_evidence_refs": [
             "refined_variations.json, C6_star.change",
             "Appendix_A_corrected(1).docx, Table A-11.2 and A-12"
-          ]
-        },
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Proposed logical-design review, not baseline evidence",
-          "rationale": "The proposed design explicitly allocates C15 authorized filtering and C6 masking prior to release in a selected model. It does not prove historical implementation or general FHIR correctness.",
-          "supporting_evidence_refs": [
-            "refined_variations.json, proposed_logical_rules",
-            "refined_variations.json, proposed_retrieval_example",
-            "proposed_contracts.json, CONTRACT-R7-I2"
           ]
         }
       },
@@ -526,21 +476,7 @@
           "RequirementsAppendixB-refined(1).docx, Table C R7"
         ]
       },
-      "configuration_overrides": {
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Documentary/scope review",
-          "rationale": "The proposed contract defines masking, date filtering and safe blocking. Selected examples support these rules only.",
-          "supporting_evidence_refs": [
-            "proposed_contracts.json, CONTRACT-R7-I2",
-            "refined_variations.json, proposed_logical_rules.I2-RESPONSE",
-            "test_proposed_contracts.py, validate_response and enforce_reference",
-            "results/proposed_contract_test_results.csv, R7-T4 and R7-T5",
-            "results/proposed_selection_test_results.csv, R7-T6"
-          ],
-          "open_questions": []
-        }
-      },
+      "configuration_overrides": {},
       "flow_step_ids": [],
       "flow_interaction_ids": [
         "R7-I2"
@@ -576,20 +512,7 @@
           "RequirementsAppendixB-refined(1).docx, Table C R7"
         ]
       },
-      "configuration_overrides": {
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Documentary/scope review",
-          "rationale": "The proposed model uses trusted allowed record IDs; C15 filters IDs/dates and C6 masks. Scope origin is assumed.",
-          "supporting_evidence_refs": [
-            "test_proposed_contracts.py, retrieve_scoped_records",
-            "test_proposed_contracts.py, enforce_with_retrieval",
-            "test_proposed_contracts.py, run_retrieval_examples",
-            "results/proposed_retrieval_test_results.csv, R7-T7 to R7-T10"
-          ],
-          "open_questions": []
-        }
-      },
+      "configuration_overrides": {},
       "flow_step_ids": [],
       "flow_interaction_ids": [
         "R7-I3"
@@ -624,21 +547,7 @@
           "RequirementsAppendixB-refined(1).docx, Table C R7"
         ]
       },
-      "configuration_overrides": {
-        "R7_proposed_logical_design": {
-          "verdict": "supported",
-          "assessed_by": "Documentary/scope review",
-          "rationale": "The proposed model releases only the restricted result; failed restrictions release no records. Not a real FHIR service.",
-          "supporting_evidence_refs": [
-            "test_proposed_contracts.py, retrieve_scoped_records",
-            "test_proposed_contracts.py, enforce_with_retrieval",
-            "test_proposed_contracts.py, enforce_reference",
-            "results/proposed_contract_test_results.csv, R7-T5",
-            "results/proposed_retrieval_test_results.csv, R7-T7 to R7-T10"
-          ],
-          "open_questions": []
-        }
-      },
+      "configuration_overrides": {},
       "flow_step_ids": [],
       "flow_interaction_ids": [
         "R7-I4"
@@ -863,14 +772,6 @@
     "C6-OBLIGATIONS-MECHANISM is retained as a specific ATAM-informed diagnostic check; it is not a mandatory solution-neutral R7 capability check in this draft.",
     "New collective-allocation checks do not by themselves establish shared interface semantics or runtime correctness. Original assessment and CSV results remain separate."
   ],
-  "proposed_rules": {
-    "status": "Proposed only; no change to baseline verdicts.",
-    "I2-RESPONSE": "C6 applies all obligations from C4, or blocks release.",
-    "I3-SCOPE": "C15 limits retrieval; C6 applies remaining restrictions.",
-    "I4-DATA": "C6 releases only restricted data.",
-    "script_boundary": "The assessment script does not test these rules.",
-    "example_ref": "refined_variations.json, proposed_selection_example"
-  },
   "atam_comparison": [
     {
       "gap": "G2",

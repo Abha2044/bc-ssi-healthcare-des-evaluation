@@ -1,69 +1,90 @@
-# Part 1 — Architecture validation (R7 pilot)
+# Part 1 — Architecture validation (R7 documentary assessment)
 
-Does the baseline architecture satisfy requirement R7, and do the C4\*/C6\*
-refinements change that answer?
+Assess documentary support for the selected R7 flow and compare the baseline
+with the C4*/C6* architectural refinements. Coverage is calculated from recorded
+criterion reviews, not inferred from component names or proposed test passes.
 
-R7 is the pilot. The same structure extends to the other requirements.
+## Active run
 
-## Run it
-
-Python 3.9+, no third-party packages. From this folder, in order:
+Python 3.9+, standard library only. From this folder:
 
 ```bash
-python test_proposed_contracts.py        # 1. run the proposed R7 model (T1–T10)
-python run_r7_variation_experiment.py    # 2. run it under 4 configurations x 2 profiles
-python check_traceability.py          # 3. structural checks on the models
-python assess_variations.py              # 4. tabulate the documented variations
-python assess_reference_coverage.py      # 5. compute coverage  <- main result
-python compare_r7_controlled.py          # 6. controlled baseline vs refined
-python build_r7_main_comparison.py       # 7. assemble the summary tables
+python assess_reference_coverage.py
 ```
 
-Steps 5–7 read CSVs that steps 1–2 write, so the order matters.
+From the repository root:
 
-## Expected result
-
-Step 5 prints:
-
-```
-baseline                   : undetermined (8 supported, 0 unsupported, 4 unresolved)
-C4_star_only               : undetermined (8 supported, 0 unsupported, 4 unresolved)
-C6_star_only               : undetermined (9 supported, 0 unsupported, 3 unresolved)
-C4_C6_star                 : undetermined (9 supported, 0 unsupported, 3 unresolved)
-R7_proposed_logical_design : full         (12 supported, 0 unsupported, 0 unresolved)
+```bash
+python part1_architecture_validation/assess_reference_coverage.py
 ```
 
-**The refinement does not improve documentary coverage.** The three unresolved
-checks are the C4→C6 obligation contract, the C6↔C15 scope contract, and the
-final-release invariant. Naming C4.4 and C6.6 does not define those contracts,
-so the verdict does not move. Only the proposed design, which specifies them,
-reaches `full`.
+The runner reads `models/r7_reference_assessment.json` and
+`models/refined_variations.json`. Requirements, component files, flows,
+capability mappings and evidence support the upstream review; this command
+does not independently verify their truth or execute those components.
 
-Step 2 prints 8/8 accepted for every configuration under
-`shared_responsibilities` — the control — and 3/8 vs 8/8 under
-`atam_informed_availability`, where the baseline mechanisms are *assumed*
-unavailable. That second profile shows what follows from the assumption; it
-does not establish that the assumption is true.
+## Current recorded results
 
-## Where things are
+These figures were copied from the regenerated requirement CSV during cleanup.
+They are documentary judgments, not measured implementation results. Rerun the
+assessment after changing judgments; this README snapshot is not recalculated
+automatically.
 
-| | |
-|---|---|
-| `models/` | the inputs — requirements, components, flows, assessments |
-| `evidence/` | appendix extracts and the criterion derivation |
-| `results/` | everything the scripts write (CSV + Markdown) |
-| `docs/` | the written explanations |
+```text
+baseline        : undetermined (8 supported, 0 unsupported, 5 unresolved)
+C4_star_only    : undetermined (9 supported, 0 unsupported, 4 unresolved)
+C6_star_only    : undetermined (9 supported, 0 unsupported, 4 unresolved)
+C4_C6_star      : undetermined (10 supported, 0 unsupported, 3 unresolved)
+```
 
-## Which document to read
+Compare configurations using the same criteria and architectural thresholds.
+Supported criterion counts may differ while overall coverage remains unresolved.
+A named refinement does not by itself prove that equivalent baseline arrangements
+are insufficient or that the refinement is uniquely necessary.
 
-In this order. Each one is reached from here; none of them is a second entry point.
+## Outputs
 
-| Read | For | Length |
-|---|---|---|
-| 1. `docs/PART1_ONE_PAGE_SUMMARY.md` | the whole of Part 1 on one page | 31 lines |
-| 2. `docs/R7_CHECKS_AND_EVIDENCE_GUIDE.md` | **how 1.1 and 1.2 are done**, check by check | 142 lines |
-| 3. `evidence/r7_criterion_derivation.md` | why each criterion was defined, and its evidence threshold | |
-| 4. `docs/COLLABORATOR_HANDOFF.md` | what Part 2 has to decide | 81 lines |
+| File in `results/` | Purpose |
+| --- | --- |
+| `reference_criterion_assessment.csv` | Selected judgments, scope, rationale and evidence for every configuration. |
+| `reference_component_coverage.csv` | Each component's contribution from mandatory direct-R7 checks only. |
+| `reference_capability_coverage.csv` | Coverage of the two R7 capabilities. |
+| `reference_requirement_coverage.csv` | Overall documentary coverage within the selected scope. |
+| `reference_supporting_flow_coverage.csv` | Supporting audit, separate from direct coverage. |
+| `reference_diagnostic_findings.csv` | Specific allocation observations, separate from direct coverage. |
+| `atam_comparison.csv` | Recorded interpretation against ATAM; not automatic independent gap discovery. |
+| `r7_reference_architecture_report.md` | Combined report and baseline capability/responsibility/interaction/state presentation. |
 
-If you only read one thing, read **section C of the guide** — that is how the
-requirement is traced to components and how each verdict is recorded.
+Only mandatory direct checks determine direct component and requirement coverage.
+Shared checks count once at requirement level; component counts overlap.
+Diagnostic findings and supporting audit remain separate.
+
+## Evidence and structural checks
+
+- `evidence/` records criterion derivation and supporting reasoning.
+- `r7_baseline_sufficiency_review.md` records the remaining baseline questions.
+- `check_model_consistency.py` and `check_traceability.py` are additional
+  structural checks, not runtime prerequisites of the coverage command.
+  Confirm their requirement selection and mapping assumptions before reusing
+  them with combined R7/R2 models. Structural success is not proof of source
+  truth, interface adequacy or implementation correctness.
+- Preserve the actual assessor origin and independent-review status when
+  updating the recorded judgments.
+
+## Archived experimental work
+
+The proposed logical design, contract examples, availability-profile experiments
+and their earlier comparison tools are archived under `Archives/`. They are not
+part of the active run sequence or active configuration list. Earlier model
+test counts and full-within-model outcomes remain historical evidence about
+those examples, not documentary support for the baseline architecture.
+
+The previous README is preserved at
+[`Archives/r7_workflow_before_cleanup_20261206_201525_530212/README.md`](Archives/r7_workflow_before_cleanup_20261206_201525_530212/README.md).
+
+## Part 2 handoff
+
+Read [the current collaborator handoff](docs/COLLABORATOR_HANDOFF.md).
+Part 2 requires a bounded executable flow, explicit assumptions, functional
+verification, workload/resource parameters and complete-flow measurements.
+This documentary assessment performs no performance simulation.

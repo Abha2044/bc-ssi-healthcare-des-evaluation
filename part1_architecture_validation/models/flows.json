@@ -11,7 +11,8 @@
     "interface_rule": "Interface names reuse baseline names where possible. New contracts are proposed, not verified.",
     "validation_rule": "Check components, behaviours, roles, and interface compatibility using evidence. Missing evidence means undetermined.",
     "layer_rule": "Flow domains do not restrict component placement.",
-    "outcome_rule": "No coverage or ATAM conclusions are assumed."
+    "outcome_rule": "No coverage or ATAM conclusions are assumed.",
+    "dependency_rule": "Dependencies express prerequisites between responsibility groups, not a complete execution schedule. R7-S4 and R7-S5 describe coordinated enforcement."
   },
   "flows": [
     {
@@ -73,7 +74,7 @@
         {
           "id": "R7-S4",
           "component": "C6",
-          "responsibility": "Enforce the need-to-know decision and applicable mask/filter obligations, coordinating with C15.",
+          "responsibility": "Enforce the need-to-know decision, coordinate applicable mask/filter obligations with C15, and release data only after the required restrictions have been applied.",
           "required_behaviours": [
             "enforce_need_to_know_decision",
             "enforce_disclosure_obligations"
@@ -82,6 +83,7 @@
             "R7-S3"
           ],
           "interaction_ids": [
+            "R7-I2",
             "R7-I3",
             "R7-I4"
           ],

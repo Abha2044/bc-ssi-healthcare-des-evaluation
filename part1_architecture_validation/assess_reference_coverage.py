@@ -255,10 +255,10 @@ def read_experiment_summary(path, variations):
 
 
 def experiment_section(rows, source_path):
-    lines = ['## R7 executable variation comparison', '']
+    lines = ['## Archived experimental work', '']
     if not rows:
         return lines + [
-            'No experiment summary was found. Run run_r7_variation_experiment.py before '
+            'Proposed-model experiments are archived and are not required for '
             'regenerating this report. Documentary coverage is unaffected.', '']
     lines += [
         'Source: ' + cell(source_path.name) + '. The figures below are read from the saved CSV; '
