@@ -17,16 +17,17 @@
       "Performance"
     ]
   },
-  "rules": {
-    "supported": "The reviewed sources support this role or interaction.",
-    "unsupported": "Evidence shows the stated role or interaction is missing.",
-    "undetermined": "The available evidence do not establish the answer.",
-    "not_applicable": "The criteria is outside the defined assessment scope.",
-    "coverage": "Full if all applicable required checks are supported. Undetermined if a required check is unclear. Otherwise partial or none as appropriate.",
-    "variations": "Use the same checks for every configuration; overrides need evidence.",
-    "proposals": "Proposed test results are not historical baseline facts.",
-    "collective_capability_allocation": "A required capability must be allocated through documented components or equivalent combinations; a missing named subcomponent is not alone a capability failure. All restrictions applicable to the selected R7 scenario need an architectural provider. Interface adequacy is assessed separately."
-  },
+ "rules": {
+  "supported": "At the declared architectural threshold, the sources or an explicitly identified documentary inference support the stated criterion within the selected scope.",
+  "unsupported": "Evidence establishes that the stated criterion is not satisfied in the assessed configuration. Missing evidence alone is not a demonstrated shortfall.",
+  "undetermined": "The available evidence does not establish the answer, or relevant source statements remain unreconciled.",
+  "not_applicable": "The criterion is outside the explicitly defined assessment scope.",
+  "coverage": "Full if all applicable required checks are supported. Undetermined if a required check is unclear. Otherwise partial or none as appropriate.",
+  "variations": "Use the same criteria and architectural evidence thresholds for every configuration. Configuration overrides require their own rationale and supporting evidence.",
+  "proposals": "Proposed test results are not historical baseline facts.",
+  "architectural_evidence_threshold": "For the selected R7 flow, a documented parent-component responsibility or equivalent collective allocation can support the required behaviour. A separately named subcomponent or exact production API is not automatically required. This establishes architectural support, not implementation correctness.",
+  "collective_capability_allocation": "A required capability must be allocated through documented components or equivalent combinations. A missing named subcomponent alone does not establish missing functional capability. All restrictions applicable to the selected R7 scenario need an architectural provider. Interface adequacy and specific inventory or deployment findings are assessed separately."
+},
   "checks": [
     {
       "id": "C4-DECISION",
@@ -121,18 +122,17 @@
         "Requirements Appendix B, Section A R7",
         "Appendix_A_corrected(1).docx, Table A-0, C4"
       ],
-      "open_questions": [
-        "Do C4.1 Policy Evaluator and C4.3 Decision API collectively provide the obligation-preparation responsibility attributed to C4 in Table C?"
-      ],
+      "open_questions": [],
       "assessment": {
-        "verdict": "undetermined",
-        "assessed_by": "Documentary sufficiency review; independent reviewer not yet assigned",
-        "rationale": "Table C states that C4 returns permit/deny and obligations. Table A-0 lists C4.1-C4.3 but no C4.4. The supplied baseline documentation does not establish whether the existing C4 elements collectively prepare or select all applicable R7 obligations. The absence of a named C4.4 alone is not proof that this capability is missing.",
-        "supporting_evidence_refs": [
-          "Requirements Appendix B, Table C R7",
-          "Appendix_A_corrected(1).docx, Table A-0, C4",
-          "r7_baseline_sufficiency_review.md, Section 2"
-        ]
+         "verdict": "supported",
+         "assessed_by": "Assistant documentary reassessment; independent review pending",
+         "rationale": "The R7 baseline flow assigns C4 policy/consent evaluation and returning applicable disclosure obligations. Under the declared parent-component allocation threshold, this supports obligation-preparation responsibility at the C4 component level as a documentary inference. It does not establish selection-algorithm correctness, interface adequacy or runtime implementation.",
+         "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R7",
+          "RequirementsAppendixB-refined(2).docx, Table A R7",
+          "RequirementsAppendixB-refined(2).docx, Table C R7"
+        ],
+        "open_questions": []
       },
       "configuration_overrides": {
         "C4_star_only": {

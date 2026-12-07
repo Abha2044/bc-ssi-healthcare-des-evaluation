@@ -20,15 +20,15 @@
 
 **Evidence:** Table C says C4 returns decisions and obligations. Table A-0 lists C4.1 Policy Evaluator, C4.2 Policy Registry and C4.3 Decision API; **C4.4 is absent**.
 
-**Finding:** The **responsibility to return obligations is documented**. But the available descriptions do not establish whether C4.1 and C4.3 adequately *prepare/select* every applicable obligation without C4.4.
+**Finding:** C4 policy/consent evaluation and returning applicable obligations together support preparation responsibility at the parent-component level under the declared threshold. This is a documentary inference, not verification of the internal selection algorithm or runtime implementation.
 
-**Collective sufficiency: Undetermined.** A missing named subcomponent alone does not prove that the whole capability is missing.
+**Preparation allocation: Supported at the conceptual responsibility level (documentary inference).** A separately named C4.4 is not required under this threshold. Communication and enforcement adequacy are separate checks. Independent review remains pending.
 
 ### C4 preparation (Level 2) versus I2 response (Level 3)
 
 | Check | What it asks | What the sources establish | Baseline verdict |
 |---|---|---|---|
-| **C4-OBLIGATIONS-PREPARATION** (Level 2) | Who is responsible for selecting/preparing the applicable restrictions? | Table C assigns C4 the obligation-return role; Table A-0 identifies C4.1/C4.3, but does not establish their collective preparation allocation. | **Undetermined** |
+| **C4-OBLIGATIONS-PREPARATION** (Level 2) | Who is responsible for selecting/preparing the applicable restrictions? | The documented C4 evaluation and obligation-producing role supports parent-component preparation allocation under the declared threshold; internal algorithm correctness is not established. | **Supported — documentary inference; independent review pending** |
 | **I2-RESPONSE** (Level 3) | How are the restrictions communicated and understood across C4→C6? | The R7 narrative and Table C identify the decision-plus-obligations exchange, but do not adequately establish shared restriction meanings or handling when an obligation cannot be applied. | **Undetermined** |
 
 
@@ -75,11 +75,11 @@ If both masking and filtering are required for a request, **both must be covered
 
 **Completeness findings:**
 - C4 obligation-return responsibility: Supported.
-- C4 obligation-preparation allocation: Undetermined.
+- C4 obligation-preparation allocation: Supported as a documentary inference under the declared parent-component threshold.
 - C4–C6 interaction (I2): Undetermined.
-- C4* explicitly allocates obligation preparation, but I2 remains undetermined.
+- C4* gives the accepted preparation role a named internal provider, C4.4; it adds no preparation-support count over baseline. I2 remains undetermined.
 
-**Interpretation:** The completeness assessment qualifies G2. It identifies uncertainty about adequate obligation preparation without demonstrating that C4.4 is the only valid solution.
+**Interpretation:** The assessment qualifies G2: baseline preparation allocation is already supported at the declared architectural level. C4.4 makes internal allocation explicit; missing baseline preparation functionality and the unique necessity of C4.4 are not established.
 
 ### G3 — Data Minimization (C6.6)
 
@@ -98,7 +98,7 @@ If both masking and filtering are required for a request, **both must be covered
 
 | Architectural concern | ATAM finding | Completeness assessment | Interpretation |
 |---|---|---|---|
-| C4 obligation preparation | G2: C4.4 Obligation Handler absent | C4 responsibility supported; collective preparation sufficiency undetermined | G2 is qualified, not independently confirmed as a missing capability |
+| C4 obligation preparation | G2: C4.4 Obligation Handler absent | Preparation allocation supported at parent-component level as a documentary inference | Named internal allocation becomes explicit; a missing baseline preparation capability is not established |
 | C6 disclosure enforcement | G3: C6.6 gateway allocation absent | Specific allocation unsupported; C6+C15.4 sufficiency undetermined | G3 allocation finding retained, but capability absence not established |
 | C4–C6 communication (I2) | Related to obligation handling | Undetermined shared semantics and failure handling | Additional documentary uncertainty |
 | C6–C15 scope (I3) | Related to data minimization | Undetermined scope coordination | Additional documentary uncertainty |
@@ -106,7 +106,7 @@ If both masking and filtering are required for a request, **both must be covered
 
 ### Research Interpretation
 
-The completeness assessment confirms that the baseline documents the main R7 component responsibilities. However, the adequacy of collective obligation preparation, disclosure enforcement, and necessary interactions remains undetermined.
+The assessment supports the documented R7 roles, including C4 preparation allocation as a documentary inference under the declared threshold. Collective disclosure-enforcement allocation and I2-I4 interaction adequacy remain undetermined. This is documentary support, not verified runtime correctness.
 
 Unlike checking for specific ATAM-recommended subcomponents, the requirement-driven assessment examines whether existing architectural arrangements can collectively satisfy R7.
 
@@ -132,12 +132,16 @@ The appendix reports that Walt.id had no full R7 PDP/ABAC/FHIR-layer filtering, 
 
 **We can complete the documentary review now. We do not need to search for documents that do not exist.**
 
-- **Supported:** High-level C4, C6 and C15 responsibilities are described.
+- **Supported:** High-level C4, C6 and C15 responsibilities, including C4 preparation allocation under the declared threshold. The preparation finding is a documentary inference; independent review is pending.
 - **Unsupported:** The specific C6.6 gateway allocation is documented as missing.
-- **Undetermined:** Whether existing combinations fully replace C4.4/C6.6, and whether I2–I4 adequately preserve all restrictions.
+- **Undetermined:** Collective C6+C15 enforcement allocation and I2-I4 adequacy. C4.4 unique necessity is not established; that question is separate from the supported parent-component preparation role.
 
-The **latest validated direct R7 baseline assessment** reports **8 supported, 0 unsupported, 5 undetermined, 2 N/A → overall undetermined**. The missing C6.6 allocation is retained as a **separate unsupported diagnostic**, not counted among the direct capability checks. These results come from the existing assessment JSON and Python outputs; this Markdown review does not recalculate them.
+The **current recorded direct R7 baseline assessment** reports **9 supported, 0 unsupported, 4 undetermined, 2 N/A -> overall undetermined**. C4 obligation preparation is supported as a documentary inference under the declared parent-component allocation threshold. Independent review remains pending. The missing C6.6 allocation remains a **separate unsupported diagnostic**, excluded from direct capability counts. The assessment JSON and Python outputs provide these totals.
 
 **Next action:** Apply the same Level 2/Level 3 distinction to **C6+C15.4** (collective allocation) and **I3/I4** (scope and release interactions). Then compare the documented findings with ATAM G2/G3, distinguishing confirmed allocation omissions from unresolved collective sufficiency. No JSON or Python changes are needed unless this evidence review justifies a different criterion or verdict.
 
 **Research limitation:** This is an ATAM-informed documentary assessment, not independent rediscovery of G2/G3 or proof of runtime correctness.
+
+## Threshold revision record
+
+C4 preparation changed from undetermined to supported after clarification of the parent-component allocation threshold. This reassesses the existing documentary evidence; it is not a new implementation result or an independent review. No criterion was added. C6 collective-enforcement and I2-I4 uncertainties were preserved. Previous text is retained in the updater backup.

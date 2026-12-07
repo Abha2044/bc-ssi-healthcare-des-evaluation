@@ -15,7 +15,7 @@ flowchart TD
 
 | Evidence | What we found | Meaning |
 |---|---|---|
-| **1.1 Documentary coverage** | Baseline and C4\*-only: **8 supported, 4 unresolved, 2 N/A**; with C6\*: **9 + 3 + 2** | R7 coverage **undetermined**, not proven failure |
+| **Documentary coverage - 1.1 and 1.2** | Baseline and C4*-only: **9 supported, 4 unresolved, 2 N/A**; C6*-only and combined: **10 supported, 3 unresolved, 2 N/A** | Overall R7 coverage remains **undetermined**; necessity of the named refinements is not established. |
 | **Proposed I2–I4 contracts** | **10/10** selected logical tests passed | Proposed design supports **11/11 applicable direct criteria**; not a tested real gateway |
 | **1.2 Controlled comparison** | With both mechanisms assumed available: **8/8 baseline = 8/8 refined** | Refinement names alone do not improve the selected model |
 | **Sensitivity scenario** | If baseline preparation/enforcement are **assumed unavailable**: baseline **3/8**, refined **8/8** | **Conditional** advantage only; assumptions are **not** measured outages |

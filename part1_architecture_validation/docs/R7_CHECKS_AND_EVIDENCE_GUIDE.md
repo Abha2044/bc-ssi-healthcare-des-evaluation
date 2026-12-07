@@ -10,13 +10,13 @@ One authenticated request with fixed policy and consent.
 
 C4.2 holds current consent. C14 and consent changes are out of scope.
 
-The current model has **15 unique direct criteria**, including **13 applicable baseline criteria**, plus **3 supplementary audit checks** and **1 separate diagnostic checks**. Not-applicable criteria do not count as supported evidence.
+The current model has **15 unique direct criteria**, including **13 applicable baseline criteria**, plus **3 supplementary audit checks** and **1 separate diagnostic check**. Not-applicable criteria do not count as supported evidence.
 
 | Configuration | Coverage | Supported | Unsupported | Unresolved | Not applicable |
 | --- | --- | --- | --- | --- | --- |
-| baseline | undetermined | 8 | 0 | 5 | 2 |
+| baseline | undetermined | 9 | 0 | 4 | 2 |
 | C4_star_only | undetermined | 9 | 0 | 4 | 2 |
-| C6_star_only | undetermined | 9 | 0 | 4 | 2 |
+| C6_star_only | undetermined | 10 | 0 | 3 | 2 |
 | C4_C6_star | undetermined | 10 | 0 | 3 | 2 |
 
 Counts are not percentages or independent evidence of a better architecture. They depend on the declared criterion set and recorded reviews. A changed denominator must be explained before comparing versions.
@@ -29,7 +29,7 @@ Definition: `models/r7_reference_assessment.json`, `checks` and the unique union
 | --- | --- | --- | --- | --- | --- | --- |
 | C4-DECISION | behaviour | C4 | C4 decides whether access is allowed or deny. | supported | Appendix B assigns policy and consent decisions to C4. This documents the role, not the running code. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |
 | C4-OBLIGATIONS | behaviour | C4 | C4 returns the decision and required restrictions. | supported | Appendix B says C4 returns obligations with its decision. It does not prove every rule is selected correctly. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |
-| C4-OBLIGATIONS-PREPARATION | behaviour | C4 | Does the documented architecture allocate responsibility for determining and preparing the applicable R7 disclosure obligations through its existing C4 elements or an equivalent architectural arrangement? | undetermined | Table C states that C4 returns permit/deny and obligations. Table A-0 lists C4.1-C4.3 but no C4.4. The supplied baseline documentation does not establish whether the existing C4 elements collectively prepare or select all applicable R7 obligations. The absence of a named C4.4 alone is not proof that this capability is missing. | Requirements Appendix B, Table C R7 \| Appendix_A_corrected(1).docx, Table A-0, C4 \| r7_baseline_sufficiency_review.md, Section 2 |
+| C4-OBLIGATIONS-PREPARATION | behaviour | C4 | Does the documented architecture allocate responsibility for determining and preparing the applicable R7 disclosure obligations through its existing C4 elements or an equivalent architectural arrangement? | supported | The R7 baseline flow assigns C4 policy/consent evaluation and returning applicable disclosure obligations. Under the declared parent-component allocation threshold, this supports obligation-preparation responsibility at the C4 component level as a documentary inference. It does not establish selection-algorithm correctness, interface adequacy or runtime implementation. | RequirementsAppendixB-refined(2).docx, Section A R7 \| RequirementsAppendixB-refined(2).docx, Table A R7 \| RequirementsAppendixB-refined(2).docx, Table C R7 |
 | C6-DECISION | behaviour | C6 | C6 follows the allow or deny decision from C4. | supported | Appendix B describes permitted access and denial through C6. | Requirements Appendix B, Section A R7 \| Requirements Appendix B, Table C R7 |
 | C6-OBLIGATIONS-ASSIGNED | behaviour | C6 | Responsibility for applying masking and filtering before release is assigned to C6. | supported | Appendix B assigns masking and filtering to C6. Full execution is assessed separately. | RequirementsAppendixB-refined(1).docx, Section A R7 \| RequirementsAppendixB-refined(1).docx, Table C R7 |
 | C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | behaviour | C6\|C15 | Does the documented architecture allocate responsibility for applying every applicable R7 masking/filtering obligation before data release through the participating C6 and C15 elements or an equivalent architectural arrangement? | undetermined | Table C describes C6 masking/filtering and C15 labels/filters, and Table A-0 lists C15.4 Authorization Filter. Table A-0 explicitly reports missing C6.6 allocation, but the supplied evidence does not establish whether the remaining C6+C15.4 arrangement provides equivalent allocation for all applicable R7 restrictions. The C6.6-specific omission remains a separate diagnostic observation. | Requirements Appendix B, Table C R7 \| Appendix_A_corrected(1).docx, Table A-0, C6 and C15 \| r7_baseline_sufficiency_review.md, Section 3 |
@@ -68,8 +68,9 @@ The active comparison uses baseline, C4* only, C6* only and both refinements und
 
 | Direct check | baseline | C4_star_only | C6_star_only | C4_C6_star |
 | --- | --- | --- | --- | --- |
-| C4-OBLIGATIONS-PREPARATION | undetermined | supported | undetermined | supported |
 | C6-OBLIGATIONS-COLLECTIVE-ALLOCATION | undetermined | undetermined | supported | supported |
+
+C4 obligation preparation is supported in all four configurations under the parent-component allocation threshold, as a documentary inference. C4.4 makes internal allocation explicit without increasing the recorded preparation support. Independent review remains pending. The only remaining direct allocation difference in this revision concerns C6+C15 enforcement; I2-I4 remain unresolved.
 
 For each changed judgment, inspect its evidence and rationale in the criterion CSV. A named allocation can clarify responsibility while information semantics, collective sufficiency and final release remain unresolved. Apply the same sufficiency threshold to baseline and refined descriptions; review equivalent existing arrangements before asserting necessity.
 

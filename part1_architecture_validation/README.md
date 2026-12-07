@@ -4,6 +4,24 @@ Assess documentary support for the selected R7 flow and compare the baseline
 with the C4*/C6* architectural refinements. Coverage is calculated from recorded
 criterion reviews, not inferred from component names or proposed test passes.
 
+## Scope and evidence threshold
+
+The pilot covers one authenticated request with fixed policy and consent.
+Authentication and patient binding are preconditions. Consent updates, active
+session termination and S12 client-cache handling are outside this R7 pilot.
+The result does not establish R7 coverage under changing-consent conditions.
+
+At the conceptual reference-architecture level, a documented parent-component
+responsibility or equivalent collective allocation can support the selected
+behavior. A separately named subcomponent or exact production API is not
+automatically required. Responsibility allocation, necessary interaction rules
+and specific inventory/deployment findings remain separate judgments.
+
+Under this threshold, baseline C4 obligation preparation is supported as an
+explicit documentary inference from its policy/consent evaluation and
+obligation-producing role. This does not establish algorithm correctness or
+runtime implementation. Independent review remains pending.
+
 ## Active run
 
 Python 3.9+, standard library only. From this folder:
@@ -25,22 +43,33 @@ does not independently verify their truth or execute those components.
 
 ## Current recorded results
 
-These figures were copied from the regenerated requirement CSV during cleanup.
-They are documentary judgments, not measured implementation results. Rerun the
-assessment after changing judgments; this README snapshot is not recalculated
-automatically.
+These figures reflect the recorded C4-preparation reassessment under the
+parent-component allocation threshold. They are documentary judgments, not
+measured implementation results. Rerun the assessment after changing judgments;
+this README snapshot is not recalculated automatically.
 
 ```text
-baseline        : undetermined (8 supported, 0 unsupported, 5 unresolved)
+baseline        : undetermined (9 supported, 0 unsupported, 4 unresolved)
 C4_star_only    : undetermined (9 supported, 0 unsupported, 4 unresolved)
-C6_star_only    : undetermined (9 supported, 0 unsupported, 4 unresolved)
+C6_star_only    : undetermined (10 supported, 0 unsupported, 3 unresolved)
 C4_C6_star      : undetermined (10 supported, 0 unsupported, 3 unresolved)
 ```
 
 Compare configurations using the same criteria and architectural thresholds.
-Supported criterion counts may differ while overall coverage remains unresolved.
-A named refinement does not by itself prove that equivalent baseline arrangements
-are insufficient or that the refinement is uniquely necessary.
+There are 15 unique direct criteria: 13 applicable and two not applicable in each
+configuration. The threshold revision changes a judgment, not the criterion set.
+
+C4* now has the same supported-check count as baseline: C4.4 makes internal
+preparation allocation explicit, while the baseline C4 responsibility is already
+accepted at the declared threshold. C6* supports one additional allocation check
+concerning the recorded gateway minimization omission. Shared meaning, scope
+preservation and final-release questions remain unresolved.
+
+Baseline C6+C15 collective enforcement remains undetermined because the reviewed
+sources have not reconciled the documented enforcement duties with the specific
+C6.6 gateway-allocation omission. The revised counts do not establish a new
+functional capability, verified runtime enforcement or unique refinement
+necessity. Remaining unresolved judgments still require threshold/evidence review.
 
 ## Outputs
 
