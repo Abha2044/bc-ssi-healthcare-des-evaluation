@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0",
+  "scope": "R2",
+  "model_status": "draft_documentary_review",
+  "purpose": "Define the selected R2 baseline and the ATAM-derived addition of C27 for comparison under the same consent and active-access revocation criteria.",
+  "assessment_file": "r2_reference_assessment.json",
+  "flow_id": "FLOW-R2",
+  "scenario": "S12",
+  "source_boundaries": [
+    "Requirements Appendix B supplies the consent/access responsibilities. The author confirmed that this appendix describes the original architecture assessed by ATAM; this is source-alignment information, not a separate version audit.",
+    "Appendix A and the S12 component trace are ATAM-derived documentary evidence. Their gap and closure labels are recorded claims, not independent operational measurements.",
+    "A conceptual reference architecture is assessed at the level of responsibilities, interactions and relevant state. An exact API schema or production implementation is not required merely to support an architectural role.",
+    "The C27-added configuration isolates the G10-related addition. It does not represent every change in the complete ATAM-refined architecture."
+  ],
+  "baseline_evidence": [
+    {
+      "id": "R2-B-CONSENT-CAPTURE",
+      "component_ids": [
+        "C1",
+        "C14",
+        "C4"
+      ],
+      "documented_responsibility": "Consent UI capture, consent credential recording in the selected credential path, and policy evaluation against current consent and purpose.",
+      "source_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+      ],
+      "boundary": "The selected path includes optional C14; other architectural realizations may record consent directly in an appropriate policy store."
+    },
+    {
+      "id": "R2-B-ACCESS-ENFORCEMENT",
+      "component_ids": [
+        "C4",
+        "C6",
+        "C15"
+      ],
+      "documented_responsibility": "Evaluate consent/purpose, deny invalid consent, and serve the permitted FHIR scope through the gateway.",
+      "source_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "boundary": "This establishes the ordinary access responsibility sequence, not every concurrent-revocation rule."
+    },
+    {
+      "id": "R2-B-REVOCATION",
+      "component_ids": [
+        "C1",
+        "C14",
+        "C4",
+        "C6"
+      ],
+      "documented_responsibility": "The client may revoke consent. S12 describes C14 and C4.2 state updates, followed by updated-consent evaluation and C6 termination on the next request.",
+      "source_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "boundary": "The next-request sequence must not be treated as evidence that all active access terminates within one second."
+    },
+    {
+      "id": "R2-B-ACTIVE-NOTIFICATION",
+      "component_ids": [
+        "C4",
+        "C6"
+      ],
+      "documented_responsibility": "S12 identifies active-session notification as an unresolved step and associates it with G10.",
+      "source_refs": [
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-3 G10 and Table A-9 RK10"
+      ],
+      "boundary": "Missing named C27 does not by itself rule out equivalent baseline revalidation or signaling arrangements."
+    }
+  ],
+  "variations": [
+    {
+      "id": "C27_addition",
+      "base_component": null,
+      "source_origin": "ATAM-derived refinement",
+      "source_refs": [
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "change": {
+        "type": "add_component",
+        "component_id": "C27",
+        "name": "Session Manager",
+        "layer": "access_and_trust",
+        "responsibility": "Provide request/access correlation and active change signaling.",
+        "affected_existing_components": [
+          "C4",
+          "C6"
+        ]
+      },
+      "related_atam_gap": "G10",
+      "interface_effect": "Introduces an explicit coordination participant for authorization changes affecting active access. Its connections to consent updates, affected gateway paths and clients require architectural review.",
+      "state_effect": "The source describes correlation and change signaling without per-request server-side state. It does not establish the complete representation, ownership, expiry or invalidation of the information needed for active access.",
+      "excluded_changes": [
+        "C27.2 cross-device synchronization for S9",
+        "Other ATAM refinements such as G4, G5 or G6",
+        "Any assumed latency, processing capacity, replica count or failure probability"
+      ],
+      "boundary": "A named coordination allocation does not establish complete event delivery, race handling, cache clearing or satisfaction of S12's one-second target."
+    }
+  ],
+  "configurations": [
+    {
+      "id": "baseline",
+      "variation_ids": [],
+      "evidence_type": "documented_baseline_design",
+      "component_ids": [
+        "C1",
+        "C14",
+        "C4",
+        "C6",
+        "C15",
+        "C5"
+      ],
+      "description": "Selected baseline consent-credential realization, including its documented ordinary access and revocation responsibilities."
+    },
+    {
+      "id": "C27_added",
+      "variation_ids": [
+        "C27_addition"
+      ],
+      "evidence_type": "atam_derived_refinement",
+      "component_ids": [
+        "C1",
+        "C14",
+        "C4",
+        "C6",
+        "C15",
+        "C5",
+        "C27"
+      ],
+      "description": "The selected baseline arrangement plus the C27 active-change coordination addition. Other refinements are held outside this comparison."
+    }
+  ],
+  "responsibility_checks": [
+    {
+      "id": "R2-V-CAPTURE",
+      "component_ids": [
+        "C1",
+        "C14",
+        "C4"
+      ],
+      "responsibility": "Capture consent and purpose constraints and make them available for decisions.",
+      "assessment_check_ids": [
+        "R2-CONSENT-CAPTURE",
+        "R2-PURPOSE-CAPTURE",
+        "R2-I1-CONTRACT",
+        "R2-I2-CONTRACT"
+      ]
+    },
+    {
+      "id": "R2-V-ENFORCEMENT",
+      "component_ids": [
+        "C4",
+        "C6",
+        "C15"
+      ],
+      "responsibility": "Evaluate and enforce consent/purpose constraints over the returned data.",
+      "assessment_check_ids": [
+        "R2-CONSENT-PURPOSE-DECISION",
+        "R2-SCOPED-ACCESS-ENFORCEMENT"
+      ]
+    },
+    {
+      "id": "R2-V-ACTIVE-CHANGE",
+      "component_ids": [
+        "C4",
+        "C6"
+      ],
+      "added_component_ids": [
+        "C27"
+      ],
+      "responsibility": "Coordinate changed authorization with affected active access.",
+      "assessment_check_ids": [
+        "R2-COLLECTIVE-ACTIVE-CHANGE-ALLOCATION",
+        "R2-I8-CONTRACT",
+        "R2-I-REVOCATION-RELEASE-ORDERING"
+      ]
+    },
+    {
+      "id": "R2-V-CLIENT",
+      "component_ids": [
+        "C1",
+        "C6"
+      ],
+      "responsibility": "Terminate affected client access and clear controlled cached results for S12.",
+      "assessment_check_ids": [
+        "R2-CLIENT-TERMINATION-CACHE",
+        "R2-I9-CONTRACT"
+      ]
+    }
+  ],
+  "state_checks": [
+    {
+      "id": "R2-V-STATE-CONSENT",
+      "component_ids": [
+        "C4",
+        "C14"
+      ],
+      "information": "C4.2 current consent and C14 consent credential/revocation status",
+      "assessment_check_ids": [
+        "R2-STATE-CURRENT-CONSENT",
+        "R2-STATE-CONSENT-COORDINATION"
+      ],
+      "boundary": "Named ownership and consistency under change are assessed separately."
+    },
+    {
+      "id": "R2-V-STATE-ACTIVE",
+      "component_ids": [
+        "C4",
+        "C6"
+      ],
+      "added_component_ids": [
+        "C27"
+      ],
+      "information": "Association between consent changes and affected active authorizations",
+      "assessment_check_ids": [
+        "R2-STATE-ACTIVE-ACCESS"
+      ],
+      "boundary": "No database, persistent per-request session store or otherwise unspecified state mechanism is assumed."
+    }
+  ],
+  "comparison_policy": {
+    "common_criteria": "Use the same R2 capability and S12 functional criteria for both configurations.",
+    "controlled_difference": "Only the documentary C27 coordination addition differs.",
+    "equivalent_baseline_arrangements": "Review existing collective responsibilities and alternative mechanisms before concluding that C27 is necessary.",
+    "timing": "S12 sets a one-second termination target. Neither configuration is assigned a faster service time or assumed to meet the target.",
+    "claim_boundary": "A supported allocation check concerns documentary responsibility. It does not establish runtime correctness, operational performance, superiority or unique necessity."
+  },
+  "assessment_boundaries": [
+    "Verdicts are recorded in r2_reference_assessment.json.",
+    "C27 is an added component, not a replacement variant of an existing C27 baseline component; base_component is therefore null.",
+    "The configuration called C27_added must not be labeled the complete refined architecture.",
+    "The current R7-specific assessment script does not load these R2 files automatically."
+  ],
+  "model_revision": "r2-interface-dimensions-1"
+}

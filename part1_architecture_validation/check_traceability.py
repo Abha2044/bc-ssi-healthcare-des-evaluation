@@ -109,6 +109,11 @@ def run():
 
     # 3. Load candidate mappings and detailed assessment, capabilities IDs match accross models.
     mapping = read(MODELS / "capability_mappings.json")
+    # R2 import: keep this existing checker scoped to R7.
+    mapping["capability_mappings"] = [
+        entry for entry in mapping["capability_mappings"]
+        if entry.get("requirement_id") == "R7"
+    ]
     candidate_maps = index(mapping["capability_mappings"], "mapping")
     assessment = read(MODELS / "r7_reference_assessment.json")
     assessment_checks = index(assessment["checks"], "assessment check")

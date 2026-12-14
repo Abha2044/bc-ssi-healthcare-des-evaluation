@@ -1,6 +1,13 @@
 {
   "schema_version": "1.1-example",
-  "purpose": "Candidate component-to-capability links only, to understand why a particular component, for example: C6 behaviour is considered relevant to an R7 capability.",
+  "purpose": "Candidate links from C6/C15 enforcement behaviors to the two selected R7 capabilities. These links explain relevance; they do not assign coverage verdicts.",
+  "mapping_boundaries": [
+    "These entries list candidate enforcement contributors, not all participants or prerequisites of the complete R7 flow. C4 decision/obligation preparation and relevant state are assessed through the flow and reference-assessment criteria.",
+    "Use the same conceptual evidence threshold for baseline and refined configurations. A separately named C4.4 or C6.6 is not automatically required for parent-role allocation.",
+    "Confirmation questions guide source review. Record responsibility allocation, interaction meaning, final release and specific mechanism availability as distinct assessment judgments where applicable.",
+    "Source references identify the supplied documents used for review. A candidate link is not independent evidence of implementation, complete capability coverage or refinement necessity.",
+    "The selected scope uses one authenticated request with fixed policy/consent. The I4 mandatory-enforcement failure outcome is an identified derived condition, not an asserted baseline mechanism."
+  ],
   "capability_mappings": [
     {
       "id": "MAP-R7-1",
@@ -13,8 +20,9 @@
           "behaviour_id": "enforce_need_to_know_decision",
           "role": "primary",
           "source_refs": [
-            "RequirementsAppendixB-refined(1).docx, Section A R7",
-            "RequirementsAppendixB-refined(1).docx, Table C R7"
+            "RequirementsAppendixB-refined(2).docx, Section A R7",
+            "RequirementsAppendixB-refined(2).docx, Table A R7",
+            "RequirementsAppendixB-refined(2).docx, Table C R7"
           ]
         },
         {
@@ -22,18 +30,19 @@
           "behaviour_id": "filter_by_authorization",
           "role": "supporting",
           "source_refs": [
-            "Table A-0, C15.4 Authorization Filter"
+            "Appendix_A_corrected(1).docx, Table A-0 C15.4 Authorization Filter",
+            "RequirementsAppendixB-refined(2).docx, Table C R7"
           ]
         }
       ],
       "confirmation_questions": [
         {
           "id": "R7-DECISION-1",
-          "question": "Does the architecture actually specify enforcement of C4's decision, or does C6 prevent disclosure or merely receive/forward it?"
+          "question": "Does the documented C6 enforcement role make C4's permit/deny decision govern access, including no health-record disclosure after denial, with C15 contributing authorized retrieval?"
         },
         {
           "id": "R7-DECISION-2",
-          "question": "Do the policy decision and authorization scope have compatible semantics across C4, C6 and C15?"
+          "question": "Does the conceptual decision and scope information support cooperation across C4, C6 and C15? Assess intended meaning separately from exact API schemas and runtime interoperability."
         }
       ]
     },
@@ -48,8 +57,9 @@
           "behaviour_id": "enforce_disclosure_obligations",
           "role": "primary",
           "source_refs": [
-            "RequirementsAppendixB-refined(1).docx, Section A R7",
-            "RequirementsAppendixB-refined(1).docx, Table C R7"
+            "RequirementsAppendixB-refined(2).docx, Section A R7",
+            "RequirementsAppendixB-refined(2).docx, Table A R7",
+            "RequirementsAppendixB-refined(2).docx, Table C R7"
           ]
         },
         {
@@ -57,19 +67,21 @@
           "behaviour_id": "filter_by_authorization",
           "role": "supporting",
           "source_refs": [
-            "Table A-0, C15.4 Authorization Filter"
+            "Appendix_A_corrected(1).docx, Table A-0 C15.4 Authorization Filter",
+            "RequirementsAppendixB-refined(2).docx, Table C R7"
           ],
-          "candidate_action": "filter_response"
+          "candidate_action": "filter_response",
+          "candidate_action_status": "Logical modeling label; not a source-verified production API operation or proof of execution."
         }
       ],
       "confirmation_questions": [
         {
           "id": "R7-OBLIGATION-1",
-          "question": "Are the masking and filtering requirements clear enough for C6 and C15 to understand?"
+          "question": "Does C4 have a documented preparation/return role for applicable restrictions, with their masking/date meaning sufficiently described for the enforcement roles? Distinguish preparation responsibility from response meaning."
         },
         {
           "id": "R7-OBLIGATION-2",
-          "question": "Does the architecture ensure that all required masking and filtering are applied before data is released?"
+          "question": "Are the selected restrictions allocated to responsible roles and preserved through final disclosure? Assess allocation separately from the included I4 outcome when a mandatory restriction cannot complete."
         }
       ]
     }

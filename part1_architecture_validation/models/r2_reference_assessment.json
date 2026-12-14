@@ -1,0 +1,1820 @@
+{
+  "schema_version": "1.1",
+  "requirement_id": "R2",
+  "assessment_target": "conceptual_reference_architecture",
+  "assessment_status": "draft_documentary_judgments_independent_review_pending",
+  "purpose": "Assess documentary support for the three R2 capabilities in the selected consent/access flow, including S12 active-access revocation, and compare the baseline with the C27 coordination addition.",
+  "variations_file": "r2_refined_variations.json",
+  "flow_id": "FLOW-R2",
+  "assessment_scope": {
+    "unit": "A consent-credential-based specialist access episode, followed by patient revocation while access is active.",
+    "scenario": "S12",
+    "requirement_capabilities_source": "requirements.json, R2: capture_consent_constraints; capture_purpose_constraints; enforce_consent_and_purpose_constraints",
+    "state": "C4.2 current consent, C14 consent credentials/revocation status, and the information needed to affect active access and controlled caches.",
+    "preconditions": [
+      "Authentication and patient binding are established before the selected decision.",
+      "Initial access has an applicable consent grant and allowed purpose.",
+      "C14 is included in this selected credential realization; it is not made mandatory for every R2 realization."
+    ],
+    "included": [
+      "Consent/purpose capture and ordinary access responsibilities",
+      "Patient revocation and changed consent state",
+      "Active-access coordination and release behavior",
+      "Controlled client cache clearing required by S12"
+    ],
+    "excluded": [
+      "Credential-verification correctness and identity matching",
+      "S9 cross-device synchronization",
+      "Other ATAM refinements beyond the C27 coordination addition",
+      "Erasure of knowledge or uncontrolled copies of already disclosed information",
+      "Measured latency, throughput, queueing, capacity or reliability"
+    ],
+    "coverage_label": "Documentary functional support for R2 within the selected FLOW-R2/S12 scope; not complete coverage of all R2 situations or full operational S12 conformance.",
+    "included_derived_condition": "R2-I6-CONTRACT includes preventing disclosure outside authorized scope when mandatory scope enforcement cannot complete. This is an analyst-derived acceptance condition requiring review, not an explicit source-described failure mechanism. It clarifies the existing I6 failure expectation."
+  },
+  "rules": {
+    "supported": "The reviewed sources establish the stated architectural role or interaction at the declared threshold, including an explicitly identified documentary inference where appropriate. This does not mean implementation correctness.",
+    "unsupported": "Evidence establishes that the stated criterion is not satisfied in the selected configuration. Missing evidence or a missing named component alone is insufficient for a solution-neutral capability failure.",
+    "undetermined": "The reviewed evidence does not establish whether the criterion is satisfied.",
+    "not_applicable": "A justified scope or configuration condition makes the criterion inapplicable. Changing consent and active-access state are applicable in S12.",
+    "coverage": "Aggregate the unique applicable mandatory checks from the capability definitions. All supported means full documentary functional support only within this selected scope; unresolved checks prevent that conclusion. Audit, diagnostics and timing targets remain separate dimensions. Structural connection checks are reported separately and excluded from direct/supplementary functional counts. Full functional coverage must not be presented as complete architectural validation if required connection judgments remain unresolved.",
+    "architectural_depth": "Ask for sufficient responsibilities, information dependencies, relevant state and release/failure rules. Do not require an exact production API, particular database, polling protocol or persistent session store without a separate justification.",
+    "variations": "Use the same criteria and thresholds for baseline and C27_added. Apply the complete configuration override when present; otherwise retain the shared assessment.",
+    "component_contributions": "Use configuration_component_overrides when present so C27 is associated only with the configuration that adds it. Component contribution coverage is not whole-requirement satisfaction.",
+    "collective_allocation": "Equivalent existing baseline arrangements may satisfy the behavior. A named allocation is assessed separately from interaction adequacy, state consistency, timing and actual enforcement.",
+    "s12_completion": "A claim of complete S12 conformance additionally requires its audit conditions and measured termination target. Functional documentary coverage alone cannot establish that claim."
+  },
+  "checks": [
+    {
+      "id": "R2-CONSENT-CAPTURE",
+      "kind": "behaviour",
+      "components": [
+        "C1",
+        "C14"
+      ],
+      "criterion": "Does the documented architecture allocate capture and recording of the consent constraints used for access?",
+      "minimum_architectural_evidence": "A consent capture role and a path to a recorded grant are identified; an exact UI or credential payload is not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The R2 table describes the patient setting consent through the UI and C14 issuing the Consent VC. The selected flow therefore has a documented capture/recording role. This does not verify a running capture interface.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S1",
+        "R2-S2"
+      ],
+      "flow_interaction_ids": [
+        "R2-I1"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow"
+    },
+    {
+      "id": "R2-PURPOSE-CAPTURE",
+      "kind": "behaviour",
+      "components": [
+        "C1",
+        "C14",
+        "C4"
+      ],
+      "criterion": "Does the documented consent path represent the allowed purpose constraints associated with the consent grant?",
+      "minimum_architectural_evidence": "The recorded grant is purpose-bound and those allowed purposes are available to evaluation. Merely receiving a requester's claimed purpose would be insufficient.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+      ],
+      "open_questions": [
+        "Reviewer: is the documented purpose-bound grant sufficient evidence of collective purpose capture at this reference-architecture level?"
+      ],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 describes a consent grant for a specific subject, resource type and purpose. Table A links consent setting and credential recording to C4 evaluation. Taken together, these support the collective conceptual role of recording purpose-bound consent. This is a documentary inference, not proof of a particular capture form, purpose vocabulary or implementation.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+        ],
+        "open_questions": [
+          "Reviewer: is the documented purpose-bound grant sufficient evidence of collective purpose capture at this reference-architecture level?"
+        ],
+        "interpretation_type": "documentary_inference_for_conceptual_role"
+      },
+      "flow_step_ids": [
+        "R2-S1",
+        "R2-S2",
+        "R2-S3"
+      ],
+      "flow_interaction_ids": [
+        "R2-I1",
+        "R2-I2"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow"
+    },
+    {
+      "id": "R2-STATE-CURRENT-CONSENT",
+      "kind": "state",
+      "components": [
+        "C4",
+        "C14"
+      ],
+      "criterion": "Are the responsibilities for current consent and consent credential/revocation status identified for the selected path?",
+      "minimum_architectural_evidence": "Current-consent ownership and credential/status ownership are distinguishable. Their synchronization is a separate check.",
+      "evidence_refs": [
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The A.0 clarification assigns current consent to C4.2 and consent credentials plus revocation status to C14. These are distinct documented state responsibilities; consistency during changes is not established by this verdict.",
+        "supporting_evidence_refs": [
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S2",
+        "R2-S3",
+        "R2-S9",
+        "R2-S10"
+      ],
+      "flow_interaction_ids": [
+        "R2-I2"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow"
+    },
+    {
+      "id": "R2-CONSENT-PURPOSE-DECISION",
+      "kind": "behaviour",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Does the architecture evaluate the requested resource and purpose against applicable current consent and return an access decision?",
+      "minimum_architectural_evidence": "The request-to-decision interaction identifies the consent/purpose comparison and resulting permit/deny or authorized scope; no exact API schema is required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The R2 flow queries valid consent for the subject, resource type and purpose, combines it with verified claims, and makes the final policy decision. Table A assigns C4 the consent/purpose evaluation role with C6 requesting and enforcing its decision.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S4",
+        "R2-S5"
+      ],
+      "flow_interaction_ids": [
+        "R2-I3",
+        "R2-I4"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow"
+    },
+    {
+      "id": "R2-SCOPED-ACCESS-ENFORCEMENT",
+      "kind": "behaviour",
+      "components": [
+        "C6",
+        "C15"
+      ],
+      "criterion": "Does the documented ordinary access path deny invalid consent and deliver only the authorized scope after permission?",
+      "minimum_architectural_evidence": "The permitted and denied paths are specified at responsibility/interaction level. Concurrent consent changes are assessed separately.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 describes a scoped request to the FHIR server and return through the gateway after permission, with missing or invalid consent denied and logged. This supports the ordinary access enforcement allocation, not protection against every revocation race or implementation bypass.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S6",
+        "R2-S7"
+      ],
+      "flow_interaction_ids": [
+        "R2-I4",
+        "R2-I5",
+        "R2-I6"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow"
+    },
+    {
+      "id": "R2-I1-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C1",
+        "C14"
+      ],
+      "criterion": "C1 sends the consent and purpose constraints to be recorded.",
+      "minimum_architectural_evidence": "The information recorded for the grant is identified; an exact payload format is not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 identifies a grant bound to subject, resource type and purpose; Table A links patient consent setting to consent-credential issuance. Together these support the conceptual information meaning for recording consent. This is a documentary inference about the selected capture path, not a verified capture protocol or the downstream synchronization of that grant.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S1",
+        "R2-S2"
+      ],
+      "flow_interaction_ids": [
+        "R2-I1"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow",
+      "interface_dimension": "contract",
+      "review_status": "draft_pending_source_threshold_review",
+      "previous_check_ids": [
+        "R2-I1-CONSENT-RECORD"
+      ]
+    },
+    {
+      "id": "R2-I2-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C14",
+        "C4"
+      ],
+      "criterion": "Does the architecture specify how the recorded consent and its status reach the current-consent state used by C4?",
+      "minimum_architectural_evidence": "A conceptual information path explains how the selected recorded consent and relevant status become available to C4 for evaluation. Direct credential evaluation, lookup or an equivalent arrangement may suffice; a direct C14-to-C4 API or database replication protocol is not required. Freshness, conflicting state and update-failure rules are assessed under R2-STATE-CONSENT-COORDINATION.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [
+        "How do the recorded consent and relevant status become available to C4 in the selected credential realization?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary clarification; independent review pending",
+        "rationale": "The sources establish C14 credential/status ownership and C4.2 current-consent ownership. S12 describes updates to both and later evaluation of updated consent. These support the participating roles and intended sequence, but do not clearly establish the information path connecting the selected recorded grant/status to C4's decision state. The contract remains undetermined without requiring a particular API or synchronization implementation. Disagreement and freshness are assessed separately; missing detail is not proof that no equivalent baseline mechanism exists.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": [
+          "How do the recorded consent and relevant status become available to C4 in the selected credential realization?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S2",
+        "R2-S3"
+      ],
+      "flow_interaction_ids": [
+        "R2-I2"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow",
+      "interface_dimension": "contract",
+      "review_status": "assistant_clarification_independent_review_pending",
+      "previous_check_ids": [
+        "R2-I2-CONSENT-TO-POLICY"
+      ],
+      "threshold_revision_note": "Clarifies the information-path question separately from state consistency. The existing undetermined verdict is retained."
+    },
+    {
+      "id": "R2-I3-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C6",
+        "C4"
+      ],
+      "criterion": "C6 sends the request details, including purpose, to C4.",
+      "minimum_architectural_evidence": "The request information used for the consent/purpose decision is identified; no exact schema is required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 identifies the subject, resource type and purpose used in the consent decision; Table C assigns the purpose decision request to C6->C4. This supports the conceptual request information needed by C4. It does not establish the adequacy of the response, revocation propagation, or implementation correctness.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S4",
+        "R2-S5"
+      ],
+      "flow_interaction_ids": [
+        "R2-I3"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow",
+      "interface_dimension": "contract",
+      "review_status": "draft_pending_source_threshold_review",
+      "previous_check_ids": [
+        "R2-I3-REQUEST"
+      ]
+    },
+    {
+      "id": "R2-I4-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Does the architecture sufficiently specify the decision and authorized-scope information exchanged between C4 and C6?",
+      "minimum_architectural_evidence": "The documented C4/C6 cooperation explains permit/deny and the authorized scope sufficiently for conceptual gateway enforcement. Exact API fields are not required. Scope-enforcement failure is assessed under R2-I6-CONTRACT; concurrent revocation is assessed separately.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "Section A R2 describes consent constraints by subject, resource type and purpose, and gateway application of FHIR scope. Tables A/C assign policy decisions to C4 and enforcement to C6/C15. Together these support conceptual decision/scope cooperation as a documentary inference. The narrative describes the gateway combining claims and consent status; it does not explicitly establish a complete scope payload returned by C4. Production interoperability, enforcement failure and concurrent-revocation correctness are not established.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S5",
+        "R2-S7"
+      ],
+      "flow_interaction_ids": [
+        "R2-I4"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow",
+      "interface_dimension": "contract",
+      "review_status": "assistant_reassessment_independent_review_pending",
+      "previous_check_ids": [
+        "R2-I4-RESPONSE"
+      ],
+      "threshold_revision_note": "Retrospective threshold clarification aligned with the R7 conceptual response assessment. Failure handling remains assessed separately."
+    },
+    {
+      "id": "R2-I5-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C6",
+        "C15"
+      ],
+      "criterion": "Does the architecture specify how the authorized record scope is communicated and preserved between C6 and C15?",
+      "minimum_architectural_evidence": "The documented cooperation explains how C6 sends an authorized scoped request to C15 and obtains the corresponding scoped result. Conceptual responsibility allocation can suffice without exact API fields or a complete partition of individual filters. Final release, failed enforcement and concurrent consent changes are assessed separately.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "Section A R2 describes the gateway forwarding a scoped FHIR request and returning the resulting resource bundle. Tables A/C allocate enforcement to C6/C15. Together these support authorized-scope cooperation during ordinary retrieval as a documentary inference. Exact filter partitioning, production interoperability, consent freshness during revocation and enforcement-failure behavior are not established by this judgment.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S6",
+        "R2-S7"
+      ],
+      "flow_interaction_ids": [
+        "R2-I5"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow",
+      "interface_dimension": "contract",
+      "review_status": "assistant_reassessment_independent_review_pending",
+      "previous_check_ids": [
+        "R2-I5-SCOPE"
+      ],
+      "threshold_revision_note": "Retrospective clarification aligned with the R7 conceptual scoped-query threshold. Final release remains under R2-I6-CONTRACT; consent-change consistency and revocation/release ordering remain separate."
+    },
+    {
+      "id": "R2-I6-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C15",
+        "C6"
+      ],
+      "criterion": "Does the architecture specify how the authorized scope is preserved through retrieval and final release?",
+      "minimum_architectural_evidence": "The architecture establishes restricted final disclosure. This includes what prevents disclosure outside the authorized scope if retrieved data exceeds that scope or a mandatory restriction cannot be enforced. The failure condition is analyst-derived from mandatory scope enforcement. Exact error codes, algorithms or production APIs are not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [
+        "What prevents disclosure outside the authorized scope when a mandatory restriction cannot be enforced?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary clarification; independent review pending",
+        "rationale": "Section A R2 supports ordinary scoped retrieval and return through the gateway. The reviewed description does not establish the release condition when retrieved data exceeds the allowed scope or a mandatory restriction cannot be enforced. Under the declared failure-inclusive threshold, this remains undetermined. This is not evidence that the baseline actually discloses unauthorized data. Concurrent revocation and release ordering remain assessed separately.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": [
+          "What prevents disclosure outside the authorized scope when a mandatory restriction cannot be enforced?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S6",
+        "R2-S7"
+      ],
+      "flow_interaction_ids": [
+        "R2-I6"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "R2_selected_flow",
+      "interface_dimension": "contract",
+      "review_status": "assistant_clarification_independent_review_pending",
+      "previous_check_ids": [
+        "R2-I6-DATA"
+      ]
+    },
+    {
+      "id": "R2-REVOCATION-UPDATE",
+      "kind": "behaviour",
+      "components": [
+        "C1",
+        "C14",
+        "C4"
+      ],
+      "criterion": "Are patient-initiated revocation and the resulting consent/status update responsibilities documented?",
+      "minimum_architectural_evidence": "The patient can revoke and the relevant credential/current-consent roles are updated. This role allocation does not by itself establish atomic or timely propagation.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 allows consent grant/revocation at any time. S12 steps 14-16 describe patient revocation, a C14 revocation-registry update and a C4.2 policy-state update. This supports the update responsibilities in the selected trace, not a verified synchronization mechanism.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S8",
+        "R2-S9",
+        "R2-S10"
+      ],
+      "flow_interaction_ids": [
+        "R2-I7",
+        "R2-I2"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12"
+    },
+    {
+      "id": "R2-COLLECTIVE-ACTIVE-CHANGE-ALLOCATION",
+      "kind": "behaviour",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Is responsibility allocated for correlating changed consent with affected active access and signaling the change to enforcement?",
+      "minimum_architectural_evidence": "An architectural participant or equivalent collective arrangement is responsible for active-change coordination. Message delivery, state consistency and termination timing are separate checks.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-3 G10 and Table A-9 RK10",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "Do existing C4/C6 roles or another documented arrangement already correlate affected active authorizations and communicate consent changes?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The baseline documents consent updates and next-request evaluation/enforcement. S12 identifies active-session notification as an unresolved step. The supplied evidence does not establish whether an existing collective baseline arrangement supplies equivalent active-change coordination; absence of named C27 alone does not settle that question.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-3 G10 and Table A-9 RK10"
+        ],
+        "open_questions": [
+          "Do existing C4/C6 roles or another documented arrangement already correlate affected active authorizations and communicate consent changes?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S10",
+        "R2-S11",
+        "R2-S12"
+      ],
+      "flow_interaction_ids": [
+        "R2-I8"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "configuration_overrides": {
+        "C27_added": {
+          "verdict": "supported",
+          "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+          "rationale": "The refinement explicitly adds C27 for request correlation and active change signaling. This supports the named allocation of coordination responsibility. It does not establish reliable delivery to every enforcement path, race handling, client cache clearing or one-second termination.",
+          "supporting_evidence_refs": [
+            "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+          ],
+          "open_questions": []
+        }
+      },
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C4",
+          "C6",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-STATE-CONSENT-COORDINATION",
+      "kind": "state",
+      "components": [
+        "C14",
+        "C4",
+        "C6"
+      ],
+      "criterion": "Does the architecture establish how credential/status changes, current consent and any cached authorization remain sufficiently consistent for the selected revocation response?",
+      "minimum_architectural_evidence": "An architectural consistency/freshness rule connects the relevant state owners, including change ordering and failure handling where needed; a particular database protocol is not required.",
+      "evidence_refs": [
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "When may an old grant still be used during an update?",
+        "What happens if C14 status and C4.2 current consent disagree or an update fails?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "A.0 identifies distinct state roles and S12 lists their updates, but the reviewed sources do not establish a sufficient freshness/ordering rule across them and affected authorization caches. Adding a generic change-signaling role does not automatically establish that rule.",
+        "supporting_evidence_refs": [
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "When may an old grant still be used during an update?",
+          "What happens if C14 status and C4.2 current consent disagree or an update fails?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S3",
+        "R2-S9",
+        "R2-S10",
+        "R2-S11"
+      ],
+      "flow_interaction_ids": [
+        "R2-I2",
+        "R2-I8"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C14",
+          "C4",
+          "C6",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-STATE-ACTIVE-ACCESS",
+      "kind": "state",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Is the information needed to associate a changed grant with affected active access given adequate architectural ownership and lifecycle rules?",
+      "minimum_architectural_evidence": "The model identifies how affected active access is recognized and invalidated. Persistent per-request server-side state is not inherently required.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "Where is the grant-to-active-access association represented?",
+        "How are expiry, termination and stale correlations handled without assuming an unspecified session store?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The baseline active-access correlation mechanism is unclear. C27 makes correlation an explicit role and the source says it avoids per-request server-side state, but that statement does not explain where the required association is represented or how its validity and lifecycle are maintained. A name alone is insufficient for this state criterion.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "Where is the grant-to-active-access association represented?",
+          "How are expiry, termination and stale correlations handled without assuming an unspecified session store?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S11",
+        "R2-S12"
+      ],
+      "flow_interaction_ids": [
+        "R2-I8"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C4",
+          "C6",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-I8-CONTRACT",
+      "kind": "interface",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Does active-change coordination convey the affected authorization context with sufficient delivery/revalidation and failure rules for the enforcement endpoint?",
+      "minimum_architectural_evidence": "The relevant participants, affected authorization context and architectural delivery/failure behavior are established; exact event field names or a mandatory push API are not required.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "How does each affected gateway or release path learn of the change?",
+        "What happens when the update or notification cannot be obtained?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The baseline trace does not establish active notification. The C27 description allocates active change signaling, but the reviewed material does not sufficiently establish its end-to-end connection to affected enforcement paths and behavior if delivery or revalidation fails. This is distinct from the allocation-only check.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "How does each affected gateway or release path learn of the change?",
+          "What happens when the update or notification cannot be obtained?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S11",
+        "R2-S12"
+      ],
+      "flow_interaction_ids": [
+        "R2-I8"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C4",
+          "C6",
+          "C27"
+        ]
+      },
+      "interface_dimension": "contract",
+      "review_status": "draft_pending_source_threshold_review",
+      "previous_check_ids": [
+        "R2-I-ACTIVE-CHANGE-ENFORCEMENT"
+      ],
+      "supporting_flow_interaction_ids": [
+        "R2-I3",
+        "R2-I4"
+      ]
+    },
+    {
+      "id": "R2-I-REVOCATION-RELEASE-ORDERING",
+      "kind": "behaviour",
+      "components": [
+        "C4",
+        "C6",
+        "C15"
+      ],
+      "criterion": "Does the architecture define a sufficient release rule for access requests or retrieved results that overlap consent revocation?",
+      "minimum_architectural_evidence": "The authorization-change/release boundary is identified so in-flight work cannot silently continue under an invalid grant. A specific transaction or transport implementation is not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "Which authorization state governs a response already in progress?",
+        "At what architectural boundary is disclosure stopped when the grant changes?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The ordinary R2 flow provides scoped access and S12 re-evaluates updated consent on a later request. The reviewed sources do not establish what governs an in-flight response or already retrieved server result when consent changes. The C27 role description does not by itself resolve that ordering question.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "Which authorization state governs a response already in progress?",
+          "At what architectural boundary is disclosure stopped when the grant changes?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S6",
+        "R2-S7",
+        "R2-S10",
+        "R2-S11",
+        "R2-S12"
+      ],
+      "flow_interaction_ids": [
+        "R2-I4",
+        "R2-I5",
+        "R2-I6",
+        "R2-I8"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C4",
+          "C6",
+          "C15",
+          "C27"
+        ]
+      },
+      "assessment_dimension": "flow_invariant",
+      "classification_note": "This condition spans several interactions. It remains a flow-level criterion rather than being counted as another individual interface."
+    },
+    {
+      "id": "R2-CLIENT-TERMINATION-CACHE",
+      "kind": "behaviour",
+      "components": [
+        "C1",
+        "C6"
+      ],
+      "criterion": "Are the responsibilities and owners for affected client-access termination and controlled-cache clearing allocated for S12?",
+      "minimum_architectural_evidence": "The controlled client/cache scope and responsible enforcement roles are identified. Interaction meaning and completion/failure rules are reviewed separately in R2-I9-CONTRACT.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "Which controlled client or intermediate caches are included?",
+        "Who invalidates them and how is completion or failure known?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "S12 requires active access termination and clearing of cached data, but the recorded review does not establish the affected client/cache owners and their allocated clearing responsibilities. This allocation judgment remains unresolved; R2-I9-CONTRACT separately reviews signaling and completion meaning.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "Which controlled client or intermediate caches are included?",
+          "Who invalidates them and how is completion or failure known?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S12",
+        "R2-S13"
+      ],
+      "flow_interaction_ids": [
+        "R2-I9"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C1",
+          "C6",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-C5-AUDIT-ROLE",
+      "kind": "behaviour",
+      "components": [
+        "C5",
+        "C14",
+        "C6"
+      ],
+      "criterion": "Is responsibility allocated for recording consent changes and access/enforcement outcomes?",
+      "minimum_architectural_evidence": "A logging role and interactions are identified at architectural level. Event linkage and timing are assessed separately.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 records access/denial and consent changes. S12 requires revocation and enforcement logging and assigns the audit role to C5. This supports the logging responsibility, not a complete event schema or operational audit guarantee.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S7",
+        "R2-S9",
+        "R2-S14"
+      ],
+      "flow_interaction_ids": [
+        "R2-I10",
+        "R2-I11"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "supplementary",
+      "applicability": "selected_S12"
+    },
+    {
+      "id": "R2-I-AUDIT-LINKAGE",
+      "kind": "behaviour",
+      "components": [
+        "C5",
+        "C14",
+        "C6"
+      ],
+      "criterion": "Can the revocation event and its enforcement outcome be associated with the affected grant and access episode?",
+      "minimum_architectural_evidence": "The architecture establishes sufficient event association to tell what was revoked and what enforcement occurred. Exact production field names are not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [
+        "How can a reviewer connect the consent change to the affected access and its enforcement result?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Revocation/enforcement logging is required, but the reviewed material does not sufficiently establish the association between the consent change and the affected enforcement outcome. Structured tagging in a different refinement must not be assumed present in this C27-only comparison.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": [
+          "How can a reviewer connect the consent change to the affected access and its enforcement result?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S9",
+        "R2-S12",
+        "R2-S14"
+      ],
+      "flow_interaction_ids": [
+        "R2-I10",
+        "R2-I11"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "supplementary",
+      "applicability": "selected_S12",
+      "assessment_dimension": "flow_invariant",
+      "classification_note": "This condition spans several interactions. It remains a flow-level criterion rather than being counted as another individual interface."
+    },
+    {
+      "id": "R2-DIAG-C27-INVENTORY",
+      "kind": "behaviour",
+      "components": [
+        "C27"
+      ],
+      "criterion": "Does this configuration explicitly contain the named C27 Session Manager?",
+      "minimum_architectural_evidence": "This is an inventory question only; a negative answer does not establish that the required behavior lacks an equivalent provider.",
+      "evidence_refs": [
+        "Appendix_A_corrected(1).docx, Table A-3 G10 and Table A-9 RK10",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "unsupported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Appendix A lists C27 as absent in the baseline and introduces it as a new component for G10. This is a named-inventory finding from the ATAM documentation, not independent proof of missing end-to-end revocation behavior.",
+        "supporting_evidence_refs": [
+          "Appendix_A_corrected(1).docx, Table A-3 G10 and Table A-9 RK10",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [],
+      "flow_interaction_ids": [],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "diagnostic",
+      "applicability": "named_inventory_only",
+      "configuration_overrides": {
+        "C27_added": {
+          "verdict": "supported",
+          "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+          "rationale": "The selected refinement explicitly adds the named C27 Session Manager. This diagnostic does not determine R2 capability coverage.",
+          "supporting_evidence_refs": [
+            "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+          ],
+          "open_questions": []
+        }
+      }
+    },
+    {
+      "id": "R2-I7-CONTRACT",
+      "kind": "interface",
+      "interface_dimension": "contract",
+      "components": [
+        "C1",
+        "C14"
+      ],
+      "criterion": "Does the revocation request identify the applicable consent change so that the consent-status role can record revocation?",
+      "minimum_architectural_evidence": "The selected patient revocation and corresponding consent-status change are linked conceptually. An exact command payload is not required. Current-consent propagation, active-access termination and timing are assessed separately.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "S12 links patient revocation in C1 to updating the consent-revocation registry in C14. At the same conceptual information threshold used for consent recording, this supports the meaning of a revocation request in the selected episode. This documentary inference does not establish downstream state consistency, notification, cache clearing or measured completion.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": [],
+        "interpretation_type": "documentary_inference_for_conceptual_request_meaning"
+      },
+      "flow_step_ids": [
+        "R2-S8",
+        "R2-S9"
+      ],
+      "flow_interaction_ids": [
+        "R2-I7"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I9-CONTRACT",
+      "kind": "interface",
+      "interface_dimension": "contract",
+      "components": [
+        "C6",
+        "C1"
+      ],
+      "criterion": "Does the termination interaction identify affected client access and controlled cached data, with sufficient completion and failure rules?",
+      "minimum_architectural_evidence": "The client can associate the change with affected access/cache content and the architecture establishes what termination or inability to complete it means. An exact event schema or mandatory acknowledgment protocol is not required.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "What controlled client data is affected, and what establishes termination/clearing or failure?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "S12 requires active access to stop and cached data to be cleared. The reviewed trace does not establish the meaning and completion/failure rules of a gateway-to-client invalidation interaction. This remains unresolved in both configurations; adding C27 alone does not establish those rules.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "What controlled client data is affected, and what establishes termination/clearing or failure?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S12",
+        "R2-S13"
+      ],
+      "flow_interaction_ids": [
+        "R2-I9"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "direct",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C6",
+          "C1",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-I10-CONTRACT",
+      "kind": "interface",
+      "interface_dimension": "contract",
+      "components": [
+        "C14",
+        "C5"
+      ],
+      "criterion": "Does the consent-change audit interaction communicate enough information to identify the change and its recording outcome?",
+      "minimum_architectural_evidence": "The event identifies the affected consent and change sufficiently for audit, and required recording/failure behavior is established at architecture level. Exact event field names are not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [
+        "Which role emits the consent-change event and what identifies its affected grant and recording outcome?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Consent-change logging is documented, but C14 as the direct audit producer is a candidate allocation and the recorded review has not established sufficient event association and recording/failure meaning. This does not imply that the baseline never logs revocation.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": [
+          "Which role emits the consent-change event and what identifies its affected grant and recording outcome?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S9",
+        "R2-S14"
+      ],
+      "flow_interaction_ids": [
+        "R2-I10"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "supplementary",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I11-CONTRACT",
+      "kind": "interface",
+      "interface_dimension": "contract",
+      "components": [
+        "C6",
+        "C5"
+      ],
+      "criterion": "Does the gateway audit interaction identify the access/enforcement result and affected authorization sufficiently for audit?",
+      "minimum_architectural_evidence": "The outcome can be interpreted and associated with the affected access/consent, with applicable recording/failure behavior stated at architecture level. An exact production schema is not required.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [
+        "How does the event identify the affected access and whether termination actually completed?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The R2/S12 sources allocate gateway enforcement and audit logging, but the recorded review does not establish sufficient event meaning and access/consent association. The C27-only configuration does not include the separate structured-audit refinement.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": [
+          "How does the event identify the affected access and whether termination actually completed?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S7",
+        "R2-S12",
+        "R2-S14"
+      ],
+      "flow_interaction_ids": [
+        "R2-I11"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "supplementary",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I1-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C1",
+        "C14"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C1 to C14 for consent_management in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The R2 consent-setting and issuance path connects the patient UI role C1 to C14 at logical role level. This does not verify a transport or prove consent synchronization.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S1",
+        "R2-S2"
+      ],
+      "flow_interaction_ids": [
+        "R2-I1"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "R2_selected_flow",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I2-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C14",
+        "C4"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C14 to C4 for current_consent_coordination in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+      ],
+      "open_questions": [
+        "What documented route connects recorded or changed consent with the current-consent decision role?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Current consent and credential/status roles are identified, but the proposed C14-to-C4 coordination route remains a derived dependency. Listing both roles does not establish how the grant or status reaches C4.2.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+        ],
+        "open_questions": [
+          "What documented route connects recorded or changed consent with the current-consent decision role?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S2",
+        "R2-S3",
+        "R2-S9",
+        "R2-S10"
+      ],
+      "flow_interaction_ids": [
+        "R2-I2"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "R2_selected_flow",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I3-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C6",
+        "C4"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C6 to C4 for policy_decision_api in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Table C R2 explicitly assigns the purpose decision request to C6->C4. This supports a logical policy-request connection, not every gateway deployment instance.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S4",
+        "R2-S5",
+        "R2-S11"
+      ],
+      "flow_interaction_ids": [
+        "R2-I3"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "R2_selected_flow",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I4-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C4 to C6 for policy_decision_api in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 returns the policy decision and scope for gateway enforcement. Together with the C4 decision role this supports the logical C4-to-C6 response path, independently of contract adequacy.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S4",
+        "R2-S5",
+        "R2-S7",
+        "R2-S11"
+      ],
+      "flow_interaction_ids": [
+        "R2-I4"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "R2_selected_flow",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I5-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C6",
+        "C15"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C6 to C15 for fhir_rest_api in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 describes a scoped gateway request to the FHIR server; Table C associates C6/C15 with enforcement. This supports the selected logical retrieval request path.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S6",
+        "R2-S7"
+      ],
+      "flow_interaction_ids": [
+        "R2-I5"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "R2_selected_flow",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I6-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C15",
+        "C6"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C15 to C6 for fhir_rest_api in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "Section A R2 describes FHIR data returned through the gateway. This supports the logical response path; safe final release is a separate condition.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S6",
+        "R2-S7"
+      ],
+      "flow_interaction_ids": [
+        "R2-I6"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "R2_selected_flow",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I7-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C1",
+        "C14"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C1 to C14 for consent_management in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "S12 traces patient revocation in C1 followed by the C14 registry update. This is a documentary inference of the logical request-to-status-update path, not proof of a direct network endpoint.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S8",
+        "R2-S9"
+      ],
+      "flow_interaction_ids": [
+        "R2-I7"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I8-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C4",
+        "C6"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C4 to C6 for active_access_consent_coordination in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "What documented route reaches each affected active-access enforcement endpoint, including any intermediary?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The reviewed baseline trace leaves active notification unresolved. C27 allocates active change signaling, but the available description does not establish its complete connection to every affected enforcement path. The same connection question remains open in the C27-only configuration.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "What documented route reaches each affected active-access enforcement endpoint, including any intermediary?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S11",
+        "R2-S12"
+      ],
+      "flow_interaction_ids": [
+        "R2-I8"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C4",
+          "C6",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-I9-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C6",
+        "C1"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C6 to C1 for active_access_termination in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ],
+      "open_questions": [
+        "What documented route reaches the specialist client and controlled cache owner?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "S12 requires client termination/cache clearing, but the proposed C6-to-C1 route remains a candidate. The required outcome alone does not establish this connection or exclude an equivalent client-control arrangement.",
+        "supporting_evidence_refs": [
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22",
+          "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+        ],
+        "open_questions": [
+          "What documented route reaches the specialist client and controlled cache owner?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S12",
+        "R2-S13"
+      ],
+      "flow_interaction_ids": [
+        "R2-I9"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review",
+      "configuration_component_overrides": {
+        "C27_added": [
+          "C6",
+          "C1",
+          "C27"
+        ]
+      }
+    },
+    {
+      "id": "R2-I10-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C14",
+        "C5"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C14 to C5 for audit_event_logging_service in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [
+        "Which documented producer/path sends the consent-change event to C5?"
+      ],
+      "assessment": {
+        "verdict": "undetermined",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The sources require revocation logging but do not establish C14 as the direct producer on this particular audit path. An equivalent producer or intermediary remains possible.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": [
+          "Which documented producer/path sends the consent-change event to C5?"
+        ]
+      },
+      "flow_step_ids": [
+        "R2-S9",
+        "R2-S14"
+      ],
+      "flow_interaction_ids": [
+        "R2-I10"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review"
+    },
+    {
+      "id": "R2-I11-CONNECTION",
+      "kind": "interface",
+      "interface_dimension": "connection",
+      "components": [
+        "C6",
+        "C5"
+      ],
+      "criterion": "Does the documented architecture establish the logical information path from C6 to C5 for audit_event_logging_service in this selected flow, directly or through an identified equivalent arrangement?",
+      "minimum_architectural_evidence": "Communicating roles, direction and an information path are established by source evidence or an explicit documentary inference. This does not require an exact endpoint, direct network hop, protocol, or deployment-instance proof. A candidate arrow in flows.json alone is not evidence.",
+      "evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "AppendixB .docx, S12 component trace, steps 14-22"
+      ],
+      "open_questions": [],
+      "assessment": {
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary review; independent reviewer not yet assigned",
+        "rationale": "The R2 flow and S12 trace connect enforcement with C5 audit logging. This supports a logical gateway-to-audit path, not the completeness of its event contents or reliable delivery.",
+        "supporting_evidence_refs": [
+          "RequirementsAppendixB-refined(2).docx, Section A R2",
+          "RequirementsAppendixB-refined(2).docx, Table A R2 and Table C R2",
+          "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+          "AppendixB .docx, S12 component trace, steps 14-22"
+        ],
+        "open_questions": []
+      },
+      "flow_step_ids": [
+        "R2-S7",
+        "R2-S12",
+        "R2-S14"
+      ],
+      "flow_interaction_ids": [
+        "R2-I11"
+      ],
+      "traceability_basis": "FLOW-R2",
+      "assessment_scope": "structural",
+      "applicability": "selected_S12",
+      "review_status": "draft_pending_source_threshold_review"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "capture_consent_constraints",
+      "mandatory_checks": [
+        "R2-CONSENT-CAPTURE",
+        "R2-STATE-CURRENT-CONSENT",
+        "R2-I1-CONTRACT",
+        "R2-I2-CONTRACT"
+      ]
+    },
+    {
+      "id": "capture_purpose_constraints",
+      "mandatory_checks": [
+        "R2-PURPOSE-CAPTURE",
+        "R2-STATE-CURRENT-CONSENT",
+        "R2-I1-CONTRACT",
+        "R2-I2-CONTRACT"
+      ]
+    },
+    {
+      "id": "enforce_consent_and_purpose_constraints",
+      "mandatory_checks": [
+        "R2-STATE-CURRENT-CONSENT",
+        "R2-CONSENT-PURPOSE-DECISION",
+        "R2-SCOPED-ACCESS-ENFORCEMENT",
+        "R2-I2-CONTRACT",
+        "R2-I3-CONTRACT",
+        "R2-I4-CONTRACT",
+        "R2-I5-CONTRACT",
+        "R2-I6-CONTRACT",
+        "R2-REVOCATION-UPDATE",
+        "R2-COLLECTIVE-ACTIVE-CHANGE-ALLOCATION",
+        "R2-STATE-CONSENT-COORDINATION",
+        "R2-STATE-ACTIVE-ACCESS",
+        "R2-I8-CONTRACT",
+        "R2-I-REVOCATION-RELEASE-ORDERING",
+        "R2-CLIENT-TERMINATION-CACHE",
+        "R2-I7-CONTRACT",
+        "R2-I9-CONTRACT"
+      ],
+      "scope_note": "Includes active-access and cache conditions for the selected S12 scenario. These additional conditions are not asserted to apply identically to every R2 scenario."
+    }
+  ],
+  "supporting_flow_checks": [],
+  "supplementary_flow_checks": [
+    "R2-C5-AUDIT-ROLE",
+    "R2-I-AUDIT-LINKAGE",
+    "R2-I10-CONTRACT",
+    "R2-I11-CONTRACT"
+  ],
+  "diagnostic_checks": [
+    "R2-DIAG-C27-INVENTORY"
+  ],
+  "scenario_performance_targets": [
+    {
+      "id": "R2-S12-TERMINATION-TIME",
+      "scenario": "S12",
+      "measure": "Time from consent revocation to termination of affected active access",
+      "maximum_seconds": 1.0,
+      "source_refs": [
+        "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure"
+      ],
+      "measurement_status": {
+        "baseline": "not_measured",
+        "C27_added": "not_measured"
+      },
+      "clock_definition": "Exact revocation start event and active-access completion boundary require agreement before measurement, including whether client termination/cache clearing form part of the timed boundary.",
+      "coverage_boundary": "Scenario-specific target, not a universal R2 threshold. It is not included in documentary functional check counts and is not assumed met in either configuration."
+    }
+  ],
+  "atam_comparison": [
+    {
+      "gap": "G10",
+      "original_claim": "Authorization changes are not immediately enforced on active sessions; add C27 Session Manager.",
+      "baseline_evidence": "The baseline documents consent/revocation roles and S12 next-request enforcement. Active-change allocation and equivalent existing mechanisms remain unresolved.",
+      "refinement_mechanism": "C27 explicitly allocates correlation and active change signaling.",
+      "interpretation": "The addition clarifies an architectural coordination allocation. The current evidence does not establish that C27 is uniquely necessary or that it fulfills the whole S12 response within one second.",
+      "assessment_scope": "documentary_interpretation_not_independent_gap_reproduction",
+      "source_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R2",
+        "AppendixB .docx, S12 component trace, steps 14-22",
+        "Appendix_A_corrected(1).docx, Table A-3 G10 and Table A-9 RK10",
+        "Appendix_A_corrected(1).docx, Table A-8 T6, Table A-11 G10, Table A-12 C27 and Table A-13 G10"
+      ]
+    }
+  ],
+  "review_priorities": [
+    "Review each CONNECTION and CONTRACT against source evidence independently; do not copy R7 verdicts to force agreement.",
+    "Review whether the recorded contract uncertainties require more detail than is appropriate for a conceptual reference architecture.",
+    "Review the documentary inferences used for consent capture, request meaning, revocation request and logical path judgments.",
+    "Supply the corrected S12 G2 trace and rationale before adding any obligation-specific R2 assessment.",
+    "Confirm whether the combined purpose-bound consent evidence supports the capture-purpose criterion at the agreed reference-architecture threshold.",
+    "Review whether an existing baseline arrangement already supplies adequate active-change coordination.",
+    "Separate C27 allocation evidence from evidence of end-to-end state and interface sufficiency.",
+    "Agree on the client/cache and timing boundaries needed for a complete S12 claim."
+  ],
+  "integration_notes": [
+    "The R2 assessor supplied with this revision reads the two R2 model files and reports structural connections separately. It does not change the R7 assessor or judgments.",
+    "Run import_r2_additions.py to validate and merge only the R2 flow/mappings into the current shared models; other requirement entries are preserved.",
+    "FLOW-R2 required behavior labels still require semantic alignment with actual component declarations. Structural consistency does not prove documentary truth."
+  ],
+  "boundaries": [
+    "These are transparent assistant documentary judgments awaiting independent review, not an independent experimental validation.",
+    "Open questions attached to supported conceptual roles identify their limits or reviewer decisions; they are not unreported runtime successes.",
+    "No proposed execution assumption changes a documentary undetermined verdict to supported.",
+    "S12 is one selected scenario and does not establish complete R2 coverage across all requirements contexts.",
+    "The source statement that C27 avoids per-request server-side state must not be interpreted as proof that no relevant state exists.",
+    "Audit is excluded from direct Table C capability counts but remains required for complete S12 validation.",
+    "No simulation results, performance advantage, deployment configuration or uniquely necessary refinement are claimed by these JSON files.",
+    "This revision separates interface dimensions and expands selected interaction coverage. Changed criterion counts are a method change, not evidence of architectural improvement.",
+    "Preserved contract verdicts remain draft recorded judgments. New source-independent inferences are explicitly labeled; no independent reviewer or runtime validation is claimed.",
+    "The corrected S12 G2 source material has not been reviewed. The comparison still isolates C27/G10."
+  ],
+  "interface_threshold": {
+    "rule_id": "ARCH-INTERFACE-REVIEW-1",
+    "connection": "Source evidence establishes the logical communicating roles and information path, including an explicitly identified documentary inference. A modeled candidate arrow alone is insufficient.",
+    "contract": "Source evidence establishes sufficient information meaning, authorization scope and applicable processing/failure rules for this interaction in the selected scenario. Exact production payloads, protocols or databases are not automatically required.",
+    "judgment_rule": "Supported requires evidence at the stated threshold; undetermined means insufficient evidence; unsupported requires evidence of a shortfall. Connection and contract may have different verdicts. Sharing a threshold across R2/R7 does not require matching verdicts.",
+    "counting": "Each of the eleven selected interactions has one CONNECTION and one CONTRACT check. Only the contract check enters its assigned direct or supplementary functional scope. Connection checks have their own structural scope. Cross-interaction release ordering and audit linkage remain flow-level behavior checks.",
+    "reference_architecture_depth": "Do not demand production schema detail or treat absence of such detail as an architectural gap. Judge the information and rules that matter to the selected behavior.",
+    "r7_status": "R7 models and judgments are not changed by this package. This R2 separation supplies a reusable method, not completed cross-requirement comparability.",
+    "source_status": "The newly corrected S12 G2 trace/rationale has not been supplied for review. No new obligation semantics or G2 judgment are inferred from that correction."
+  },
+  "structural_connection_checks": [
+    "R2-I1-CONNECTION",
+    "R2-I2-CONNECTION",
+    "R2-I3-CONNECTION",
+    "R2-I4-CONNECTION",
+    "R2-I5-CONNECTION",
+    "R2-I6-CONNECTION",
+    "R2-I7-CONNECTION",
+    "R2-I8-CONNECTION",
+    "R2-I9-CONNECTION",
+    "R2-I10-CONNECTION",
+    "R2-I11-CONNECTION"
+  ],
+  "interface_reviews": [
+    {
+      "interaction_id": "R2-I1",
+      "connection_check_id": "R2-I1-CONNECTION",
+      "contract_check_id": "R2-I1-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I2",
+      "connection_check_id": "R2-I2-CONNECTION",
+      "contract_check_id": "R2-I2-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I3",
+      "connection_check_id": "R2-I3-CONNECTION",
+      "contract_check_id": "R2-I3-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I4",
+      "connection_check_id": "R2-I4-CONNECTION",
+      "contract_check_id": "R2-I4-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I5",
+      "connection_check_id": "R2-I5-CONNECTION",
+      "contract_check_id": "R2-I5-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I6",
+      "connection_check_id": "R2-I6-CONNECTION",
+      "contract_check_id": "R2-I6-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I7",
+      "connection_check_id": "R2-I7-CONNECTION",
+      "contract_check_id": "R2-I7-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I8",
+      "connection_check_id": "R2-I8-CONNECTION",
+      "contract_check_id": "R2-I8-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I9",
+      "connection_check_id": "R2-I9-CONNECTION",
+      "contract_check_id": "R2-I9-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I10",
+      "connection_check_id": "R2-I10-CONNECTION",
+      "contract_check_id": "R2-I10-CONTRACT"
+    },
+    {
+      "interaction_id": "R2-I11",
+      "connection_check_id": "R2-I11-CONNECTION",
+      "contract_check_id": "R2-I11-CONTRACT"
+    }
+  ],
+  "model_revision": "r2-interface-dimensions-1"
+}

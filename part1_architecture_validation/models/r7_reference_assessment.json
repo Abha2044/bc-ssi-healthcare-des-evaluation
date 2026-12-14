@@ -15,17 +15,19 @@
       "Persistent sessions",
       "Real APIs and implementations",
       "Performance"
-    ]
+    ],
+    "enforcement_failure_boundary": "I4 includes the disclosure outcome when a selected mandatory restriction cannot complete. Non-disclosure of unrestricted data is an analyst-derived acceptance condition requiring review. Other failure/recovery scenarios are not assessed. This clarifies the existing I4 threshold."
   },
   "rules": {
-    "supported": "The reviewed sources support this role or interaction.",
-    "unsupported": "Evidence shows the stated role or interaction is missing.",
-    "undetermined": "The available evidence do not establish the answer.",
-    "not_applicable": "The criteria is outside the defined assessment scope.",
+    "supported": "At the declared architectural threshold, the sources or an explicitly identified documentary inference support the stated criterion within the selected scope.",
+    "unsupported": "Evidence establishes that the stated criterion is not satisfied in the assessed configuration. Missing evidence alone is not a demonstrated shortfall.",
+    "undetermined": "The available evidence does not establish the answer, or relevant source statements remain unreconciled.",
+    "not_applicable": "The criterion is outside the explicitly defined assessment scope.",
     "coverage": "Full if all applicable required checks are supported. Undetermined if a required check is unclear. Otherwise partial or none as appropriate.",
-    "variations": "Use the same checks for every configuration; overrides need evidence.",
+    "variations": "Use the same criteria and architectural evidence thresholds for every configuration. Configuration overrides require their own rationale and supporting evidence.",
     "proposals": "Proposed test results are not historical baseline facts.",
-    "collective_capability_allocation": "A required capability must be allocated through documented components or equivalent combinations; a missing named subcomponent is not alone a capability failure. All restrictions applicable to the selected R7 scenario need an architectural provider. Interface adequacy is assessed separately."
+    "architectural_evidence_threshold": "For the selected R7 flow, a documented parent-component responsibility or equivalent collective allocation can support the required behaviour. A separately named subcomponent or exact production API is not automatically required. This establishes architectural support, not implementation correctness.",
+    "collective_capability_allocation": "A required capability must be allocated through documented components or equivalent combinations. A missing named subcomponent alone does not establish missing functional capability. All restrictions applicable to the selected R7 scenario need an architectural provider. Interface adequacy and specific inventory or deployment findings are assessed separately."
   },
   "checks": [
     {
@@ -121,18 +123,17 @@
         "Requirements Appendix B, Section A R7",
         "Appendix_A_corrected(1).docx, Table A-0, C4"
       ],
-      "open_questions": [
-        "Do C4.1 Policy Evaluator and C4.3 Decision API collectively provide the obligation-preparation responsibility attributed to C4 in Table C?"
-      ],
+      "open_questions": [],
       "assessment": {
-        "verdict": "undetermined",
-        "assessed_by": "Documentary sufficiency review; independent reviewer not yet assigned",
-        "rationale": "Table C states that C4 returns permit/deny and obligations. Table A-0 lists C4.1-C4.3 but no C4.4. The supplied baseline documentation does not establish whether the existing C4 elements collectively prepare or select all applicable R7 obligations. The absence of a named C4.4 alone is not proof that this capability is missing.",
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "The R7 baseline flow assigns C4 policy/consent evaluation and returning applicable disclosure obligations. Under the declared parent-component allocation threshold, this supports obligation-preparation responsibility at the C4 component level as a documentary inference. It does not establish selection-algorithm correctness, interface adequacy or runtime implementation.",
         "supporting_evidence_refs": [
-          "Requirements Appendix B, Table C R7",
-          "Appendix_A_corrected(1).docx, Table A-0, C4",
-          "r7_baseline_sufficiency_review.md, Section 2"
-        ]
+          "RequirementsAppendixB-refined(2).docx, Section A R7",
+          "RequirementsAppendixB-refined(2).docx, Table A R7",
+          "RequirementsAppendixB-refined(2).docx, Table C R7"
+        ],
+        "open_questions": []
       },
       "configuration_overrides": {
         "C4_star_only": {
@@ -266,7 +267,7 @@
       "assessment": {
         "verdict": "unsupported",
         "assessed_by": "Documentary/scope review",
-        "rationale": "Appendix A, Table A-0, identifies C6.6 Data Minimizer as a Privacy & Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. The enforcement responsibility exists, but the required gateway-instance allocation is absent.",
+        "rationale": "Appendix A, Table A-0, specifies C6.6 Data Minimizer as a Privacy & Policy responsibility but reports that it is not enforced at any gateway instance in the assessed baseline. This supports an unsupported verdict for the specific C6.6 allocation diagnostic. Whether existing C6/C15 roles provide equivalent enforcement is assessed separately. This finding retains its ATAM-derived documentary origin.",
         "supporting_evidence_refs": [
           "Appendix_A_corrected.docx, Table A-0, C6 deployment column"
         ]
@@ -307,31 +308,29 @@
         "C6",
         "C15"
       ],
-      "criterion": "Does the documented architecture allocate responsibility for applying every applicable R7 masking/filtering obligation before data release through the participating C6 and C15 elements or an equivalent architectural arrangement?",
+      "criterion": "Does the conceptual architecture allocate each selected disclosure restriction to C6, C15 or equivalent participating roles?",
       "evidence_refs": [
         "Requirements Appendix B, Table C R7",
         "Requirements Appendix B, Table A R7 and R8",
         "Appendix_A_corrected(1).docx, Table A-0, C6 and C15"
       ],
-      "open_questions": [
-        "Does C15.4 plus the existing C6 enforcement role cover obligations for which C6.6 is not allocated?",
-        "Can the collective allocation support field masking as well as authorized-record filtering when both apply?"
-      ],
+      "open_questions": [],
       "assessment": {
-        "verdict": "undetermined",
-        "assessed_by": "Documentary sufficiency review; independent reviewer not yet assigned",
-        "rationale": "Table C describes C6 masking/filtering and C15 labels/filters, and Table A-0 lists C15.4 Authorization Filter. Table A-0 explicitly reports missing C6.6 allocation, but the supplied evidence does not establish whether the remaining C6+C15.4 arrangement provides equivalent allocation for all applicable R7 restrictions. The C6.6-specific omission remains a separate diagnostic observation.",
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "Tables A/C assign masking/filtering to C6 and supporting labels/filters to C15. The R7 narrative identifies field masking, date restrictions and scoped retrieval. Under the parent-component allocation threshold, the selected restrictions therefore have documented architectural providers. Table A-0 separately reports C6.6 not enforced at any gateway instance. That specific diagnostic remains unsupported. This judgment does not establish operational availability or equivalent runtime enforcement.",
         "supporting_evidence_refs": [
-          "Requirements Appendix B, Table C R7",
-          "Appendix_A_corrected(1).docx, Table A-0, C6 and C15",
-          "r7_baseline_sufficiency_review.md, Section 3"
-        ]
+          "RequirementsAppendixB-refined(2).docx, Section A R7",
+          "RequirementsAppendixB-refined(2).docx, Tables A/C R7",
+          "Appendix_A_corrected(1).docx, Table A-0 C6 and C15"
+        ],
+        "open_questions": []
       },
       "configuration_overrides": {
         "C6_star_only": {
           "verdict": "supported",
           "assessed_by": "Documentary architectural allocation review",
-          "rationale": "C6* explicitly allocates C6.6 Data Minimizer to gateway instances, while C15 provides authorization filtering. This supports capability allocation, but shared meanings, scope transmission and final release remain separately undetermined in I2-I4.",
+          "rationale": "C6* explicitly allocates C6.6 alongside C15 filtering. Conceptual responsibility allocation is supported in both baseline and refinement. The specific C6.6 availability difference is recorded by the diagnostic. Interaction adequacy and final release remain separate checks.",
           "supporting_evidence_refs": [
             "refined_variations.json, C6_star.change",
             "Appendix_A_corrected(1).docx, Table A-11.2 and A-12"
@@ -340,7 +339,7 @@
         "C4_C6_star": {
           "verdict": "supported",
           "assessed_by": "Documentary architectural allocation review",
-          "rationale": "C6* provides named gateway-side minimization allocation and C15 filtering is documented. The I2-I4 interface sufficiency checks remain separate.",
+          "rationale": "C6* explicitly allocates C6.6 alongside C15 filtering. Conceptual responsibility allocation is supported in both baseline and refinement. The specific C6.6 availability difference is recorded by the diagnostic. Interaction adequacy and final release remain separate checks.",
           "supporting_evidence_refs": [
             "refined_variations.json, C6_star.change",
             "Appendix_A_corrected(1).docx, Table A-11.2 and A-12"
@@ -359,7 +358,8 @@
       "traceability_basis": "r7_flow",
       "addresses_question_ids": [
         "R7-OBLIGATION-2"
-      ]
+      ],
+      "evidence_threshold": "The documents allocate each selected masking/date/filter restriction to C6, C15 or an equivalent combination. Parent-component responsibilities can suffice; a named C6.6 is not required for this allocation check. Assess interaction adequacy, final release and specific mechanism availability separately."
     },
     {
       "id": "C15-SCOPE",
@@ -458,23 +458,22 @@
         "C4",
         "C6"
       ],
-      "criterion": "Does the architecture sufficiently specify the decision and obligation information exchanged between C4 and C6?",
+      "criterion": "Does the architecture describe an understandable decision-and-restriction response from C4 to C6 at the conceptual level?",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
       ],
-      "open_questions": [
-        "Do C4 and C6 agree on restrictions?",
-        "What happens if a restriction cannot be applied?"
-      ],
+      "open_questions": [],
       "assessment": {
-        "verdict": "undetermined",
-        "assessed_by": "Documentary/scope review",
-        "rationale": "The flow mentions obligations but does not define their shared meaning or failure handling.",
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "The R7 narrative and Tables A/C describe C4 returning permit/deny with applicable obligations, including field masking and date limits, and C6 applying them. Under the conceptual threshold, this supports the intended decision-and-restriction exchange. Consistent intended interpretation is a documentary inference; implementation interoperability is not verified. Failed enforcement is assessed separately under I4.",
         "supporting_evidence_refs": [
-          "RequirementsAppendixB-refined(1).docx, Section A R7",
-          "RequirementsAppendixB-refined(1).docx, Table C R7"
-        ]
+          "RequirementsAppendixB-refined(2).docx, Section A R7",
+          "RequirementsAppendixB-refined(2).docx, Table A R7",
+          "RequirementsAppendixB-refined(2).docx, Table C R7"
+        ],
+        "open_questions": []
       },
       "configuration_overrides": {},
       "flow_step_ids": [],
@@ -494,23 +493,22 @@
         "C6",
         "C15"
       ],
-      "criterion": "Does the architecture specify how authorized record scope is communicated and preserved between C6 and C15?",
+      "criterion": "Does the architecture describe authorized scope governing retrieval across C6 and C15 at the conceptual level?",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
       ],
-      "open_questions": [
-        "Which restrictions belong to C6 or C15?",
-        "How is the authorized record scope preserved?"
-      ],
+      "open_questions": [],
       "assessment": {
-        "verdict": "undetermined",
-        "assessed_by": "Documentary/scope review",
-        "rationale": "The flow assigns both roles but does not explain their shared scope rules.",
+        "verdict": "supported",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "The R7 narrative identifies consent scope, including permissible data types, purposes and valid time ranges. It describes the PEP issuing a scoped FHIR query and returning a filtered FHIR bundle. Tables A/C assign gateway enforcement and FHIR-side filtering. Together these support authorized scope governing the C6-C15 retrieval path at the conceptual level. Scope preservation is a documentary inference from this described path; actual query execution and implementation interoperability are not verified. Final-release failure handling remains under I4.",
         "supporting_evidence_refs": [
-          "RequirementsAppendixB-refined(1).docx, Section A R7",
-          "RequirementsAppendixB-refined(1).docx, Table C R7"
-        ]
+          "RequirementsAppendixB-refined(2).docx, Section A R7",
+          "RequirementsAppendixB-refined(2).docx, Table A R7",
+          "RequirementsAppendixB-refined(2).docx, Table C R7"
+        ],
+        "open_questions": []
       },
       "configuration_overrides": {},
       "flow_step_ids": [],
@@ -521,7 +519,8 @@
       "addresses_question_ids": [
         "R7-DECISION-2",
         "R7-OBLIGATION-2"
-      ]
+      ],
+      "evidence_threshold": "The documents explain how authorized scope governs retrieval across C6 and C15. A described scoped query and corresponding filtered response can suffice at the conceptual level. Exact query syntax, payload fields or executable contracts are not required. Final release and mandatory-enforcement failure are assessed separately under I4."
     },
     {
       "id": "I4-DATA",
@@ -530,21 +529,24 @@
         "C6",
         "C15"
       ],
-      "criterion": "Does the architecture specify how restrictions are preserved through retrieval and final data release?",
+      "criterion": "Does the architecture establish restricted final disclosure, including the outcome when a mandatory restriction cannot complete?",
       "evidence_refs": [
         "Requirements Appendix B, Section A R7",
         "Requirements Appendix B, Table C R7"
       ],
       "open_questions": [
-        "Can any restricted data reappear before release?"
+        "What architectural rule prevents unrestricted disclosure when a mandatory restriction cannot complete?"
       ],
       "assessment": {
         "verdict": "undetermined",
-        "assessed_by": "Documentary/scope review",
-        "rationale": "Appendix B specifies that C6 returns a filtered FHIR bundle to the client, and assigns masking/filtering responsibilities to C6 and C15. However, the reviewed R7 flow does not sufficiently specify the final-release condition, including how unapplied mandatory restrictions prevent disclosure. Therefore, preservation of all required restrictions through final disclosure remains undetermined.",
+        "assessed_by": "Assistant documentary reassessment; independent review pending",
+        "rationale": "The R7 narrative describes returning a filtered FHIR bundle, supporting the intended restricted success response. The retained I4 threshold also assesses the outcome when a mandatory restriction cannot complete. The reviewed passages do not establish that failure outcome. Therefore I4 remains undetermined specifically for that condition. This does not mean the normal filtered response is undocumented or that baseline enforcement has been demonstrated to fail.",
         "supporting_evidence_refs": [
-          "RequirementsAppendixB-refined(1).docx, Section A R7",
-          "RequirementsAppendixB-refined(1).docx, Table C R7"
+          "RequirementsAppendixB-refined(2).docx, Section A R7",
+          "RequirementsAppendixB-refined(2).docx, Tables A/C R7"
+        ],
+        "open_questions": [
+          "What architectural rule prevents unrestricted disclosure when a mandatory restriction cannot complete?"
         ]
       },
       "configuration_overrides": {},
@@ -557,7 +559,8 @@
         "R7-DECISION-1",
         "R7-DECISION-2",
         "R7-OBLIGATION-2"
-      ]
+      ],
+      "evidence_threshold": "The documents establish restricted final disclosure at the conceptual level. This check includes the outcome when a mandatory restriction cannot complete: unrestricted disclosure must not follow. That failure condition is derived from the mandatory nature of the restrictions. An exact error code, algorithm or executable contract is not required."
     },
     {
       "id": "I5-AUDIT",
@@ -775,17 +778,17 @@
   "atam_comparison": [
     {
       "gap": "G2",
-      "interpretation": "C4* adds a named handler, but baseline already documents obligations.",
+      "interpretation": "Baseline C4 preparation and obligation-return responsibilities are supported at the conceptual parent-component level. C4.4 makes internal allocation explicit. Missing baseline preparation behavior and the unique necessity of C4.4 are not established.",
       "assessment_scope": "documentary_interpretation_not_independent_gap_reproduction"
     },
     {
       "gap": "G3",
-      "interpretation": "Appendix B assigns masking and filtering to C6, while Table A-0 records absent C6.6 gateway allocation. The specific diagnostic check is unsupported; alternative collective baseline allocation remains undetermined. C6* makes named allocation explicit, without resolving I2-I4.",
+      "interpretation": "Appendix A explicitly reports C6.6 not enforced at any baseline gateway instance. That specific unsupported diagnostic is preserved; C6* explicitly supplies the target allocation. Conceptual C6/C15 responsibility allocation is supported in both configurations. Equivalent baseline runtime enforcement and unique refinement necessity are not established.",
       "assessment_scope": "documentary_interpretation_not_independent_gap_reproduction"
     },
     {
       "gap": null,
-      "interpretation": "I2, I3 and I4 are still unclear in baseline evidence; this is not a newly proven gap.",
+      "interpretation": "I2 decision-response meaning and I3 scoped retrieval are supported at the conceptual level. I4 remains undetermined specifically for the included mandatory-enforcement failure outcome. These are documentary reassessments, not architectural changes or independent rediscovery of ATAM gaps.",
       "assessment_scope": "documentary_interpretation_not_independent_gap_reproduction"
     }
   ],

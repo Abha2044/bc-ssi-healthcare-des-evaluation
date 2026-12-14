@@ -1,32 +1,36 @@
 {
   "schema_version": "2.1",
-  "purpose": "Conceptual-baseline component responsibilities for requirement-to-component validation. Coverage is evaluated separately.",
+  "purpose": "Conventions for conceptual-baseline component modeling and evidence provenance. Coverage is evaluated separately against requirement-specific criteria.",
   "source": {
-    "document": "Appendix_A_corrected.docx",
-    "location": "Table A-0: Baseline architecture components and sub-components",
+    "document": "Appendix_A_corrected(1).docx",
+    "location": "Table A-0: Baseline architecture components and subcomponents",
     "architecture_version": "V1 conceptual baseline",
+    "evidence_origin": "ATAM-derived inventory and reported findings; not independent implementation verification",
     "supplementary_sources": [
       {
-        "document": "RequirementsAppendixB-refined(1).docx",
-        "location": "Baseline component responsibilities and runtime-flow descriptions",
-        "architecture_scope": "Conceptual baseline, as confirmed by the author"
+        "document": "RequirementsAppendixB-refined(2).docx",
+        "location": "Requirement narratives and Tables A/C component responsibilities and runtime-flow descriptions",
+        "architecture_scope": "Original architecture assessed by ATAM, as confirmed by the author. The filename does not determine configuration origin."
       }
     ]
   },
   "conventions": {
-    "behaviour_rule": "Behaviours represent documented baseline responsibilities, not verified implementations.",
-    "interface_rule": "Interfaces represent named interactions; matching names do not prove compatibility. Missing details remain undetermined.",
-    "state_rule": "Stateful requires documented stored state. Otherwise, classification is undetermined, not stateless.",
-    "optional_component_rule": "Optional components are assessed per requirement or flow; presence is not assumed.",
-    "closed_world_rule": "Not documented does not mean absent from all implementations.",
+    "behaviour_rule": "Distinguish source-supported parent-component responsibilities from explicitly identified candidate internal allocations. A behavior declaration or modeling assumption is not independent evidence of implementation or baseline support.",
+    "interface_rule": "Interface names and payload labels are logical modeling identifiers. Matching names establish structural links, not compatibility. Judge conceptual information adequacy from the sources at the declared threshold; missing production schemas or exact field names alone do not make architectural support undetermined.",
+    "state_rule": "Stateful requires evidence of retained information owned within the declared conceptual component boundary. A logging or processing role alone does not establish retained-state ownership. If that ownership is not established, classify the component as undetermined, not stateless. Temporary request context does not automatically require a persistent session store.",
+    "candidate_state_rule": "Where a possible state association is useful but ownership is not established, keep it explicitly as candidate_state rather than presenting it as documented stored state.",
+    "optional_component_rule": "Assess optional components and subcomponents per requirement and flow. Listing them does not establish mandatory use, deployment or availability.",
+    "closed_world_rule": "Missing documentation does not establish absence of all equivalent implementations. An explicit reported omission can support a narrowly scoped finding; retain its source origin and reconcile conflicting passages.",
     "excluded": [
-      "ATAM gaps and conclusions",
-      "refined capabilities",
-      "expected coverage",
-      "scenario outcomes",
-      "performance assumptions"
+      "Treating ATAM gap labels or recommendations as independent proof of missing baseline behavior.",
+      "Adding refined capabilities to baseline component inventories merely to satisfy a criterion.",
+      "Inferring expected coverage or successful execution from behavior names or model declarations.",
+      "Claiming verified scenario outcomes, performance or physical resource counts from conceptual placement."
     ],
-    "subcomponent_attribution_rule": "R7 subcomponent assignments are modeling decisions, not explicit source claims.",
-    "evidence_rule": "Coverage requires source evidence and interpretation in capability_mappings.json, not just behaviour names."
+    "subcomponent_attribution_rule": "Identify whether an internal behavior-to-subcomponent assignment is explicit in the source or a documentary inference/candidate modeling choice. A model assignment must not be reused as independent evidence that the assigned mechanism is implemented.",
+    "recorded_findings_rule": "Source-reported inventory or availability limitations may be retained as provenance notes in baseline files. Keep them distinct from parent-role capability allocation and from independently verified runtime findings.",
+    "evidence_rule": "Coverage judgments, rationales, source references and review provenance belong in the requirement-specific assessment JSON (r7_reference_assessment.json for R7). Criterion derivation and thresholds are recorded in the corresponding evidence CSV/guide. capability_mappings.json contains candidate contribution links and review questions; it is not the authority for coverage verdicts.",
+    "assumptions_rule": "Label source statements, documentary inferences and assumptions separately. Assumptions used in a proposed realization or simulation do not establish historical baseline behavior.",
+    "application_rule": "These conventions guide model construction and human review. Structural checker success does not automatically verify source truth, evidence sufficiency, criterion completeness or independent-review completion."
   }
 }

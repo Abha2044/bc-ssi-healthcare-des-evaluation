@@ -1,18 +1,20 @@
 {
   "schema_version": "1.0",
-  "purpose": "Required component interactions for neutral architectural validation, starting with an R7 pilot.",
+  "purpose": "Required conceptual interactions for the selected fixed-consent R7 assessment. Source descriptions and analyst-derived acceptance conditions are distinguished; this is not an executable flow or proof of implementation.",
   "source": {
-    "document": "Requirements Appendix B",
-    "location": "Table C, framework-agnostic runtime-flow column"
+    "document": "RequirementsAppendixB-refined(2).docx",
+    "location": "Section A R7 narrative and Tables A/C R7",
+    "configuration_role": "Original architecture assessed by ATAM, as confirmed by the author; the filename does not determine the configuration."
   },
   "conventions": {
-    "model_role": "Required flow, not proven implementation.",
-    "scope": "R7 pilot only.",
-    "interface_rule": "Interface names reuse baseline names where possible. New contracts are proposed, not verified.",
-    "validation_rule": "Check components, behaviours, roles, and interface compatibility using evidence. Missing evidence means undetermined.",
+    "model_role": "Required conceptual flow assembled from source descriptions and identified derivations. Assess documentary support separately.",
+    "scope": "R7 pilot only: one authenticated request with fixed policy and consent.",
+    "interface_rule": "Interface identifiers reuse component-model names. required_payload_fields contains logical information labels, not mandatory production API keys or a verified schema.",
+    "contract_evidence_rule": "contract_evidence records the existing contract/model provenance category. It does not by itself assign a baseline connection or information-adequacy verdict. Read it with payload_status and the source descriptions.",
+    "validation_rule": "Review behaviors, responsibility allocation, conceptual interaction meaning and relevant state against the same evidence threshold in every configuration. Missing exact API fields alone does not establish an architectural gap.",
     "layer_rule": "Flow domains do not restrict component placement.",
-    "outcome_rule": "No coverage or ATAM conclusions are assumed.",
-    "dependency_rule": "Dependencies express prerequisites between responsibility groups, not a complete execution schedule. R7-S4 and R7-S5 describe coordinated enforcement."
+    "outcome_rule": "Coverage and ATAM conclusions are recorded separately in r7_reference_assessment.json, not inferred from this candidate flow.",
+    "dependency_rule": "Dependencies express prerequisites between responsibility groups, not a complete execution schedule. R7-S4/R7-S5 describe coordinated permitted-access enforcement. R7-S6 has the common decision prerequisite; denied-access audit does not require successful retrieval."
   },
   "flows": [
     {
@@ -87,7 +89,8 @@
             "R7-I3",
             "R7-I4"
           ],
-          "source_basis": "Enforce: C6 (mask/filter) + C15 (labels/filters)"
+          "source_basis": "Table C: C6 mask/filter; Section A R7 narrative: scoped query and filtered response to the client.",
+          "derived_condition_boundary": "The required release condition includes no unrestricted disclosure when a mandatory restriction cannot complete. This is an analyst-derived acceptance condition, not evidence of an implemented failure-handling rule."
         },
         {
           "id": "R7-S5",
@@ -106,16 +109,16 @@
         {
           "id": "R7-S6",
           "component": "C5",
-          "responsibility": "Record an audit event for the access decision and enforcement outcome.",
+          "responsibility": "Record the permitted or denied access event. Applied/blocked restriction details are a separate supplementary assessment question.",
           "required_behaviour": "log_audit_event",
           "depends_on": [
-            "R7-S4",
-            "R7-S5"
+            "R7-S3"
           ],
           "interaction_ids": [
             "R7-I5"
           ],
-          "source_basis": "Audit: C5"
+          "source_basis": "Table C: Audit C5; Section A R7 narrative: log the permitted action or denial.",
+          "ordering_boundary": "Decision availability is the common prerequisite. Permitted-access logging follows the described access path; denied-access logging does not depend on C15 retrieval. Audit completion versus client-response timing is not specified here."
         }
       ],
       "interactions": [
@@ -133,7 +136,8 @@
             "action",
             "purpose"
           ],
-          "contract_evidence": "required_from_runtime_flow_not_verified_in_baseline"
+          "contract_evidence": "required_from_runtime_flow_not_verified_in_baseline",
+          "payload_status": "Source-described logical decision inputs/outputs; labels are not verified production API keys or serialization rules."
         },
         {
           "id": "R7-I2",
@@ -147,7 +151,8 @@
             "decision",
             "obligations"
           ],
-          "contract_evidence": "required_from_runtime_flow_not_verified_in_baseline"
+          "contract_evidence": "required_from_runtime_flow_not_verified_in_baseline",
+          "payload_status": "Source-described logical decision inputs/outputs; labels are not verified production API keys or serialization rules."
         },
         {
           "id": "R7-I3",
@@ -162,7 +167,8 @@
             "authorization_scope",
             "applicable_labels_or_filters"
           ],
-          "contract_evidence": "derived_contract_requires_review"
+          "contract_evidence": "derived_contract_requires_review",
+          "payload_status": "The scoped FHIR query is source-described. These payload field names are analyst-selected labels for its logical information, not source-verified query parameters."
         },
         {
           "id": "R7-I4",
@@ -175,7 +181,9 @@
           "required_payload_fields": [
             "health_record_data"
           ],
-          "contract_evidence": "derived_contract_requires_review"
+          "contract_evidence": "derived_contract_requires_review",
+          "payload_status": "The filtered FHIR response is source-described. health_record_data is a logical label, not a verified response schema.",
+          "assessment_boundary": "This interaction represents C15-to-C6 retrieval response. The I4-DATA assessment also considers C6-to-client final release described in R7-S4; this single response edge is not the entire release path."
         },
         {
           "id": "R7-I5",
@@ -186,22 +194,50 @@
           "interface": "audit_event_logging_service",
           "direction": "event",
           "required_payload_fields": [
-            "access_decision",
+            "access_decision"
+          ],
+          "contract_evidence": "derived_contract_requires_review",
+          "supplementary_payload_fields": [
             "enforcement_outcome"
           ],
-          "contract_evidence": "derived_contract_requires_review"
+          "payload_status": "Permitted/denied access logging and the C5 audit role are source-described. C6 as producer is a documentary inference. enforcement_outcome is a richer analyst-selected supplementary expectation, not an established mandatory source payload."
         }
       ],
       "assessment_boundaries": [
-        "Supporting flow behaviours do not automatically count as direct R7 capabilities.",
-        "C6-C15 interactions and audit sending are modeling choices requiring review.",
-        "Masking, filtering, and denial audit timing need further evidence.",
-        "Required behaviours do not prove baseline support.",
-        "State requirements must be explicit and supported by evidence.",
-        "I3, I4 and I5 message-level contracts are derived choices requiring source review.",
-        "The deny branch and audit timing are not separately modeled; interface compatibility remains unverified.",
-        "Equivalent architectural arrangements may satisfy the required capabilities without following the exact candidate component allocation.",
-        "Missing implementation-level details or exact interface fields do not automatically constitute architectural completeness gaps."
+        "The flow describes required cooperation and source provenance. It does not independently establish baseline or refined coverage.",
+        "The selected flow assumes authentication and patient binding, with fixed policy/consent; it does not establish changing-consent or session behavior.",
+        "C6-to-C4 decision exchange and the scoped FHIR retrieval/filtered response have conceptual source support. Exact APIs, wire payloads and runtime interoperability are not verified.",
+        "I3 field names are modeling labels for the described scoped query. A production authorization_scope field or identical candidate allocation is not required for an equivalent architecture.",
+        "The normal filtered response is documented. Mandatory-enforcement failure is a separately identified derived I4 condition; writing it here does not demonstrate that the baseline implements it.",
+        "The audit step is retained in the flow but reported separately from direct R7 coverage. Richer restriction-enforcement outcome logging is an additional supplementary question.",
+        "The audit dependency is a common decision prerequisite rather than a requirement for successful retrieval on denial. Detailed failure branches, audit scheduling and completion timing are not executable or verified here.",
+        "Equivalent documented architectural arrangements may satisfy the required capabilities without following every candidate payload label or internal component allocation.",
+        "State responsibilities must be reviewed where needed. This flow does not infer that the whole gateway is stateless or require a persistent session store."
+      ],
+      "assessment_scope": {
+        "unit": "One authenticated request with fixed policy and consent.",
+        "preconditions": [
+          "Authentication and patient binding are assumed correct.",
+          "Policy and consent do not change during the request."
+        ],
+        "excluded": [
+          "Consent changes",
+          "Persistent sessions",
+          "Real API execution",
+          "Performance"
+        ],
+        "included_derived_condition": "I4 asks what prevents unrestricted disclosure if a mandatory restriction cannot complete. This derives from mandatory restriction semantics and requires review; no baseline failure mechanism is asserted."
+      },
+      "source_evidence_refs": [
+        "RequirementsAppendixB-refined(2).docx, Section A R7 narrative",
+        "RequirementsAppendixB-refined(2).docx, Table A R7",
+        "RequirementsAppendixB-refined(2).docx, Table C R7"
+      ],
+      "scenario_selection_boundary": "S2 is the existing analyst-selected context. This fixed-consent request does not cover every S2/R7 condition. The scenario_source reference is retained as supplied and has not been independently reverified in this edit.",
+      "branch_notes": [
+        "Permit: perform scoped retrieval, apply the selected restrictions, return the filtered result and record the permitted action as described in the R7 narrative.",
+        "Deny: do not retrieve or disclose health records; return the described denial and record it. The branch is annotated, not implemented as an executable schedule.",
+        "Mandatory restriction cannot complete: non-disclosure of unrestricted data is the derived I4 acceptance condition. Its mechanism remains subject to documentary assessment; this flow does not supply missing baseline evidence."
       ]
     }
   ]

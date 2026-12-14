@@ -1,0 +1,975 @@
+{
+  "schema_version": "1.0",
+  "requirement_id": "R2",
+  "purpose": "R2-only additions for the shared flow and capability-mapping models. Existing R7 entries are retained by the importer.",
+  "flow": {
+    "id": "FLOW-R2",
+    "name": "Consent and purpose enforcement with revocation during active access",
+    "requirement_ids": [
+      "R2"
+    ],
+    "scenario": "S12",
+    "scenario_name": "Consent Revocation During Active Access",
+    "scenario_source": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+    "control_domain": "privacy_and_policy",
+    "source_text": "Capture consent: C1->(consent UI) -> Record consent: C14 or policy store -> Request access: C1->C6 -> Decide (purpose): C6->C4 -> Enforce: C6/C15 -> Audit: C5",
+    "source_refs": [
+      "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+      "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+      "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+      "AppendixB .docx, S12 component trace, steps 14-22"
+    ],
+    "revocation_source_summary": "S12 describes a consent revocation registry update, a C4.2 policy-state update, an unresolved active-session notification, and C6/C4 enforcement on the next request. Its required response includes active-access termination, cache clearing and logging.",
+    "participants": [
+      "C1",
+      "C14",
+      "C4",
+      "C6",
+      "C15",
+      "C5"
+    ],
+    "participant_roles": {
+      "C1": [
+        "patient consent UI",
+        "specialist access client; client-side enforcement allocation requires review"
+      ],
+      "C14": [
+        "consent credential and revocation-status management in the selected consent-credential realization"
+      ],
+      "C4": [
+        "policy and purpose evaluation",
+        "C4.2 current-consent state"
+      ],
+      "C6": [
+        "gateway enforcement",
+        "affected active-access enforcement endpoint"
+      ],
+      "C15": [
+        "authorized health-record retrieval"
+      ],
+      "C5": [
+        "consent-change and enforcement audit"
+      ]
+    },
+    "requirement_capability_ids": [
+      "capture_consent_constraints",
+      "capture_purpose_constraints",
+      "enforce_consent_and_purpose_constraints"
+    ],
+    "scenario_scope": {
+      "unit": "An authorized specialist access episode during which the patient revokes the applicable consent grant.",
+      "initial_access": "Consent capture and normal access establish the initial state; revocation is a later event while that access remains active.",
+      "preconditions": [
+        "Requester authentication and patient binding are established before the selected access decision.",
+        "The initial request has a valid, applicable consent grant and an allowed purpose.",
+        "The selected consent-credential path includes C14; this does not make C14 mandatory in every realization of R2."
+      ],
+      "event_model": "Active access and revocation may overlap. The dependencies below identify responsibility prerequisites and do not impose a complete sequential runtime schedule.",
+      "excluded": [
+        "Authentication-protocol correctness and patient-identity matching",
+        "Cross-device synchronization in S9",
+        "Proof of complete R2, R7, R8 or R11 coverage from this one scenario",
+        "Erasure of a recipient's knowledge or uncontrolled copies of previously disclosed information"
+      ]
+    },
+    "steps": [
+      {
+        "id": "R2-S1",
+        "component": "C1",
+        "phase": "consent_capture",
+        "responsibility": "Capture the patient's consent constraints and applicable purpose constraints.",
+        "required_behaviour": "capture_consent_and_purpose_constraints",
+        "depends_on": [],
+        "interaction_ids": [
+          "R2-I1"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S2",
+        "component": "C14",
+        "phase": "consent_capture",
+        "responsibility": "Record or issue the consent credential in the selected consent-credential path.",
+        "required_behaviour": "record_consent_credential",
+        "depends_on": [
+          "R2-S1"
+        ],
+        "interaction_ids": [
+          "R2-I1",
+          "R2-I2"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2 | Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S3",
+        "component": "C4",
+        "phase": "consent_capture",
+        "responsibility": "Maintain the current consent state used by policy evaluation in C4.2; review how it is coordinated with C14.",
+        "required_behaviour": "maintain_current_consent_state",
+        "depends_on": [
+          "R2-S2"
+        ],
+        "interaction_ids": [
+          "R2-I2"
+        ],
+        "source_basis": "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S4",
+        "component": "C6",
+        "phase": "initial_access",
+        "responsibility": "Receive the specialist access request and obtain the consent/purpose decision.",
+        "required_behaviour": "intercept_consent_based_access",
+        "depends_on": [
+          "R2-S3"
+        ],
+        "interaction_ids": [
+          "R2-I3",
+          "R2-I4"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S5",
+        "component": "C4",
+        "phase": "initial_access",
+        "responsibility": "Evaluate the request against current consent and purpose, and return the decision and authorized scope.",
+        "required_behaviour": "evaluate_consent_and_purpose",
+        "depends_on": [
+          "R2-S4"
+        ],
+        "interaction_ids": [
+          "R2-I3",
+          "R2-I4"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S6",
+        "component": "C15",
+        "phase": "initial_access",
+        "responsibility": "Serve only the authorized record scope when the access decision permits retrieval.",
+        "required_behaviour": "serve_authorized_record_scope",
+        "depends_on": [
+          "R2-S5"
+        ],
+        "interaction_ids": [
+          "R2-I5",
+          "R2-I6"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S7",
+        "component": "C6",
+        "phase": "initial_access",
+        "responsibility": "Enforce the decision: release only authorized data after permission; deny without retrieval or disclosure when consent is missing, invalid or inapplicable.",
+        "required_behaviour": "enforce_consent_and_purpose_constraints",
+        "depends_on": [
+          "R2-S5"
+        ],
+        "interaction_ids": [
+          "R2-I4",
+          "R2-I5",
+          "R2-I6",
+          "R2-I11"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "evidence_status": "documented_role_required_flow",
+        "conditional_dependencies": [
+          {
+            "condition": "The access decision is permit.",
+            "depends_on": [
+              "R2-S6"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "R2-S8",
+        "component": "C1",
+        "phase": "revocation",
+        "responsibility": "The patient submits revocation of the consent grant while the specialist access episode is active.",
+        "required_behaviour": "request_consent_revocation",
+        "depends_on": [
+          "R2-S7"
+        ],
+        "interaction_ids": [
+          "R2-I7"
+        ],
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure | AppendixB .docx, S12 component trace, steps 14-22",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S9",
+        "component": "C14",
+        "phase": "revocation",
+        "responsibility": "Update the applicable consent credential revocation status and make the consent change available for coordination.",
+        "required_behaviour": "update_consent_revocation_status",
+        "depends_on": [
+          "R2-S8"
+        ],
+        "interaction_ids": [
+          "R2-I7",
+          "R2-I2",
+          "R2-I10"
+        ],
+        "source_basis": "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0 | AppendixB .docx, S12 component trace, steps 14-22",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S10",
+        "component": "C4",
+        "phase": "revocation",
+        "responsibility": "Update C4.2 current consent so subsequent policy evaluation reflects the revoked grant.",
+        "required_behaviour": "update_current_consent_state",
+        "depends_on": [
+          "R2-S9"
+        ],
+        "interaction_ids": [
+          "R2-I2"
+        ],
+        "source_basis": "AppendixB .docx, S12 component trace, steps 14-22",
+        "evidence_status": "documented_role_required_flow"
+      },
+      {
+        "id": "R2-S11",
+        "component": "C6",
+        "phase": "active_access_enforcement",
+        "responsibility": "Become aware of the changed authorization for the affected active access through an adequate coordination mechanism. The mechanism and active-access correlation remain to be assessed.",
+        "required_behaviour": "coordinate_consent_change_with_active_access",
+        "depends_on": [
+          "R2-S10"
+        ],
+        "interaction_ids": [
+          "R2-I8",
+          "R2-I3",
+          "R2-I4"
+        ],
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "evidence_status": "required_scenario_response_mechanism_unresolved"
+      },
+      {
+        "id": "R2-S12",
+        "component": "C6",
+        "phase": "active_access_enforcement",
+        "responsibility": "Terminate affected server-authorized access and prevent further disclosure under the revoked grant, including requests or results racing with the change.",
+        "required_behaviour": "terminate_revoked_active_access",
+        "depends_on": [
+          "R2-S11"
+        ],
+        "interaction_ids": [
+          "R2-I8",
+          "R2-I9",
+          "R2-I11"
+        ],
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "evidence_status": "required_scenario_response_race_and_failure_rules_unresolved"
+      },
+      {
+        "id": "R2-S13",
+        "component": "C1",
+        "phase": "client_enforcement",
+        "responsibility": "Terminate the affected specialist client view and clear applicable cached data controlled by the selected system. The client notification path, cache ownership and acknowledgment remain to be assessed.",
+        "required_behaviour": "clear_revoked_client_access_and_cache",
+        "depends_on": [
+          "R2-S12"
+        ],
+        "interaction_ids": [
+          "R2-I9"
+        ],
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "evidence_status": "required_scenario_response_client_allocation_requires_review"
+      },
+      {
+        "id": "R2-S14",
+        "component": "C5",
+        "phase": "audit",
+        "responsibility": "Record the consent revocation and its enforcement outcome with enough linkage to identify the affected grant and access episode.",
+        "required_behaviour": "log_consent_revocation_and_enforcement",
+        "depends_on": [
+          "R2-S9",
+          "R2-S12"
+        ],
+        "interaction_ids": [
+          "R2-I10",
+          "R2-I11"
+        ],
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2 | AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "evidence_status": "logging_role_documented_event_linkage_requires_review"
+      }
+    ],
+    "interactions": [
+      {
+        "id": "R2-I1",
+        "sender": "C1",
+        "receiver": "C14",
+        "provider": "C14",
+        "consumer": "C1",
+        "interface": "consent_management",
+        "direction": "request",
+        "required_payload_fields": [
+          "patient_or_consent_subject",
+          "consent_constraints",
+          "purpose_constraints"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "modeling_note": "Conceptual information only. Exact field names and the capture protocol are not prescribed.",
+        "assessment_check_ids": [
+          "R2-I1-CONNECTION",
+          "R2-I1-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I2",
+        "sender": "C14",
+        "receiver": "C4",
+        "provider": "C4",
+        "consumer": "C14",
+        "interface": "current_consent_coordination",
+        "direction": "event",
+        "required_payload_fields": [
+          "affected_consent_grant",
+          "consent_state_or_change",
+          "subject_or_resource_or_purpose_scope"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0 | AppendixB .docx, S12 component trace, steps 14-22",
+        "modeling_note": "Candidate logical dependency between the credential/status role and current-consent role. Exact writer, transaction boundary, route and synchronization protocol are unresolved.",
+        "assessment_check_ids": [
+          "R2-I2-CONNECTION",
+          "R2-I2-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I3",
+        "sender": "C6",
+        "receiver": "C4",
+        "provider": "C4",
+        "consumer": "C6",
+        "interface": "policy_decision_api",
+        "direction": "request",
+        "required_payload_fields": [
+          "requester",
+          "patient_or_consent_subject",
+          "resource_and_action",
+          "purpose",
+          "relevant_consent_context"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "assessment_check_ids": [
+          "R2-I3-CONNECTION",
+          "R2-I3-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I4",
+        "sender": "C4",
+        "receiver": "C6",
+        "provider": "C4",
+        "consumer": "C6",
+        "interface": "policy_decision_api",
+        "direction": "response",
+        "required_payload_fields": [
+          "permit_or_deny",
+          "authorized_resource_scope"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "assessment_check_ids": [
+          "R2-I4-CONNECTION",
+          "R2-I4-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support.",
+        "contract_review_boundary": "No obligation payload is added from the corrected S12 G2 text until that source is supplied and reviewed."
+      },
+      {
+        "id": "R2-I5",
+        "sender": "C6",
+        "receiver": "C15",
+        "provider": "C15",
+        "consumer": "C6",
+        "interface": "fhir_rest_api",
+        "direction": "request",
+        "required_payload_fields": [
+          "data_request",
+          "authorized_scope"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "assessment_check_ids": [
+          "R2-I5-CONNECTION",
+          "R2-I5-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I6",
+        "sender": "C15",
+        "receiver": "C6",
+        "provider": "C15",
+        "consumer": "C6",
+        "interface": "fhir_rest_api",
+        "direction": "response",
+        "required_payload_fields": [
+          "authorized_health_record_data"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+        "assessment_check_ids": [
+          "R2-I6-CONNECTION",
+          "R2-I6-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I7",
+        "sender": "C1",
+        "receiver": "C14",
+        "provider": "C14",
+        "consumer": "C1",
+        "interface": "consent_management",
+        "direction": "request",
+        "required_payload_fields": [
+          "identity_of_the_grant_being_revoked",
+          "patient_revocation_request"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "AppendixB .docx, S12 component trace, steps 14-22",
+        "assessment_check_ids": [
+          "R2-I7-CONNECTION",
+          "R2-I7-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I8",
+        "sender": "C4",
+        "receiver": "C6",
+        "provider": "C4",
+        "consumer": "C6",
+        "interface": "active_access_consent_coordination",
+        "direction": "event",
+        "required_payload_fields": [
+          "changed_authorization",
+          "affected_grant_or_authorization_context",
+          "means_to_identify_affected_active_access"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "modeling_note": "Logical information dependency, not an asserted direct push API. Notification, bounded revalidation or an equivalent arrangement must be assessed. C27 may participate in a refined realization; it is not required by name here.",
+        "assessment_check_ids": [
+          "R2-I8-CONNECTION",
+          "R2-I8-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I9",
+        "sender": "C6",
+        "receiver": "C1",
+        "provider": "C6",
+        "consumer": "C1",
+        "interface": "active_access_termination",
+        "direction": "event",
+        "required_payload_fields": [
+          "affected_access_context",
+          "termination_and_cache_invalidation_information"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "modeling_note": "Candidate logical route to the specialist client. Server-to-client signaling, controlled-cache locations, failure behavior and completion acknowledgment are unresolved.",
+        "assessment_check_ids": [
+          "R2-I9-CONNECTION",
+          "R2-I9-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I10",
+        "sender": "C14",
+        "receiver": "C5",
+        "provider": "C5",
+        "consumer": "C14",
+        "interface": "audit_event_logging_service",
+        "direction": "event",
+        "required_payload_fields": [
+          "consent_revocation_event",
+          "affected_grant",
+          "event_linkage_and_time"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2 | AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "assessment_check_ids": [
+          "R2-I10-CONNECTION",
+          "R2-I10-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      },
+      {
+        "id": "R2-I11",
+        "sender": "C6",
+        "receiver": "C5",
+        "provider": "C5",
+        "consumer": "C6",
+        "interface": "audit_event_logging_service",
+        "direction": "event",
+        "required_payload_fields": [
+          "access_decision_or_revocation_enforcement_outcome",
+          "affected_grant_or_access_linkage",
+          "event_time"
+        ],
+        "contract_evidence": "derived_contract_requires_review",
+        "payload_interpretation": "Conceptual information labels for review, not verified API field names or a required wire format.",
+        "source_basis": "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2 | AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "assessment_check_ids": [
+          "R2-I11-CONNECTION",
+          "R2-I11-CONTRACT"
+        ],
+        "assessment_note": "See r2_reference_assessment.json for separate connection and contract judgments. This candidate interaction declaration is not evidence of baseline support."
+      }
+    ],
+    "relevant_state": [
+      {
+        "id": "R2-STATE-CURRENT-CONSENT",
+        "component": "C4",
+        "state": "Current consent and purpose constraints in C4.2",
+        "source_basis": "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "remaining_question": "How is a revocation ordered and made visible to concurrent policy evaluation?"
+      },
+      {
+        "id": "R2-STATE-CONSENT-CREDENTIAL",
+        "component": "C14",
+        "state": "Consent credential and its revocation status",
+        "source_basis": "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+        "remaining_question": "How is credential revocation coordinated with the current access grant? These are related responsibilities, not interchangeable state."
+      },
+      {
+        "id": "R2-STATE-ACTIVE-ACCESS",
+        "component": "C6",
+        "state": "Information needed to associate changed consent with affected active access",
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "remaining_question": "Where is this correlation represented and how is it invalidated? No persistent per-request server state is assumed."
+      },
+      {
+        "id": "R2-STATE-CLIENT-CACHE",
+        "component": "C1",
+        "state": "Cached results and active client access controlled by the selected system",
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "remaining_question": "Which caches are covered, who invalidates them, and how is clearing confirmed?"
+      }
+    ],
+    "branches": [
+      {
+        "id": "R2-B-PERMIT",
+        "condition": "Current consent and purpose permit the request.",
+        "required_result": "Retrieve and release only the authorized record scope."
+      },
+      {
+        "id": "R2-B-DENY",
+        "condition": "Consent is missing, invalid, revoked or inapplicable to the requested purpose.",
+        "required_result": "Skip data retrieval/disclosure and record the denial. R2-S6 and the permit-release portion of R2-S7 do not execute."
+      },
+      {
+        "id": "R2-B-REVOKE",
+        "condition": "The patient revokes the applicable grant during active access.",
+        "required_result": "Apply the S12 revocation response: detect the change, terminate affected access, prevent further access, clear applicable controlled caches, and record revocation/enforcement."
+      }
+    ],
+    "response_targets": [
+      {
+        "id": "R2-S12-TERMINATION-TIME",
+        "measure": "Time from consent revocation to termination of affected active access",
+        "maximum_seconds": 1.0,
+        "source_basis": "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+        "measurement_status": "not_measured",
+        "clock_definition_status": "Exact start event and completion boundary require agreement before simulation; the source does not provide a complete measurement protocol.",
+        "scope_note": "This is the selected S12 target, not a universal R2 threshold or a claim that either configuration meets it."
+      }
+    ],
+    "open_questions": [
+      "Does an existing baseline arrangement already coordinate changed consent with active access adequately?",
+      "How are current consent, credential revocation status and any cached policy decisions kept consistent?",
+      "What mechanism reaches all enforcement/release paths for the affected access?",
+      "How are in-flight requests, already retrieved server results and concurrent revocation ordered?",
+      "What is the required behavior when change coordination or enforcement fails?",
+      "Does the one-second termination boundary include client-view termination and cache clearing, and how is that completion observed?",
+      "Does audit completion delay termination or the client response?",
+      "Which R2 conditions beyond this selected scenario require additional flows?"
+    ],
+    "assessment_boundaries": [
+      "This is a required-flow model and source-informed candidate allocation, not an assessment verdict or an executable test.",
+      "R2 capability identifiers reuse the existing requirements model. S12 supplies additional scenario conditions, not a replacement definition of all R2.",
+      "The R2 source trace already describes updated-consent evaluation and termination on the next request. The remaining active-access notification question must not be confused with absence of all baseline consent enforcement.",
+      "ATAM labels the missing session manager as G10. That recorded finding is not independent proof that every equivalent baseline mechanism is absent.",
+      "C27 is a candidate refinement mechanism. Its presence is not a solution-neutral acceptance condition and does not establish the one-second target.",
+      "R2-I1 to R2-I11 describe conceptual information needs. Exact field names, API schemas and delivery protocols are not architectural prerequisites unless justified separately.",
+      "The C14 credential/status path and C4.2 current-consent responsibility require coordination; revoking a credential alone does not automatically establish revocation of every active grant.",
+      "Client-view termination and controlled-cache clearing remain required S12 responses even though their allocation and implementation are unresolved. Preventing future server disclosure alone is not full S12 validation.",
+      "No failure probability, polling interval, notification latency, service time or resource capacity is assigned by this model.",
+      "No R2 coverage counts or baseline/refined performance conclusions are computed here.",
+      "Component behaviours, interface declarations, capability mappings and assessment-script support must be reviewed before this new flow is integrated into coverage processing.",
+      "Connection and contract judgments are separate in the R2 assessment. The declared candidate arrows do not determine either verdict."
+    ]
+  },
+  "capability_mappings": [
+    {
+      "id": "MAP-R2-1",
+      "requirement_id": "R2",
+      "capability_id": "capture_consent_constraints",
+      "flow_id": "FLOW-R2",
+      "candidate_providers": [
+        {
+          "component_id": "C1",
+          "behaviour_id": "capture_consent_and_purpose_constraints",
+          "role": "primary",
+          "flow_step_ids": [
+            "R2-S1"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2"
+          ],
+          "mapping_note": "C1 provides the consent UI. Check what consent scope and conditions are actually captured."
+        },
+        {
+          "component_id": "C14",
+          "behaviour_id": "record_consent_credential",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S2"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+            "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+          ],
+          "mapping_note": "Records or issues the consent credential in the selected C14 path; storing a credential alone does not prove adequate consent capture."
+        },
+        {
+          "component_id": "C4",
+          "behaviour_id": "maintain_current_consent_state",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S3"
+          ],
+          "source_refs": [
+            "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+          ],
+          "mapping_note": "C4.2 holds current consent. Its relationship to the constraints captured through C1 and C14 requires review."
+        }
+      ],
+      "required_interaction_ids": [
+        "R2-I1",
+        "R2-I2"
+      ],
+      "confirmation_questions": [
+        {
+          "id": "R2-CAPTURE-CONSENT-1",
+          "question": "Does the architecture capture enough information to identify whose consent applies, its resource scope and any applicable conditions?",
+          "scope": "R2"
+        },
+        {
+          "id": "R2-CAPTURE-CONSENT-2",
+          "question": "Are the captured consent constraints made available to the current-consent role used in access decisions?",
+          "scope": "R2"
+        },
+        {
+          "id": "R2-CAPTURE-CONSENT-3",
+          "question": "Is the relationship between consent credentials and the current consent grant sufficiently established, including updates?",
+          "scope": "R2"
+        }
+      ],
+      "interface_assessment_check_ids": [
+        "R2-I1-CONNECTION",
+        "R2-I1-CONTRACT",
+        "R2-I2-CONNECTION",
+        "R2-I2-CONTRACT"
+      ],
+      "assessment_file": "r2_reference_assessment.json"
+    },
+    {
+      "id": "MAP-R2-2",
+      "requirement_id": "R2",
+      "capability_id": "capture_purpose_constraints",
+      "flow_id": "FLOW-R2",
+      "candidate_providers": [
+        {
+          "component_id": "C1",
+          "behaviour_id": "capture_consent_and_purpose_constraints",
+          "role": "primary",
+          "flow_step_ids": [
+            "R2-S1"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2"
+          ],
+          "mapping_note": "Candidate interface for capturing allowed purposes. The exact capture path requires source review."
+        },
+        {
+          "component_id": "C4",
+          "behaviour_id": "maintain_current_consent_state",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S3"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+            "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+          ],
+          "mapping_note": "Candidate store for the purpose constraints associated with current consent; their representation is not established merely by the Policy Registry name."
+        }
+      ],
+      "required_interaction_ids": [
+        "R2-I1",
+        "R2-I2"
+      ],
+      "confirmation_questions": [
+        {
+          "id": "R2-CAPTURE-PURPOSE-1",
+          "question": "Does the architecture capture the purposes allowed by consent, rather than only accepting the purpose claimed in an access request?",
+          "scope": "R2"
+        },
+        {
+          "id": "R2-CAPTURE-PURPOSE-2",
+          "question": "Are those allowed purposes associated with the relevant consent scope and available for policy evaluation?",
+          "scope": "R2"
+        }
+      ],
+      "interface_assessment_check_ids": [
+        "R2-I1-CONNECTION",
+        "R2-I1-CONTRACT",
+        "R2-I2-CONNECTION",
+        "R2-I2-CONTRACT"
+      ],
+      "assessment_file": "r2_reference_assessment.json"
+    },
+    {
+      "id": "MAP-R2-3",
+      "requirement_id": "R2",
+      "capability_id": "enforce_consent_and_purpose_constraints",
+      "flow_id": "FLOW-R2",
+      "candidate_providers": [
+        {
+          "component_id": "C4",
+          "behaviour_id": "evaluate_consent_and_purpose",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S5"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+            "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0"
+          ],
+          "mapping_note": "Produces the consent/purpose decision; obtaining a decision alone does not establish enforcement."
+        },
+        {
+          "component_id": "C6",
+          "behaviour_id": "enforce_consent_and_purpose_constraints",
+          "role": "primary",
+          "flow_step_ids": [
+            "R2-S7"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2"
+          ],
+          "mapping_note": "Applies permit/deny and the authorized scope at the gateway."
+        },
+        {
+          "component_id": "C15",
+          "behaviour_id": "serve_authorized_record_scope",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S6"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2"
+          ],
+          "mapping_note": "Serves the authorized resource scope; compatibility with the C4/C6 decision must be established."
+        },
+        {
+          "component_id": "C14",
+          "behaviour_id": "update_consent_revocation_status",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S9"
+          ],
+          "source_refs": [
+            "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+            "AppendixB .docx, S12 component trace, steps 14-22"
+          ],
+          "mapping_note": "Supports the selected S12 consent-credential path. Revoking a credential does not automatically invalidate every active access grant."
+        },
+        {
+          "component_id": "C4",
+          "behaviour_id": "update_current_consent_state",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S10"
+          ],
+          "source_refs": [
+            "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification and Table A-0",
+            "AppendixB .docx, S12 component trace, steps 14-22"
+          ],
+          "mapping_note": "Updates the current consent used for access decisions; its consistency with C14 status and concurrent requests requires review."
+        },
+        {
+          "component_id": "C6",
+          "behaviour_id": "coordinate_consent_change_with_active_access",
+          "role": "primary",
+          "flow_step_ids": [
+            "R2-S11"
+          ],
+          "source_refs": [
+            "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure"
+          ],
+          "mapping_note": "Required active-access coordination at the enforcement endpoint. The baseline mechanism remains a question; a documented C27 refinement may be assessed against the same requirement."
+        },
+        {
+          "component_id": "C6",
+          "behaviour_id": "terminate_revoked_active_access",
+          "role": "primary",
+          "flow_step_ids": [
+            "R2-S12"
+          ],
+          "source_refs": [
+            "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure",
+            "AppendixB .docx, S12 component trace, steps 14-22"
+          ],
+          "mapping_note": "Required S12 termination behaviour. The trace describes next-request enforcement; timely handling of already-active access still requires assessment."
+        },
+        {
+          "component_id": "C1",
+          "behaviour_id": "clear_revoked_client_access_and_cache",
+          "role": "supporting",
+          "flow_step_ids": [
+            "R2-S13"
+          ],
+          "source_refs": [
+            "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure"
+          ],
+          "mapping_note": "Candidate specialist-client responsibility for the S12 response. Cache ownership, signaling and clearing are unresolved; this is not a universal requirement for every R2 flow."
+        }
+      ],
+      "required_interaction_ids": [
+        "R2-I2",
+        "R2-I3",
+        "R2-I4",
+        "R2-I5",
+        "R2-I6"
+      ],
+      "scenario_interaction_ids": [
+        "R2-I7",
+        "R2-I8",
+        "R2-I9"
+      ],
+      "confirmation_questions": [
+        {
+          "id": "R2-ENFORCE-1",
+          "question": "Does policy evaluation compare the requested purpose and resource scope against the applicable current consent constraints?",
+          "scope": "R2"
+        },
+        {
+          "id": "R2-ENFORCE-2",
+          "question": "Does missing, invalid or inapplicable consent prevent data disclosure, while valid permitted requests can obtain the authorized result?",
+          "scope": "R2"
+        },
+        {
+          "id": "R2-ENFORCE-3",
+          "question": "Are the consent decision and authorized scope preserved through C4, C6 and C15 until release?",
+          "scope": "R2"
+        },
+        {
+          "id": "R2-ACTIVE-1",
+          "question": "How does changed consent become visible to all affected active-access enforcement paths, including any cached authorization?",
+          "scope": "S12"
+        },
+        {
+          "id": "R2-ACTIVE-2",
+          "question": "How are in-flight requests, already retrieved results and revocation ordered so the revoked grant cannot continue authorizing disclosure?",
+          "scope": "S12"
+        },
+        {
+          "id": "R2-ACTIVE-3",
+          "question": "How are affected client access and controlled caches terminated or cleared, and how is completion established?",
+          "scope": "S12"
+        },
+        {
+          "id": "R2-ACTIVE-4",
+          "question": "Is S12 termination within one second established for the selected realization under an agreed measurement boundary? The target alone is not evidence that it is met.",
+          "scope": "S12"
+        },
+        {
+          "id": "R2-ACTIVE-5",
+          "question": "Can an existing baseline arrangement provide the required coordination, and what evidenced change does C27 introduce?",
+          "scope": "S12"
+        }
+      ],
+      "supporting_scenario_links": [
+        {
+          "component_id": "C5",
+          "behaviour_id": "log_consent_revocation_and_enforcement",
+          "flow_step_ids": [
+            "R2-S14"
+          ],
+          "interaction_ids": [
+            "R2-I10",
+            "R2-I11"
+          ],
+          "source_refs": [
+            "RequirementsAppendixB-refined(2).docx, Section A R2 and Table C R2",
+            "AppendixB .docx, S12 Consent Revocation During Active Access, scenario description and response measure"
+          ],
+          "confirmation_question": "Are consent revocation and the enforcement outcome recorded with enough linkage to identify the affected access?",
+          "coverage_boundary": "Logging is required for the selected S12 response. It is reported separately from the three Table C R2 capabilities in this candidate mapping; omitting it from those capabilities does not make it optional for full S12 validation.",
+          "interface_assessment_check_ids": [
+            "R2-I10-CONNECTION",
+            "R2-I10-CONTRACT",
+            "R2-I11-CONNECTION",
+            "R2-I11-CONTRACT"
+          ]
+        }
+      ],
+      "interaction_note": "R2-I2 carries both the recorded grant (ordinary path) and the revocation (S12) from C14 to C4.2, so it is required for ordinary enforcement as well as S12. Aligned with R2-I2-CONTRACT in r2_reference_assessment.json.",
+      "interface_assessment_check_ids": [
+        "R2-I2-CONNECTION",
+        "R2-I2-CONTRACT",
+        "R2-I3-CONNECTION",
+        "R2-I3-CONTRACT",
+        "R2-I4-CONNECTION",
+        "R2-I4-CONTRACT",
+        "R2-I5-CONNECTION",
+        "R2-I5-CONTRACT",
+        "R2-I6-CONNECTION",
+        "R2-I6-CONTRACT",
+        "R2-I7-CONNECTION",
+        "R2-I7-CONTRACT",
+        "R2-I8-CONNECTION",
+        "R2-I8-CONTRACT",
+        "R2-I9-CONNECTION",
+        "R2-I9-CONTRACT"
+      ],
+      "assessment_file": "r2_reference_assessment.json"
+    }
+  ],
+  "review_boundary": "Required R2 behaviour labels are model candidates. Their semantic alignment with actual component declarations still requires review; passing the R7 checker is not R2 traceability validation."
+}

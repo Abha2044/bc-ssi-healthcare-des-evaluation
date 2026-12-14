@@ -4,18 +4,48 @@ Assess documentary support for the selected R7 flow and compare the baseline
 with the C4*/C6* architectural refinements. Coverage is calculated from recorded
 criterion reviews, not inferred from component names or proposed test passes.
 
+## Scope and evidence threshold
+
+The pilot covers one authenticated request with fixed policy and consent.
+Authentication and patient binding are preconditions. Consent updates, active
+session termination and S12 client-cache handling are outside this R7 pilot.
+The result does not establish R7 coverage under changing-consent conditions.
+
+I4 also includes the disclosure outcome when a mandatory restriction cannot be
+completed. This is an analyst-derived acceptance condition based on the
+mandatory nature of the restrictions, not a documented baseline failure
+mechanism. Other failure and recovery scenarios are not assessed here.
+
+At the conceptual reference-architecture level, a documented parent-component
+responsibility or equivalent collective allocation can support the selected
+behavior. A separately named subcomponent or exact production API is not
+automatically required. Responsibility allocation, necessary interaction rules
+and specific inventory/deployment findings remain separate judgments.
+
+Under this threshold, baseline C4 obligation preparation is supported as an
+explicit documentary inference from its policy/consent evaluation and
+obligation-producing role. This does not establish algorithm correctness or
+runtime implementation. Independent review remains pending.
+
+The same threshold supports conceptual C6/C15 restriction allocation, the I2
+decision response and I3 scoped retrieval. Documentary inferences are identified
+in the JSON rationales. Production interface compatibility and operational
+availability are separate from these conceptual judgments.
+
 ## Active run
 
 Python 3.9+, standard library only. From this folder:
 
 ```bash
 python assess_reference_coverage.py
+python make_derivation_md.py
 ```
 
 From the repository root:
 
 ```bash
 python part1_architecture_validation/assess_reference_coverage.py
+python part1_architecture_validation/make_derivation_md.py
 ```
 
 The runner reads `models/r7_reference_assessment.json` and
@@ -23,24 +53,53 @@ The runner reads `models/r7_reference_assessment.json` and
 capability mappings and evidence support the upstream review; this command
 does not independently verify their truth or execute those components.
 
+The derivation generator reads the derivation CSV and assessment JSON, checks
+their recorded verdicts and available threshold fields for consistency, and
+writes `evidence/r7_criterion_derivation.md`. Keep the JSON judgments and CSV
+verdict columns synchronized before running it. Successful generation does not
+validate documentary truth or independent-review completion.
+
 ## Current recorded results
 
-These figures were copied from the regenerated requirement CSV during cleanup.
-They are documentary judgments, not measured implementation results. Rerun the
-assessment after changing judgments; this README snapshot is not recalculated
-automatically.
+These figures reflect the conceptual-threshold reassessment of preparation,
+collective responsibility allocation and interactions. They are documentary judgments, not
+measured implementation results. Rerun the assessment after changing judgments;
+this README snapshot is not recalculated automatically.
 
 ```text
-baseline        : undetermined (8 supported, 0 unsupported, 5 unresolved)
-C4_star_only    : undetermined (9 supported, 0 unsupported, 4 unresolved)
-C6_star_only    : undetermined (9 supported, 0 unsupported, 4 unresolved)
-C4_C6_star      : undetermined (10 supported, 0 unsupported, 3 unresolved)
+baseline        : undetermined (12 supported, 0 unsupported, 1 unresolved)
+C4_star_only    : undetermined (12 supported, 0 unsupported, 1 unresolved)
+C6_star_only    : undetermined (12 supported, 0 unsupported, 1 unresolved)
+C4_C6_star      : undetermined (12 supported, 0 unsupported, 1 unresolved)
 ```
 
 Compare configurations using the same criteria and architectural thresholds.
-Supported criterion counts may differ while overall coverage remains unresolved.
-A named refinement does not by itself prove that equivalent baseline arrangements
-are insufficient or that the refinement is uniquely necessary.
+There are 15 unique direct criteria: 13 applicable and two not applicable in each
+configuration. The revisions change judgments and clarify I4's existing
+failure-outcome expectation; they do not change the criterion IDs or number.
+
+All four configurations have the same direct conceptual results. C4.4 makes
+internal preparation allocation explicit. C6* makes the specified C6.6 gateway
+allocation explicit. Equal direct counts do not establish equal runtime behavior
+or remove that separately reported allocation difference.
+
+**I4-DATA is the only unresolved direct check.** The intended filtered success
+response is documented. The remaining question is what prevents unrestricted
+disclosure when a mandatory restriction cannot complete. This uncertainty is
+conditional on retaining that derived failure condition in the selected scope;
+its inclusion and sufficiency require independent review.
+
+**The C6.6 diagnostic remains separate.** Appendix A explicitly reports C6.6 not
+enforced at any baseline gateway instance. Its diagnostic verdict is unsupported
+for baseline/C4-only and supported for configurations containing C6*. This
+preserves the ATAM-derived finding without treating it as proof that all
+equivalent baseline arrangements are incapable of enforcement.
+
+The revised counts reflect reassessment of existing evidence, not a new
+architectural capability. Verified runtime enforcement, complete R7 fulfillment
+and the unique necessity of the named refinements are not established.
+Independent review of criterion selection, thresholds and judgments remains
+pending.
 
 ## Outputs
 

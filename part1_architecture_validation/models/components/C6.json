@@ -10,7 +10,6 @@
     "privacy_and_policy": [
       "C6.3",
       "C6.4"
-      
     ],
     "validation_and_integration": [
       "C6.5",
@@ -89,5 +88,30 @@
     ]
   },
   "state_model": "undetermined",
-  "state": {}
+  "state": {},
+  "model_boundaries": [
+    "This is a conceptual component model. Source-supported parent-component responsibilities are distinguished from candidate internal allocations. Behavior declarations are not implementation evidence.",
+    "The sources assign C6 decision enforcement and masking/filtering. Assigning the disclosure-restriction behaviors to C6.2 in this model is an inferred/candidate allocation, not a source-established masking mechanism.",
+    "Appendix A explicitly reports C6.6 not enforced at any baseline gateway instance. This model does not add C6.6 or establish that C6.2 provides equivalent operational enforcement.",
+    "cross_layer denotes the documented architectural placement. It does not specify replica counts, physical deployment, resource capacity or verified availability.",
+    "state_model remains undetermined. The fixed single-request pilot does not require a persistent session store, but that does not establish that the whole C6 service is stateless.",
+    "Documentary verdicts and the separate C6.6 diagnostic are recorded in r7_reference_assessment.json, not inferred from this behavior dictionary."
+  ],
+  "source_refs": [
+    "RequirementsAppendixB-refined(2).docx, Section A R7",
+    "RequirementsAppendixB-refined(2).docx, Tables A/C R7",
+    "Appendix_A_corrected(1).docx, Table A-0 C6"
+  ],
+  "internal_allocation_notes": {
+    "C6.2": {
+      "documented_name": "Policy Plugin",
+      "candidate_behaviours": [
+        "enforce_disclosure_obligations",
+        "mask_response",
+        "filter_response"
+      ],
+      "evidence_status": "candidate_internal_allocation_not_verified_mechanism",
+      "basis": "The R7 flow assigns these responsibilities to parent component C6. Their placement in C6.2 is a modeling interpretation. It must not be cited as independent proof that baseline C6.2 implements masking/filtering or resolves the recorded C6.6 availability finding."
+    }
+  }
 }

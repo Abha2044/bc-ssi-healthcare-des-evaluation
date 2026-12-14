@@ -1,0 +1,3 @@
+﻿configuration,configuration_evidence_type,requirement,scope,coverage,criterion_ids,supported_checks,unsupported_checks,not_applicable_checks,unresolved_checks
+baseline,documented_baseline_design,R2,supporting audit; separate from direct R2 capability counts; required for complete S12 validation,undetermined,R2-C5-AUDIT-ROLE|R2-I-AUDIT-LINKAGE|R2-I10-CONTRACT|R2-I11-CONTRACT,1,0,0,R2-I-AUDIT-LINKAGE|R2-I10-CONTRACT|R2-I11-CONTRACT
+C27_added,atam_derived_refinement,R2,supporting audit; separate from direct R2 capability counts; required for complete S12 validation,undetermined,R2-C5-AUDIT-ROLE|R2-I-AUDIT-LINKAGE|R2-I10-CONTRACT|R2-I11-CONTRACT,1,0,0,R2-I-AUDIT-LINKAGE|R2-I10-CONTRACT|R2-I11-CONTRACT

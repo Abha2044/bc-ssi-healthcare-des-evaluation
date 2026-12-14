@@ -58,8 +58,38 @@
       "C5.1"
     ]
   },
-  "state_model": "stateful",
-  "state": {
+  "state_model": "undetermined",
+  "state": {},
+  "model_boundaries": [
+    "The R7 narrative and Tables A/C support basic permitted/denied access logging and the C5 audit role. This does not by itself establish recording the application or failure of each disclosure restriction.",
+    "C5.2 Blockchain Anchor is optional. Listing it in the conceptual layer inventory does not require every audit event to be anchored or establish blockchain delivery, immutability or timing guarantees.",
+    "cross_layer describes conceptual architectural placement. It does not specify physical replica counts, storage deployment or availability in every execution path.",
+    "The audit interface names are logical model identifiers, not verified message schemas. Source references and behavioral declarations do not prove runtime delivery, persistence, retention or record completeness.",
+    "Audit is supplementary in the selected R7 assessment. Its relevance to the broader architecture is preserved; direct R7 coverage is calculated separately in r7_reference_assessment.json."
+  ],
+  "source_refs": [
+    "Appendix_A_corrected(1).docx, Table A-0 C5",
+    "RequirementsAppendixB-refined(2).docx, Section A R7",
+    "RequirementsAppendixB-refined(2).docx, Tables A/C R7"
+  ],
+  "source_reported_limitations": [
+    {
+      "gap_id": "G6",
+      "reported_finding": "Appendix A reports no structured audit tagging and identifies C5.5 Audit Tagging as absent.",
+      "source_refs": [
+        "Appendix_A_corrected(1).docx, Table A-0 C5",
+        "Appendix_A_corrected(1).docx, Table A-3 G6"
+      ],
+      "evidence_origin": "ATAM-derived finding; not independent runtime verification",
+      "assessment_boundary": "This retains the reported tagging limitation without treating it as absence of basic event logging. A tagging addition alone would not establish retrieval performance or complete enforcement-outcome recording."
+    }
+  ],
+  "state_interpretation": "The source establishes audit logging but does not clearly establish whether C5 retains audit records internally or delegates storage to another component. State classification therefore remains undetermined. candidate_state preserves the logical audit-event association with C5.1 as a modeling possibility, not documented retained-state ownership.",
+  "interface_notes": {
+    "audit_event_logging_service": "Logical interface for sending audit events to the Event Logger role; exact event fields, transport, delivery guarantees and processing order require separate evidence.",
+    "audit_event_input": "Conceptual input label. It does not require a production message field named audit_event_input or establish richer applied/blocked restriction data."
+  },
+  "candidate_state": {
     "audit_events": [
       "C5.1"
     ]

@@ -64,5 +64,40 @@
     "fhir_resources": [
       "C15.2"
     ]
+  },
+  "model_boundaries": [
+    "The subcomponents and layers form a conceptual architecture model. Listing a subcomponent in a layer does not establish that it is fully operational in every flow or gateway/server instance.",
+    "The R7 source assigns scoped retrieval and labels/filters to C15. The model does not independently verify runtime restriction enforcement, FHIR conformance, database behavior or exact interface compatibility.",
+    "The documented G1 integration/recovery limitation is retained below. Do not generalize it to all R7 retrieval, or treat conceptual layer placement as proof that the G1 limitation is resolved.",
+    "The stateful classification identifies stored FHIR resources through the Database Layer. It does not establish a persistent consent/session store, replica count, performance or consistency mechanism."
+  ],
+  "source_refs": [
+    "Appendix_A_corrected(1).docx, Table A-0 C15",
+    "RequirementsAppendixB-refined(2).docx, Section A R7",
+    "RequirementsAppendixB-refined(2).docx, Tables A/C R7"
+  ],
+  "source_reported_limitations": [
+    {
+      "gap_id": "G1",
+      "scope": "Integration and recovery path",
+      "reported_finding": "Appendix A reports C15 across all three layers but not fully operationalized in the integration/recovery path; the G1 entry identifies incomplete C15.2 storage and C15.4 authorization-filter capability there.",
+      "source_refs": [
+        "Appendix_A_corrected(1).docx, Table A-0 C15",
+        "Appendix_A_corrected(1).docx, Table A-3 G1"
+      ],
+      "evidence_origin": "ATAM-derived finding, not independently verified runtime evidence",
+      "assessment_boundary": "Preserve this path-specific finding for relevant assessments. It does not by itself establish absence of filtering in the selected fixed-consent R7 flow or prove that the C6/C15 release pipeline is correct."
+    }
+  ],
+  "internal_allocation_notes": {
+    "C15.4": {
+      "documented_role": "Authorization Filter",
+      "logical_mapping": "filter_by_authorization models that documented role. Mapping the broader apply_fhir_labels_or_filters behavior specifically to C15.4 is a conceptual modeling interpretation of the parent C15 responsibility, not verification of a label-processing implementation."
+    }
+  },
+  "interface_notes": {
+    "fhir_rest_api": "Logical interface identifier for the REST API role. Exact endpoints, query syntax, implementation conformance and runtime behavior are not established by this model.",
+    "fhir_patient_update_service": "Logical model label for the REST/storage update contribution; not proof of a separately deployed service. It is retained for other relevant flows and is not exercised by the selected R7 retrieval-only description.",
+    "authorization_context": "Conceptual information needed for authorized filtering. This does not require a wire field or message named authorization_context, or establish how a production authorization decision is encoded."
   }
 }

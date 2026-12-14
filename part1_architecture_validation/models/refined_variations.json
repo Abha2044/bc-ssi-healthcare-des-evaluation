@@ -1,18 +1,19 @@
 {
   "schema_version": "1.0",
   "scope": "R7",
-  "purpose": "Describe the R7 baseline and C4*/C6* changes, plus proposed examples and comparisons.",
+  "purpose": "Describe the R7 baseline and ATAM-derived C4*/C6* variations for documentary architectural assessment.",
   "source_boundaries": [
-    "Appendix B describes component roles. Appendix A supplies ATAM-based findings and refinements.",
-    "These descriptions and model tests do not prove what historical software implemented."
+    "RequirementsAppendixB-refined(2).docx supplies the original R7 architecture flow assessed by ATAM, as confirmed by the author. The filename is not used to infer configuration origin.",
+    "Appendix_A_corrected(1).docx supplies the ATAM-derived inventory findings and target refinements. Their origin is retained; they are not independent gap reproduction.",
+    "This file describes architectural roles and variations. Verdicts are recorded separately in r7_reference_assessment.json. It does not execute archived examples or establish historical implementation behavior."
   ],
   "baseline_evidence": [
     {
       "id": "B-C4",
       "component_id": "C4",
-      "conceptual_responsibility": "C4 decides access and sends any restrictions.",
-      "conceptual_source": "Requirements Appendix B, Section A R7 and Table C R7",
-      "operational_assessment": "Appendix A lists C4.1-C4.3, but not a named C4.4 Obligation Handler.",
+      "conceptual_responsibility": "C4 evaluates policy/consent and returns the access decision with applicable disclosure restrictions.",
+      "conceptual_source": "RequirementsAppendixB-refined(2).docx, Section A R7 and Tables A/C R7",
+      "operational_assessment": "Appendix A lists C4.1-C4.3 and reports no named C4.4 Obligation Handler. This specific inventory statement does not by itself establish absent parent-component preparation responsibility.",
       "operational_source": "Appendix_A_corrected(1).docx, Table A-0",
       "evidence_origin": "ATAM-derived, not independently verified"
     },
@@ -20,8 +21,8 @@
       "id": "B-C6",
       "component_id": "C6",
       "conceptual_responsibility": "C6 checks access and applies restrictions before releasing records.",
-      "conceptual_source": "Requirements Appendix B, Section A R7 and Table C R7",
-      "operational_assessment": "Appendix A reports C6.6 specified but not active at every gateway.",
+      "conceptual_source": "RequirementsAppendixB-refined(2).docx, Section A R7 and Tables A/C R7",
+      "operational_assessment": "Appendix A reports C6.6 specified as a Privacy & Policy responsibility but not enforced at any gateway instance in the assessed baseline. This is a reported mechanism-allocation finding, not independent deployment verification.",
       "operational_source": "Appendix_A_corrected(1).docx, Table A-0",
       "evidence_origin": "ATAM-derived, not independently verified"
     }
@@ -42,8 +43,8 @@
         "name": "Obligation Handler",
         "responsibility": "Prepare restrictions to send with the C4 access decision."
       },
-      "boundary": "Preparing restrictions is not the same as applying them.",
-      "interface_effect": "C6 must understand the restrictions C4 sends; exact API is not specified.",
+      "boundary": "Makes internal obligation-preparation allocation explicit. The baseline already has a documented parent-component obligation-producing role; unique necessity is not established by adding the name.",
+      "interface_effect": "Requires the C4-to-C6 decision/obligation exchange. Its conceptual adequacy is assessed separately; this variation record does not establish a production API or implementation interoperability.",
       "state_effect": "No new persistent state owner is established.",
       "related_atam_gap": "G2"
     },
@@ -62,8 +63,8 @@
         "name": "Data Minimizer",
         "responsibility": "Make data-minimization enforcement available at each C6 gateway."
       },
-      "boundary": "The baseline already describes masking and filtering as C6 duties.",
-      "interface_effect": "C6 must understand restrictions and scope from C4/C15.",
+      "boundary": "Operationalizes the specified C6.6 gateway allocation reported missing by ATAM. Baseline C6/C15 conceptual responsibilities are assessed separately from the availability of this named mechanism. Equivalent runtime enforcement is not established here.",
+      "interface_effect": "Requires cooperation with C4 decision/obligation information and C15 scoped retrieval. Conceptual adequacy is assessed separately; exact production contracts are not established by this variation record.",
       "state_effect": "This request does not imply persistent session state.",
       "related_atam_gap": "G3"
     }
@@ -101,26 +102,26 @@
     {
       "id": "R7-C4-PREPARE",
       "component_id": "C4",
-      "responsibility": "C4 returns allow/deny and any restrictions.",
-      "required_evidence": "Evidence about decision and restriction selection."
+      "responsibility": "C4 determines the applicable restrictions and returns them with the permit/deny decision.",
+      "required_evidence": "Documented parent-component preparation/return responsibility or equivalent allocation. Identify any preparation inference; assess response meaning separately under I2."
     },
     {
       "id": "R7-C6-ENFORCE",
       "component_id": "C6",
       "responsibility": "C6 applies the decision and all restrictions before release.",
-      "required_evidence": "Evidence about enforcement and failure handling."
+      "required_evidence": "Conceptual allocation of decision and restriction enforcement. Assess specific C6.6 availability diagnostically and final-release/failure outcomes separately under I4."
     },
     {
       "id": "R7-C15-SCOPE",
       "component_id": "C15",
       "responsibility": "C15 limits which records are retrieved.",
-      "required_evidence": "Evidence about scope and C6/C15 agreement."
+      "required_evidence": "Documented retrieval/filtering responsibility and the conceptual scope relationship with C6, assessed under I3. Exact query syntax is not automatically required."
     },
     {
       "id": "R7-C5-AUDIT",
       "component_id": "C5",
-      "responsibility": "C5 records access and enforcement results.",
-      "required_evidence": "Evidence about audit messages and logging."
+      "responsibility": "C5 records permitted/denied access. Richer restriction-enforcement outcomes are a separate supplementary question.",
+      "required_evidence": "Documented access-event logging responsibility. Assess transmission meaning and any separately justified applied/blocked restriction records under the audit checks."
     }
   ],
   "state_checks": [
@@ -157,7 +158,7 @@
       "evidence_refs": [
         "Appendix_A_corrected(1).docx, Section A.0 consent-role clarification"
       ],
-      "boundary": "C14 is relevant only when using the credential path.",
+      "boundary": "C14 has a conditional consent-credential role in the broader architecture. It is outside this selected fixed-consent R7 flow; this record does not add C14 to the active flow or assess consent updates.",
       "subcomponent_id": ""
     },
     {
@@ -172,17 +173,19 @@
     }
   ],
   "assessment_boundaries": [
-    "A named new subcomponent does not alone prove that the baseline failed.",
-    "C4* prepares restrictions; C6* enforces them. Both still need compatible meanings.",
-    "T1-T10 and the variation experiment run proposed examples, not real historical services.",
-    "The authorization scope is assumed correct; no real FHIR, audit delivery or performance is tested.",
-    "Coverage decisions are made separately in r7_reference_assessment.json."
+    "A missing named subcomponent alone does not establish missing behavior. Distinguish parent-role allocation, interaction adequacy and reported specific mechanism availability.",
+    "C4* explicitly names a preparation provider; C6* specifies gateway availability of C6.6. Their responsibilities do not by themselves establish runtime correctness or unique necessity.",
+    "The selected request has fixed policy and consent, with authentication and patient binding assumed correct. Consent changes and persistent sessions are outside scope.",
+    "I4 retains the outcome when a mandatory restriction cannot complete. This is an analyst-derived acceptance condition requiring review, not a documented baseline failure mechanism.",
+    "Archived proposed-contract and availability-profile experiments are outside the active documentary workflow. No real FHIR behavior, audit delivery or performance is tested by this file.",
+    "No physical replica count, dedicated server, latency or processing capacity is inferred from a named component.",
+    "Coverage decisions and independent-review status are recorded in r7_reference_assessment.json; this file does not assign coverage verdicts."
   ],
   "comparison_policy": {
-    "scope": "One authenticated R7 request with fixed policy and consent.",
-    "common_criteria": "Use the same R7 checks for all four variants.",
-    "controlled_differences": "Change only the documented C4* and C6* designs.",
-    "fair_comparison_rule": "Use the same inputs, rules and expected results; proposed rules must not favor one design.",
-    "result_boundary": "Model results depend on assumptions and do not prove historical baseline gaps."
+    "scope": "One authenticated R7 request with fixed policy and consent; I4 also includes the explicitly derived mandatory-enforcement failure outcome.",
+    "common_criteria": "Use the same selected R7 checks for all four configurations. Direct, supplementary and diagnostic scopes remain separate.",
+    "controlled_differences": "Compare only the documented C4* internal allocation and C6* specified gateway-allocation changes. Do not assume extra behavior or processing resources merely from their names.",
+    "fair_comparison_rule": "Apply the same conceptual evidence threshold and source-review rules to baseline and refined configurations. Identify documentary inferences and reconcile source statements by configuration and assessment level.",
+    "result_boundary": "Results describe provisional documentary support. Equivalent runtime behavior, implementation correctness, performance and unique refinement necessity are not established. Independent review remains pending."
   }
 }

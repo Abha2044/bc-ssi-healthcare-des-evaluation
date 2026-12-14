@@ -2,13 +2,14 @@
   "schema_version": "1.1",
   "model_purpose": "Solution-neutral requirement capabilities for architectural coverage validation.",
   "source_document": {
-    "name": "Requirements Appendix B",
+    "name": "RequirementsAppendixB-refined(2).docx",
     "source_section": "Table C capability-goal column"
   },
   "derivation_policy": {
     "rule": "Required capabilities are derived only from the capability-goal text. Runtime-flow steps, component assignments, architectural findings, coverage classifications, and refinements are excluded.",
     "source_control_domains_are_metadata": true,
-    "source_control_domains_are_not_component_matching_constraints": true
+    "source_control_domains_are_not_component_matching_constraints": true,
+    "assessment_detail_boundary": "The capability list remains derived from Table C capability goals. Flow interactions, sufficiency thresholds, scenario exclusions and derived acceptance conditions are separate assessment details; they are not additional source-quoted capabilities."
   },
   "capability_types": {
     "behaviour": "An operation or responsibility that can be provided by one or more components.",
@@ -20,7 +21,8 @@
     "conditional": "The capability must be covered when its stated condition applies.",
     "at_least_one": "At least one listed alternative must be covered.",
     "applicable_alternatives": "At least one alternative must be supported, and every alternative used by the selected architecture or flow must be covered.",
-    "unresolved_condition": "A conditional capability with unknown applicability must be reported as applicability_not_determined, not covered."
+    "unresolved_condition": "A conditional capability with unknown applicability must be reported as applicability_not_determined, not covered.",
+    "all_applicable": "Every listed action applicable to the selected case must be covered. One action cannot replace another when both apply. Unknown applicability remains unresolved. A case with no applicable restrictions does not demonstrate the ability to enforce restrictions."
   },
   "requirements": [
     {
@@ -205,7 +207,7 @@
       },
       "required_capabilities": [
         {
-          "id": "enforce_need_to_know_decision", 
+          "id": "enforce_need_to_know_decision",
           "capability_type": "behaviour",
           "necessity": "mandatory",
           "source_fragment": "Enforce need-to-know decisions"
@@ -221,10 +223,13 @@
               "mask_response",
               "filter_response"
             ],
-            "interpretation": "Every masking or filtering obligation applicable to the selected request must be covered by the architecture."
+            "interpretation": "Every masking or filtering obligation applicable to the selected request must be covered by the architecture.",
+            "action_label_boundary": "mask_response and filter_response are logical requirement/action labels. They are not verified API operations, implemented baseline features or a requirement to add C4.4/C6.6.",
+            "derivation_note": "The all-applicable interpretation is an analyst formalization of enforcing the applicable masking/filtering obligations. The exact satisfaction-rule terminology is not quoted from the source and remains subject to review."
           }
         }
-      ]
+      ],
+      "assessment_boundary": "These capabilities express the R7 goal, not a coverage judgment. The fixed-policy/fixed-consent pilot boundary and the derived I4 mandatory-enforcement failure condition are recorded in r7_reference_assessment.json; the pilot does not establish coverage of every R7 scenario."
     },
     {
       "id": "R8",
